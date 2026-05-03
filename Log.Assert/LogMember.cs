@@ -35,7 +35,7 @@ public static class LogMember
                               [CallerMemberName] string action = "")
     {
         if(!log.IsEnabled(logLevel)) return;
-        log.Log(logLevel,
+        log.Write(logLevel,
                 LogLine.Member,
                 action,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -64,7 +64,7 @@ public static class LogMember
                                    [CallerLineNumber] int line = 0)
     {
         if(!log.IsEnabled(LogLevel.Debug)) return;
-        log.Log(LogLevel.Debug,
+        log.Write(LogLevel.Debug,
                 LogLine.MemberWithLine,
                 action,
                 line,
@@ -95,7 +95,7 @@ public static class LogMember
                                    [CallerLineNumber] int line = 0)
     {
         if(!log.IsEnabled(LogLevel.Trace)) return;
-        log.Log(LogLevel.Trace,
+        log.Write(LogLevel.Trace,
                 LogLine.MemberWithLine,
                 action,
                 line,
@@ -125,7 +125,7 @@ public static class LogMember
                                      [CallerLineNumber] int line = 0)
     {
         if(!log.IsEnabled(LogLevel.Verbose)) return;
-        log.Log(LogLevel.Verbose,
+        log.Write(LogLevel.Verbose,
                 LogLine.MemberWithLine,
                 action,
                 line,
@@ -212,7 +212,7 @@ public static class LogMember
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
         if(!log.IsEnabled(LogLevel.Error)) return;
-        log.LogError(ex,
+        log.Error(ex,
                      LogLine.MemberException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -253,9 +253,7 @@ public static class LogMember
                                                 [CallerMemberName] string action = "")
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
-        #pragma warning disable CA1873
-        log.LogError(ex,
-        #pragma warning restore CA1873
+        log.Error(ex,
                      LogLine.MemberException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -302,9 +300,7 @@ public static class LogMember
     {
         ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
                                                  $"because Exception in {action}");
-        #pragma warning disable CA1873
-        log.LogCritical(ex,
-        #pragma warning restore CA1873
+        log.Fatal(ex,
                      LogLine.MemberException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -350,7 +346,7 @@ public static class LogMember
     {
         ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
                                                  $"because Exception in {action}");
-        log.LogCritical(ex,
+        log.Fatal(ex,
                      LogLine.MemberException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),

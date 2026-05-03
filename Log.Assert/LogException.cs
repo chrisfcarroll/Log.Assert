@@ -48,7 +48,7 @@ public static class LogException
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Error)) return true;
         ex ??= new ApplicationException(message: $"Exception in {action}");
-        log.Log(LogLevel.Error,
+        log.Write(LogLevel.Error,
                 ex,
                 LogLine.ExceptionConditional,
                 action,
@@ -97,7 +97,7 @@ public static class LogException
         if (!condition) return false;
         ex ??= new ApplicationException(message: $"Exception in {action}");
         if (log.IsEnabled(LogLevel.Error))
-            log.Log(LogLevel.Error,
+            log.Write(LogLevel.Error,
                     ex,
                     LogLine.ExceptionConditional,
                     action,

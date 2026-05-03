@@ -45,7 +45,7 @@ public static class LogConditionally
     {
         if (!condition) return false;
         if (!log.IsEnabled(logLevel)) return true;
-        log.Log(logLevel,
+        log.Write(logLevel,
                 LogLine.Conditional,
                 action,
                 conditionExpression,
@@ -198,7 +198,7 @@ public static class LogConditionally
     {
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Debug)) return true;
-        log.Log(LogLevel.Debug,
+        log.Write(LogLevel.Debug,
                 LogLine.ConditionalWithLine,
                 action,
                 line,
@@ -242,7 +242,7 @@ public static class LogConditionally
     {
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Trace)) return true;
-        log.Log(LogLevel.Trace,
+        log.Write(LogLevel.Trace,
                 LogLine.ConditionalWithLine,
                 action,
                 line,
@@ -285,7 +285,7 @@ public static class LogConditionally
     {
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Verbose)) return true;
-        log.Log(LogLevel.Verbose,
+        log.Write(LogLevel.Verbose,
                 LogLine.ConditionalWithLine,
                 action,
                 line,
