@@ -1,8 +1,8 @@
-using System.Runtime.CompilerServices;
-
-[assembly:InternalsVisibleTo("Log.Assert.Tests")]
-
+#if EXTENSIONS_LOGGING
 namespace Log.Assert;
+#elif SERILOG
+namespace Serilog.Assert;
+#endif
 
 public static partial class LogAssert
 {

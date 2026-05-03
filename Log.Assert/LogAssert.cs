@@ -1,8 +1,10 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.CompilerServices;
-using Microsoft.Extensions.Logging;
 
+#if EXTENSIONS_LOGGING
 namespace Log.Assert;
+#elif SERILOG
+namespace Serilog.Assert;
+#endif
 
 /// <summary>
 /// ILogger extension methods to log Assertion, Precondition, and Postcondition failures.

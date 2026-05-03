@@ -1,7 +1,8 @@
-using System.Runtime.CompilerServices;
-using Microsoft.Extensions.Logging;
-
+#if EXTENSIONS_LOGGING
 namespace Log.Assert;
+#elif SERILOG
+namespace Serilog.Assert;
+#endif
 
 /// <summary>
 /// ILogger extension methods for conditional logging when condition is false.
@@ -81,6 +82,7 @@ public static class LogIfNot
         return false;
     }
 
+#if EXTENSIONS_LOGGING
     public static bool TraceIfNot(this ILogger log,
                                   bool condition,
                                   object? helpfulInformation = null,
@@ -112,4 +114,37 @@ public static class LogIfNot
                                      [CallerArgumentExpression("condition")]
                                      string? conditionExpression = "")
         => IfNot(log, condition, helpfulInformation, label, LogLevel.Critical, action, conditionExpression);
+#elif SERILOG
+    public static bool VerboseIfNot(this ILogger log,
+                                    bool condition,
+                                    object? helpfulInformation = null,
+                                    [CallerArgumentExpression("helpfulInformation")]
+                                    string? label = "",
+                                    [CallerMemberName] string action = "",
+                                    [CallerArgumentExpression("condition")]
+                                    string? conditionExpression = "",
+                                    [CallerLineNumber] int line = 0)
+    {
+        if (condition) return true;
+        if (!log.IsEnabled(LogLevel.Verbose)) return false;
+        log.Log(LogLevel.Verbose,
+                LogLine.ConditionalWithLine,
+                action,
+                line,
+                conditionExpression,
+                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
+                helpfulInformation.ForLogging() ?? string.Empty);
+        return false;
+    }
+
+    public static bool FatalIfNot(this ILogger log,
+                                  bool condition,
+                                  object? helpfulInformation = null,
+                                  [CallerArgumentExpression("helpfulInformation")]
+                                  string? label = "",
+                                  [CallerMemberName] string action = "",
+                                  [CallerArgumentExpression("condition")]
+                                  string? conditionExpression = "")
+        => IfNot(log, condition, helpfulInformation, label, LogLevel.Fatal, action, conditionExpression);
+#endif
 }

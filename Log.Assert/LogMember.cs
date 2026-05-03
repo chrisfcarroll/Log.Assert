@@ -1,8 +1,10 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.CompilerServices;
-using Microsoft.Extensions.Logging;
 
+#if EXTENSIONS_LOGGING
 namespace Log.Assert;
+#elif SERILOG
+namespace Serilog.Assert;
+#endif
 
 /// <summary>
 /// ILogger extension methods for logging the current Method call.
@@ -14,18 +16,17 @@ public static class LogMember
     /// worthwhile parameter(s) or state, at the specified <paramref name="logLevel"/>.
     /// Defaults to <see cref="LogLevel.Information"/>.
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="helpfulInformation">
-    ///     anything you think would be helpful to see when scanning the logs. Will be logged
-    ///     under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///     Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///     under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="logLevel"></param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///     the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     public static void Member(this ILogger log,
                               object? helpfulInformation = null,
                               [CallerArgumentExpression("helpfulInformation")]
@@ -45,17 +46,16 @@ public static class LogMember
     /// Log the name of the current Method or Member call, optionally with any additional
     /// worthwhile parameter(s) or state, at log level <see cref="LogLevel.Debug"/>.
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="helpfulInformation">
-    ///     anything you think would be helpful to see when scanning the logs. Will be logged
-    ///     under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///     Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///     under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///     the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     public static void MemberDebug(this ILogger log,
                                    object? helpfulInformation = null,
                                    [CallerArgumentExpression("helpfulInformation")]
@@ -72,21 +72,21 @@ public static class LogMember
                 (helpfulInformation ?? "").ForLogging());
     }
 
+#if EXTENSIONS_LOGGING
     /// <summary>
     /// Log the name of the current Method or Member call, optionally with any additional
     /// worthwhile parameter(s) or state, at <see cref="LogLevel.Trace"/>.
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="helpfulInformation">
-    ///     anything you think would be helpful to see when scanning the logs. Will be logged
-    ///     under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///     Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///     under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///     the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     public static void MemberTrace(this ILogger log,
                                    object? helpfulInformation = null,
                                    [CallerArgumentExpression("helpfulInformation")]
@@ -102,22 +102,52 @@ public static class LogMember
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                 (helpfulInformation ?? "").ForLogging());
     }
+#elif SERILOG
+    /// <summary>
+    /// Log the name of the current Method or Member call, optionally with any additional
+    /// worthwhile parameter(s) or state, at <see cref="LogLevel.Verbose"/>.
+    /// </summary>
+    /// <param name="helpfulInformation">
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
+    /// </param>
+    /// <param name="label">
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
+    /// </param>
+    /// <param name="action">Compiler populated: the name of the member (for instance,
+    /// the method) being logged. Will be logged under the property name "Action"</param>
+    public static void MemberVerbose(this ILogger log,
+                                     object? helpfulInformation = null,
+                                     [CallerArgumentExpression("helpfulInformation")]
+                                     string? label = null,
+                                     [CallerMemberName] string action = "",
+                                     [CallerLineNumber] int line = 0)
+    {
+        if(!log.IsEnabled(LogLevel.Verbose)) return;
+        log.Log(LogLevel.Verbose,
+                LogLine.MemberWithLine,
+                action,
+                line,
+                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
+                (helpfulInformation ?? "").ForLogging());
+    }
+#endif
 
     /// <summary>
     /// Log the name of the current Method or Member call, optionally with any additional
     /// worthwhile parameter(s) or state, at <see cref="LogLevel.Warning"/>.
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="helpfulInformation">
-    ///     anything you think would be helpful to see when scanning the logs. Will be logged
-    ///     under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///     Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///     under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///     the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     public static void MemberWarning(this ILogger log,
                                      object? helpfulInformation = null,
                                      [CallerArgumentExpression("helpfulInformation")]
@@ -133,17 +163,16 @@ public static class LogMember
     /// Log the name of the current Method or Member call, optionally with any additional
     /// worthwhile parameter(s) or state, at <see cref="LogLevel.Error"/>.
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="helpfulInformation">
-    ///     anything you think would be helpful to see when scanning the logs. Will be logged
-    ///     under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///     Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///     under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///     the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     public static void MemberError(this ILogger log,
                                    object? helpfulInformation = null,
                                    [CallerArgumentExpression("helpfulInformation")]
@@ -160,21 +189,20 @@ public static class LogMember
     /// and optionally with any additional worthwhile parameter(s) or state, at
     /// <see cref="LogLevel.Error"/>.
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="ex">An exception to log as happening in method <paramref name="action"/>
-    ///     If null, then an <see cref="ApplicationException"/> is created with message
-    ///     "Exception in {action}"
+    /// If null, then an <see cref="ApplicationException"/> is created with message
+    /// "Exception in {action}"
     /// </param>
     /// <param name="helpfulInformation">
-    ///     anything you think would be helpful to see when scanning the logs. Will be logged
-    ///     under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///     Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///     under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///     the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     public static void MemberException(this ILogger log,
                                        Exception? ex,
                                        object? helpfulInformation = null,
@@ -197,22 +225,21 @@ public static class LogMember
     /// <p>Optionally log additional worthwhile parameter(s) or state.</p>
     /// <p>Logs at log level <see cref="LogLevel.Error"/>.</p>
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="ex">
-    ///     An exception to log and then throw.
-    ///     If null, then an <see cref="ApplicationException"/> is created with message
-    ///     "Exception in {action}"
+    /// An exception to log and then throw.
+    /// If null, then an <see cref="ApplicationException"/> is created with message
+    /// "Exception in {action}"
     /// </param>
     /// <param name="helpfulInformation">
-    ///     anything you think would be helpful to see when scanning the logs. Will be logged
-    ///     under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///     Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///     under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///     the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     /// <remarks>In catch clauses, prefer the <c>throw</c> statement over this method,
     /// to preserve the original stack trace.</remarks>
     /// <exception cref="Exception"><paramref name="ex"/></exception>
@@ -236,7 +263,7 @@ public static class LogMember
         throw ex;
     }
 
-
+#if EXTENSIONS_LOGGING
     /// <summary>
     /// Log exception <paramref name="ex"/> as a <see cref="LogLevel.Critical"/> error
     /// in the current Method or Member, and then halt the currently executing process by calling
@@ -244,22 +271,21 @@ public static class LogMember
     /// <p>Optionally log additional worthwhile parameter(s) or state.</p>
     /// <p>Logs at log level <see cref="LogLevel.Critical"/>.</p>
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="ex">An exception to log and then throw.
-    ///     If null, then an <see cref="ApplicationException"/> is created with message
-    ///     "Terminating process with exit code {exitCode} because exception in {action}"
+    /// If null, then an <see cref="ApplicationException"/> is created with message
+    /// "Terminating process with exit code {exitCode} because exception in {action}"
     /// </param>
     /// <param name="exitCode">The exit code to return via <see cref="Environment.Exit" />.</param>
     /// <param name="helpfulInformation">
-    ///     anything you think would be helpful to see when scanning the logs. Will be logged
-    ///     under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///     Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///     under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///     the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     /// <remarks>In catch clauses, prefer the <c>throw</c> statement over this method,
     /// to preserve the original stack trace.</remarks>
     /// <exception cref="Exception"><paramref name="ex"/></exception>
@@ -285,4 +311,51 @@ public static class LogMember
                      (helpfulInformation ?? "").ForLogging());
         Environment.Exit(exitCode);
     }
+#elif SERILOG
+    /// <summary>
+    /// Log exception <paramref name="ex"/> as a <see cref="LogLevel.Fatal"/> error
+    /// in the current Method or Member, and then halt the currently executing process by calling
+    /// <see cref="Environment.Exit" /> with <paramref name="exitCode"/>.
+    /// <p>Optionally log additional worthwhile parameter(s) or state.</p>
+    /// <p>Logs at log level <see cref="LogLevel.Fatal"/>.</p>
+    /// </summary>
+    /// <param name="ex">An exception to log and then throw.
+    /// If null, then an <see cref="ApplicationException"/> is created with message
+    /// "Terminating process with exit code {exitCode} because exception in {action}"
+    /// </param>
+    /// <param name="exitCode">The exit code to return via <see cref="Environment.Exit" />.</param>
+    /// <param name="helpfulInformation">
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
+    /// </param>
+    /// <param name="label">
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
+    /// </param>
+    /// <param name="action">Compiler populated: the name of the member (for instance,
+    /// the method) being logged. Will be logged under the property name "Action"</param>
+    /// <remarks>In catch clauses, prefer the <c>throw</c> statement over this method,
+    /// to preserve the original stack trace.</remarks>
+    /// <exception cref="Exception"><paramref name="ex"/></exception>
+    /// <exception cref="Exception">If <paramref name="ex"/> is null.</exception>
+    [DoesNotReturn]
+    public static void MemberFatalExceptionThenExitProcessWithCode(
+                        this ILogger log,
+                        Exception? ex,
+                        int exitCode,
+                        object? helpfulInformation = null,
+                        [CallerArgumentExpression("helpfulInformation")]
+                        string? label = null,
+                        [CallerMemberName] string action = "")
+    {
+        ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
+                                                 $"because Exception in {action}");
+        log.LogCritical(ex,
+                     LogLine.MemberException,
+                     action,
+                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
+                     (helpfulInformation ?? "").ForLogging());
+        Environment.Exit(exitCode);
+    }
+#endif
 }

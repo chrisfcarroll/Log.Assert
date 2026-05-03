@@ -4,8 +4,12 @@
     <TargetFrameworks>net10.0;net8.0;net6.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <DefineConstants>$(DefineConstants);EXTENSIONS_LOGGING</DefineConstants>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="Usings.Serilog.cs" />
+  </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Log.Assert.Tests" />
   </ItemGroup>

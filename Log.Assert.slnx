@@ -2,5 +2,5 @@
   <Project Path="Log.Assert.Tests/Log.Assert.Tests.csproj" />
   <Project Path="Log.Assert/Log.Assert.csproj" />
   <Project Path="Serilog.Assert.Tests/Serilog.Assert.Tests.csproj" />
-  <Project Path="Serilog.Assert/Serilog.Assert.csproj" />
+  <Project Path="Log.Assert/Serilog.Assert.csproj" />
 </Solution>

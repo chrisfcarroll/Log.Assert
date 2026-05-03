@@ -29,7 +29,7 @@ public class SerilogLogMemberTests
     [Test]
     public void Call_RespectsLogLevel()
     {
-        log.Member("s", LogEventLevel.Fatal);
+        log.Member("s", logLevel: LogEventLevel.Fatal);
 
         NUnit.Framework.Assert.That(logBuilder.Last.Level, Is.EqualTo(LogEventLevel.Fatal));
     }

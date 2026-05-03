@@ -1,7 +1,11 @@
 using System.Collections.Concurrent;
 using System.Reflection;
 
+#if EXTENSIONS_LOGGING
 namespace Log.Assert;
+#elif SERILOG
+namespace Serilog.Assert;
+#endif
 
 /// <summary>
 /// An optional interface to remind you to add

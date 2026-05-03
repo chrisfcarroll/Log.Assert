@@ -1,7 +1,8 @@
-using System.Runtime.CompilerServices;
-using Microsoft.Extensions.Logging;
-
+#if EXTENSIONS_LOGGING
 namespace Log.Assert;
+#elif SERILOG
+namespace Serilog.Assert;
+#endif
 
 /// <summary>
 /// ILogger extension methods for conditional logging.
@@ -16,21 +17,20 @@ public static class LogConditionally
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
-    ///     anything you think would be helpful to see when scanning the logs. Will be logged
-    ///     under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///     Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///     under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="logLevel">Defaults to <see cref="LogLevel.Information"/></param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///     the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     /// <param name="conditionExpression">
-    ///     Compiler generated: the expression being tested.
+    /// Compiler generated: the expression being tested.
     /// </param>
     public static bool If(this ILogger log,
                           bool condition,
@@ -59,20 +59,19 @@ public static class LogConditionally
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
-    ///    anything you think would be helpful to see when scanning the logs. Will be logged
-    ///    under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///    Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///    under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///    the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     /// <param name="conditionExpression">
-    ///    Compiler generated: the expression being tested.
+    /// Compiler generated: the expression being tested.
     /// </param>
     public static bool InformationIf(this ILogger log,
                                      bool condition,
@@ -96,20 +95,19 @@ public static class LogConditionally
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
-    ///    anything you think would be helpful to see when scanning the logs. Will be logged
-    ///    under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///    Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///    under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///    the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     /// <param name="conditionExpression">
-    ///    Compiler generated: the expression being tested.
+    /// Compiler generated: the expression being tested.
     /// </param>
     public static bool WarnIf(this ILogger log,
                               bool condition,
@@ -133,20 +131,19 @@ public static class LogConditionally
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
-    ///    anything you think would be helpful to see when scanning the logs. Will be logged
-    ///    under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///    Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///    under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///    the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     /// <param name="conditionExpression">
-    ///    Compiler generated: the expression being tested.
+    /// Compiler generated: the expression being tested.
     /// </param>
     public static bool ErrorIf(this ILogger log,
                                bool condition,
@@ -170,20 +167,19 @@ public static class LogConditionally
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
-    ///    anything you think would be helpful to see when scanning the logs. Will be logged
-    ///    under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///    Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///    under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///    the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     /// <param name="conditionExpression">
-    ///    Compiler generated: the expression being tested.
+    /// Compiler generated: the expression being tested.
     /// </param>
     public static bool DebugIf(this ILogger log,
                                bool condition,
@@ -207,26 +203,26 @@ public static class LogConditionally
         return true;
     }
 
+#if EXTENSIONS_LOGGING
     /// <summary>
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Trace"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
-    ///    anything you think would be helpful to see when scanning the logs. Will be logged
-    ///    under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///    Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///    under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///    the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     /// <param name="conditionExpression">
-    ///    Compiler generated: the expression being tested.
+    /// Compiler generated: the expression being tested.
     /// </param>
     public static bool TraceIf(this ILogger log,
                                bool condition,
@@ -249,28 +245,71 @@ public static class LogConditionally
                 helpfulInformation.ForLogging() ?? string.Empty);
         return true;
     }
+#elif SERILOG
+    /// <summary>
+    /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Verbose"/>.
+    /// Either way, return <paramref name="condition"/>.
+    /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
+    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// </summary>
+    /// <param name="condition">the value being asserted as true</param>
+    /// <param name="helpfulInformation">
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
+    /// </param>
+    /// <param name="label">
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
+    /// </param>
+    /// <param name="action">Compiler populated: the name of the member (for instance,
+    /// the method) being logged. Will be logged under the property name "Action"</param>
+    /// <param name="conditionExpression">
+    /// Compiler generated: the expression being tested.
+    /// </param>
+    public static bool VerboseIf(this ILogger log,
+                                 bool condition,
+                                 object? helpfulInformation = null,
+                                 [CallerArgumentExpression("helpfulInformation")]
+                                 string? label = "",
+                                 [CallerMemberName] string action = "",
+                                 [CallerArgumentExpression("condition")]
+                                 string? conditionExpression = "",
+                                 [CallerLineNumber] int line = 0)
+    {
+        if (!condition) return false;
+        if (!log.IsEnabled(LogLevel.Verbose)) return true;
+        log.Log(LogLevel.Verbose,
+                LogLine.ConditionalWithLine,
+                action,
+                line,
+                conditionExpression,
+                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
+                helpfulInformation.ForLogging() ?? string.Empty);
+        return true;
+    }
+#endif
 
 
+#if EXTENSIONS_LOGGING
     /// <summary>
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Critical"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".
     /// </summary>
-    /// <param name="log"></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
-    ///    anything you think would be helpful to see when scanning the logs. Will be logged
-    ///    under the property name "State".
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
     /// </param>
     /// <param name="label">
-    ///    Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
-    ///    under the property name "Label".
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
-    ///    the method) being logged. Will be logged under the property name "Action"</param>
+    /// the method) being logged. Will be logged under the property name "Action"</param>
     /// <param name="conditionExpression">
-    ///    Compiler generated: the expression being tested.
+    /// Compiler generated: the expression being tested.
     /// </param>
     public static bool CriticalIf(this ILogger log,
                                   bool condition,
@@ -287,4 +326,41 @@ public static class LogConditionally
               LogLevel.Critical,
               action,
               conditionExpression);
+#elif SERILOG
+    /// <summary>
+    /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Fatal"/>.
+    /// Either way, return <paramref name="condition"/>.
+    /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
+    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// </summary>
+    /// <param name="condition">the value being asserted as true</param>
+    /// <param name="helpfulInformation">
+    /// anything you think would be helpful to see when scanning the logs. Will be logged
+    /// under the property name "State".
+    /// </param>
+    /// <param name="label">
+    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// under the property name "Label".
+    /// </param>
+    /// <param name="action">Compiler populated: the name of the member (for instance,
+    /// the method) being logged. Will be logged under the property name "Action"</param>
+    /// <param name="conditionExpression">
+    /// Compiler generated: the expression being tested.
+    /// </param>
+    public static bool FatalIf(this ILogger log,
+                               bool condition,
+                               object? helpfulInformation = null,
+                               [CallerArgumentExpression("helpfulInformation")]
+                               string? label = "",
+                               [CallerMemberName] string action = "",
+                               [CallerArgumentExpression("condition")]
+                               string? conditionExpression = "")
+        => If(log,
+              condition,
+              helpfulInformation,
+              label,
+              LogLevel.Fatal,
+              action,
+              conditionExpression);
+#endif
 }

@@ -1,4 +1,8 @@
+#if EXTENSIONS_LOGGING
 namespace Log.Assert;
+#elif SERILOG
+namespace Serilog.Assert;
+#endif
 
 public static class LogLine
 {

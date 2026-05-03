@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Serilog.Assert\Serilog.Assert.csproj" />
+    <ProjectReference Include="..\Log.Assert\Serilog.Assert.csproj" />
   </ItemGroup>
 
 </Project>
