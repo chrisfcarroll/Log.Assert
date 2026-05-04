@@ -6,17 +6,27 @@ namespace Log.Assert.Tests;
 [TestFixture]
 public class ReadMeTests
 {
+    TestLogger<ReadMeExample> logged = null!;
+    ILogger<ReadMeExample> log = null!;
+
+    [SetUp]
+    public void SetUp()
+    {
+        logged = new TestLogger<ReadMeExample>();
+        log = logged;
+    }
+
     [Test]
     public void ExampleLoggingIsCorrectGivenContractsAllPass()
     {
         new ReadMeExample(log).GoBang("12🍾4💥", 1);
 
-        log.Entries.ForEach(TestContext.WriteLine);
+        logged.Entries.ForEach(TestContext.WriteLine);
 
-        log.Entries.ShouldHaveCount(3);
+        logged.Entries.ShouldHaveCount(3);
 
-        log.Entries[0].Level.ShouldBe(LogLevel.Information);
-        log.Entries[0].Message
+        logged.Entries[0].Level.ShouldBe(LogLevel.Information);
+        logged.Entries[0].Message
             .ShouldContain(nameof(ReadMeExample))
             .ShouldContain("GoBang");
     }
@@ -29,38 +39,33 @@ public class ReadMeTests
         {
             // The method threw. The logging will tell us why:
         }
-        log.Entries.ForEach(TestContext.WriteLine);
+        logged.Entries.ForEach(TestContext.WriteLine);
 
-        log.Entries.ShouldHaveCount(4);
+        logged.Entries.ShouldHaveCount(4);
 
-        log.Entries[1].Message
+        logged.Entries[1].Message
             .ShouldContain(nameof(ReadMeExample))
             .ShouldContain("GoBang")
             .ShouldContain("Precondition Not Null Failed")
             .ShouldContain("target");
-        log.Entries[1].Level.ShouldBe(LogLevel.Error);
+        logged.Entries[1].Level.ShouldBe(LogLevel.Error);
 
-        log.Entries[2].Message
+        logged.Entries[2].Message
             .ShouldContain(nameof(ReadMeExample))
             .ShouldContain("GoBang")
             .ShouldContain("Assertion Failed")
             .ShouldContain("graphemes.LengthInTextElements > 0");
-        log.Entries[3].Level.ShouldBe(LogLevel.Error);
+        logged.Entries[3].Level.ShouldBe(LogLevel.Error);
 
-        log.Entries[3].Message
+        logged.Entries[3].Message
             .ShouldContain(nameof(ReadMeExample))
             .ShouldContain("GoBang")
             .ShouldContain("Precondition Failed")
             .ShouldContain(
                 "0 <= guess && guess <= graphemes.LengthInTextElements"
                 );
-        log.Entries[3].Level.ShouldBe(LogLevel.Error);
+        logged.Entries[3].Level.ShouldBe(LogLevel.Error);
     }
-
-    TestLogger<ReadMeExample> log = null!;
-
-    [SetUp]
-    public void SetUp() => log = new ();
 }
 
 public class ReadMeExample(ILogger<ReadMeExample> log)

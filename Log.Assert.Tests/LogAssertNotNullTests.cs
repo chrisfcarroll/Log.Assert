@@ -7,40 +7,45 @@ namespace Serilog.Assert.Tests;
 [TestFixture]
 public class LogAssertNotNullTests
 {
-    TestLogger log = null!;
+    TestLogger logged = null!;
+    ILogger log = null!;
 
     [SetUp]
-    public void SetUp() => log = new TestLogger();
+    public void SetUp()
+    {
+        logged = new TestLogger();
+        log = logged.Log;
+    }
 
     // ── AssertNotNullOrEmpty ────────────────────────────────────────────
 
     [Test]
     public void AssertNotNullOrEmpty_WhenValid_ReturnsValueAndDoesNotLog()
     {
-        var result = log.Log.AssertNotNullOrEmpty("hello");
+        var result = log.AssertNotNullOrEmpty("hello");
 
         result.ShouldBe("hello");
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void AssertNotNullOrEmpty_WhenNull_LogsError()
     {
         string? value = null;
-        log.Log.AssertNotNullOrEmpty(value);
+        log.AssertNotNullOrEmpty(value);
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Message.ShouldContain("Assertion Not Null Or Empty Failed");
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Assertion Not Null Or Empty Failed");
     }
 
     [Test]
     public void AssertNotNullOrEmpty_WhenEmpty_LogsError()
     {
-        log.Log.AssertNotNullOrEmpty("");
+        log.AssertNotNullOrEmpty("");
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     // ── AssertNotNullOrWhitespace ───────────────────────────────────────
@@ -48,38 +53,38 @@ public class LogAssertNotNullTests
     [Test]
     public void AssertNotNullOrWhitespace_WhenValid_ReturnsValueAndDoesNotLog()
     {
-        var result = log.Log.AssertNotNullOrWhitespace("hello");
+        var result = log.AssertNotNullOrWhitespace("hello");
 
         result.ShouldBe("hello");
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void AssertNotNullOrWhitespace_WhenNull_LogsError()
     {
         string? value = null;
-        log.Log.AssertNotNullOrWhitespace(value);
+        log.AssertNotNullOrWhitespace(value);
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Message.ShouldContain("Assertion Not Null Or Whitespace Failed");
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Assertion Not Null Or Whitespace Failed");
     }
 
     [Test]
     public void AssertNotNullOrWhitespace_WhenWhitespace_LogsError()
     {
-        log.Log.AssertNotNullOrWhitespace("   ");
+        log.AssertNotNullOrWhitespace("   ");
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
     public void AssertNotNullOrWhitespace_WhenEmpty_LogsError()
     {
-        log.Log.AssertNotNullOrWhitespace("");
+        log.AssertNotNullOrWhitespace("");
 
-        log.Entries.ShouldHaveCount(1);
+        logged.Entries.ShouldHaveCount(1);
     }
 
     // ── PreconditionNotNullOrEmpty ──────────────────────────────────────
@@ -87,30 +92,30 @@ public class LogAssertNotNullTests
     [Test]
     public void PreconditionNotNullOrEmpty_WhenValid_ReturnsValueAndDoesNotLog()
     {
-        var result = log.Log.PreconditionNotNullOrEmpty("hello");
+        var result = log.PreconditionNotNullOrEmpty("hello");
 
         result.ShouldBe("hello");
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void PreconditionNotNullOrEmpty_WhenNull_LogsError()
     {
         string? value = null;
-        log.Log.PreconditionNotNullOrEmpty(value);
+        log.PreconditionNotNullOrEmpty(value);
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Message.ShouldContain("Precondition Not Null Or Empty Failed");
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Precondition Not Null Or Empty Failed");
     }
 
     [Test]
     public void PreconditionNotNullOrEmpty_WhenEmpty_LogsError()
     {
-        log.Log.PreconditionNotNullOrEmpty("");
+        log.PreconditionNotNullOrEmpty("");
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     // ── PreconditionNotNullOrWhitespace ─────────────────────────────────
@@ -118,30 +123,30 @@ public class LogAssertNotNullTests
     [Test]
     public void PreconditionNotNullOrWhitespace_WhenValid_ReturnsValueAndDoesNotLog()
     {
-        var result = log.Log.PreconditionNotNullOrWhitespace("hello");
+        var result = log.PreconditionNotNullOrWhitespace("hello");
 
         result.ShouldBe("hello");
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void PreconditionNotNullOrWhitespace_WhenNull_LogsError()
     {
         string? value = null;
-        log.Log.PreconditionNotNullOrWhitespace(value);
+        log.PreconditionNotNullOrWhitespace(value);
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Message.ShouldContain("Precondition Not Null Or Whitespace Failed");
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Precondition Not Null Or Whitespace Failed");
     }
 
     [Test]
     public void PreconditionNotNullOrWhitespace_WhenWhitespace_LogsError()
     {
-        log.Log.PreconditionNotNullOrWhitespace("   ");
+        log.PreconditionNotNullOrWhitespace("   ");
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     // ── PostconditionNotNullOrEmpty ─────────────────────────────────────
@@ -149,30 +154,30 @@ public class LogAssertNotNullTests
     [Test]
     public void PostconditionNotNullOrEmpty_WhenValid_ReturnsValueAndDoesNotLog()
     {
-        var result = log.Log.PostconditionNotNullOrEmpty("hello");
+        var result = log.PostconditionNotNullOrEmpty("hello");
 
         result.ShouldBe("hello");
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void PostconditionNotNullOrEmpty_WhenNull_LogsError()
     {
         string? value = null;
-        log.Log.PostconditionNotNullOrEmpty(value);
+        log.PostconditionNotNullOrEmpty(value);
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Message.ShouldContain("Postcondition Not Null Or Empty Failed");
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Postcondition Not Null Or Empty Failed");
     }
 
     [Test]
     public void PostconditionNotNullOrEmpty_WhenEmpty_LogsError()
     {
-        log.Log.PostconditionNotNullOrEmpty("");
+        log.PostconditionNotNullOrEmpty("");
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     // ── PostconditionNotNullOrWhitespace ────────────────────────────────
@@ -180,29 +185,29 @@ public class LogAssertNotNullTests
     [Test]
     public void PostconditionNotNullOrWhitespace_WhenValid_ReturnsValueAndDoesNotLog()
     {
-        var result = log.Log.PostconditionNotNullOrWhitespace("hello");
+        var result = log.PostconditionNotNullOrWhitespace("hello");
 
         result.ShouldBe("hello");
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void PostconditionNotNullOrWhitespace_WhenNull_LogsError()
     {
         string? value = null;
-        log.Log.PostconditionNotNullOrWhitespace(value);
+        log.PostconditionNotNullOrWhitespace(value);
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Message.ShouldContain("Postcondition Not Null Or Whitespace Failed");
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Postcondition Not Null Or Whitespace Failed");
     }
 
     [Test]
     public void PostconditionNotNullOrWhitespace_WhenWhitespace_LogsError()
     {
-        log.Log.PostconditionNotNullOrWhitespace("   ");
+        log.PostconditionNotNullOrWhitespace("   ");
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 }

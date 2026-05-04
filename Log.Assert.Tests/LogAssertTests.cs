@@ -7,70 +7,75 @@ namespace Serilog.Assert.Tests;
 [TestFixture]
 public class LogAssertTests
 {
-    TestLogger log = null!;
+    TestLogger logged = null!;
+    ILogger log = null!;
 
     [SetUp]
-    public void SetUp() => log = new TestLogger();
+    public void SetUp()
+    {
+        logged = new TestLogger();
+        log = logged.Log;
+    }
 
     [Test]
     public void Assert_WhenTrue_DoesNotLog()
     {
-        log.Log.Assert(true, "state");
+        log.Assert(true, "state");
 
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void Assert_WhenFalse_LogsError()
     {
-        log.Log.Assert(false, "state");
+        log.Assert(false, "state");
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Message.ShouldContain("Assertion Failed");
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Assertion Failed");
     }
 
     [Test]
     public void Assert_WhenFalse_IncludesLoggableState()
     {
-        log.Log.Assert(false, "context-value");
+        log.Assert(false, "context-value");
 
-        log.Last.Message.ShouldContain("context-value");
+        logged.Last.Message.ShouldContain("context-value");
     }
 
     [Test]
     public void Assert_WhenFalse_NullState_LogsEmpty()
     {
-        log.Log.Assert(false);
+        log.Assert(false);
 
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
     public void AssertNotNull_WhenNotNull_ReturnsValue()
     {
-        var result = log.Log.AssertNotNull("hello");
+        var result = log.AssertNotNull("hello");
 
         result.ShouldBe("hello");
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void AssertNotNull_WhenNull_ReturnsNullAndLogs()
     {
         string? value = null;
-        var result = log.Log.AssertNotNull(value);
+        var result = log.AssertNotNull(value);
 
         result.ShouldBe(value);
-        log.Entries.ShouldNotBeEmpty();
+        logged.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
     public void AssertNotNull_WithLoggableState_UsesItInMessage()
     {
         string? value = null;
-        log.Log.AssertNotNull(value, "custom message");
+        log.AssertNotNull(value, "custom message");
 
-        log.Entries.ShouldNotBeEmpty();
+        logged.Entries.ShouldNotBeEmpty();
     }
 }

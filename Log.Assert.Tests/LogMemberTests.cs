@@ -7,84 +7,89 @@ namespace Serilog.Assert.Tests;
 [TestFixture]
 public class LogMemberTests
 {
-    TestLogger log = null!;
+    TestLogger logged = null!;
+    ILogger log = null!;
 
     [SetUp]
-    public void SetUp() => log = new TestLogger();
+    public void SetUp()
+    {
+        logged = new TestLogger();
+        log = logged.Log;
+    }
 
     [Test]
     public void Call_DefaultsToInformation()
     {
-        log.Log.Member("state");
+        log.Member("state");
 
-        TestContext.Out.WriteLine(log.Last.Message);
+        TestContext.Out.WriteLine(logged.Last.Message);
 
-        log.Last.Level.ShouldBe(LogLevel.Information);
-        log.Last.Message.ShouldContain("state");
+        logged.Last.Level.ShouldBe(LogLevel.Information);
+        logged.Last.Message.ShouldContain("state");
     }
 
     [Test]
     public void Call_RespectsLogLevel()
     {
 #if EXTENSIONS_LOGGING
-        log.Log.Member("s", logLevel: LogLevel.Critical);
-        log.Last.Level.ShouldBe(LogLevel.Critical);
+        log.Member("s", logLevel: LogLevel.Critical);
+        logged.Last.Level.ShouldBe(LogLevel.Critical);
 #elif SERILOG
-        log.Log.Member("s", logLevel: LogLevel.Fatal);
-        log.Last.Level.ShouldBe(LogLevel.Fatal);
+        log.Member("s", logLevel: LogLevel.Fatal);
+        logged.Last.Level.ShouldBe(LogLevel.Fatal);
 #endif
     }
 
     [Test]
     public void CallAsDebug_LogsAtDebug()
     {
-        log.Log.MemberDebug("state");
+        log.MemberDebug("state");
 
-        log.Last.Level.ShouldBe(LogLevel.Debug);
+        logged.Last.Level.ShouldBe(LogLevel.Debug);
     }
 
 #if EXTENSIONS_LOGGING
     [Test]
     public void CallAsTrace_LogsAtTrace()
     {
-        log.Log.MemberTrace("state");
+        log.MemberTrace("state");
 
-        log.Last.Level.ShouldBe(LogLevel.Trace);
+        logged.Last.Level.ShouldBe(LogLevel.Trace);
     }
 #elif SERILOG
     [Test]
     public void CallAsVerbose_LogsAtVerbose()
     {
-        log.Log.MemberVerbose("state");
+        log.MemberVerbose("state");
 
-        log.Last.Level.ShouldBe(LogLevel.Verbose);
+        logged.Last.Level.ShouldBe(LogLevel.Verbose);
     }
 #endif
 
     [Test]
     public void CallAsWarning_LogsAtWarning()
     {
-        log.Log.MemberWarning("state");
+        log.MemberWarning("state");
 
-        log.Last.Level.ShouldBe(LogLevel.Warning);
+        logged.Last.Level.ShouldBe(LogLevel.Warning);
     }
 
     [Test]
     public void CallAsError_LogsAtError()
     {
-        log.Log.MemberError("state");
+        log.MemberError("state");
 
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
     public void CallWithException_LogsExceptionAtError()
     {
         var ex = new InvalidOperationException("boom");
-        log.Log.MemberException(ex, "ctx");
+        log.MemberException(ex, "ctx");
 
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Exception.ShouldBe(ex);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Exception.ShouldBe(ex);
     }
 
     [Test]
@@ -92,33 +97,33 @@ public class LogMemberTests
     {
         var ex = new InvalidOperationException("boom");
         NUnit.Framework.Assert.Throws<InvalidOperationException>(() =>
-                                                                     log.Log.MemberExceptionThenThrow(ex, helpfulInformation: "ctx"));
-        log.Entries.ShouldNotBeEmpty();
+                                                                     log.MemberExceptionThenThrow(ex, helpfulInformation: "ctx"));
+        logged.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
     public void Call_NullState_LogsEmptyString()
     {
-        log.Log.Member();
+        log.Member();
 
-        log.Entries.ShouldHaveCount(1);
+        logged.Entries.ShouldHaveCount(1);
     }
 
     [Test]
     public void Call_WithStateName_IncludesLabel()
     {
-        log.Log.Member("val", label: "myParam");
+        log.Member("val", label: "myParam");
 
-        log.Last.Message.ShouldContain("myParam=");
+        logged.Last.Message.ShouldContain("myParam=");
     }
 
     [Test]
     public void Call_UsesForLogging()
     {
         var obj = new CustomLoggable();
-        log.Log.Member(obj);
+        log.Member(obj);
 
-        log.Last.Message.ShouldContain("custom-log-output");
+        logged.Last.Message.ShouldContain("custom-log-output");
     }
 
     class CustomLoggable

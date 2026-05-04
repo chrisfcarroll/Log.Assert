@@ -7,70 +7,75 @@ namespace Serilog.Assert.Tests;
 [TestFixture]
 public class LogPreconditionTests
 {
-    TestLogger log = null!;
+    TestLogger logged = null!;
+    ILogger log = null!;
 
     [SetUp]
-    public void SetUp() => log = new TestLogger();
+    public void SetUp()
+    {
+        logged = new TestLogger();
+        log = logged.Log;
+    }
 
     [Test]
     public void Precondition_WhenTrue_DoesNotLog()
     {
-        log.Log.Precondition(true, "state");
+        log.Precondition(true, "state");
 
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void Precondition_WhenFalse_LogsError()
     {
-        log.Log.Precondition(false, "state");
+        log.Precondition(false, "state");
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Message.ShouldContain("Precondition Failed");
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Precondition Failed");
     }
 
     [Test]
     public void Precondition_WhenFalse_IncludesLoggableState()
     {
-        log.Log.Precondition(false, "context-value");
+        log.Precondition(false, "context-value");
 
-        log.Last.Message.ShouldContain("context-value");
+        logged.Last.Message.ShouldContain("context-value");
     }
 
     [Test]
     public void Precondition_WhenFalse_NullState_LogsEmpty()
     {
-        log.Log.Precondition(false);
+        log.Precondition(false);
 
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
     public void PreconditionNotNull_WhenNotNull_ReturnsValue()
     {
-        var result = log.Log.PreconditionNotNull("hello");
+        var result = log.PreconditionNotNull("hello");
 
         result.ShouldBe("hello");
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void PreconditionNotNull_WhenNull_ReturnsNullAndLogs()
     {
         string? value = null;
-        var result = log.Log.PreconditionNotNull(value);
+        var result = log.PreconditionNotNull(value);
 
         result.ShouldBe(value);
-        log.Entries.ShouldNotBeEmpty();
+        logged.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
     public void PreconditionNotNull_WithLoggableState_UsesItInMessage()
     {
         string? value = null;
-        log.Log.PreconditionNotNull(value, "custom message");
+        log.PreconditionNotNull(value, "custom message");
 
-        log.Entries.ShouldNotBeEmpty();
+        logged.Entries.ShouldNotBeEmpty();
     }
 }

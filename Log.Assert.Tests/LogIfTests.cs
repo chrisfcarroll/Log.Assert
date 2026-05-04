@@ -7,60 +7,65 @@ namespace Serilog.Assert.Tests;
 [TestFixture]
 public class LogIfTests
 {
-    TestLogger log = null!;
+    TestLogger logged = null!;
+    ILogger log = null!;
 
     [SetUp]
-    public void SetUp() => log = new TestLogger();
+    public void SetUp()
+    {
+        logged = new TestLogger();
+        log = logged.Log;
+    }
 
     // ── If base ─────────────────────────────────────────────────────────
 
     [Test]
     public void If_WhenTrue_Logs()
     {
-        var result = log.Log.If(true, "some state");
+        var result = log.If(true, "some state");
 
         result.ShouldBeTrue();
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Information);
-        log.Last.Message.ShouldContain("some state");
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Information);
+        logged.Last.Message.ShouldContain("some state");
     }
 
     [Test]
     public void If_WhenFalse_DoesNotLog()
     {
-        var result = log.Log.If(false, "some state");
+        var result = log.If(false, "some state");
 
         result.ShouldBeFalse();
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void If_NullState_LogsEmpty()
     {
-        log.Log.If(true);
+        log.If(true);
 
-        log.Entries.ShouldHaveCount(1);
+        logged.Entries.ShouldHaveCount(1);
     }
 
     [Test]
     public void If_RespectsLogLevel()
     {
 #if EXTENSIONS_LOGGING
-        log.Log.If(true, "state", logLevel: LogLevel.Critical);
-        log.Last.Level.ShouldBe(LogLevel.Critical);
+        log.If(true, "state", logLevel: LogLevel.Critical);
+        logged.Last.Level.ShouldBe(LogLevel.Critical);
 #elif SERILOG
-        log.Log.If(true, "state", logLevel: LogLevel.Fatal);
-        log.Last.Level.ShouldBe(LogLevel.Fatal);
+        log.If(true, "state", logLevel: LogLevel.Fatal);
+        logged.Last.Level.ShouldBe(LogLevel.Fatal);
 #endif
     }
 
     [Test]
     public void If_IncludesStateName_WhenDistinctFromAction()
     {
-        log.Log.If(true, "myValue", label: "myLabel");
+        log.If(true, "myValue", label: "myLabel");
 
-        log.Last.Message.ShouldContain("myLabel=");
-        log.Last.Message.ShouldContain("myValue");
+        logged.Last.Message.ShouldContain("myLabel=");
+        logged.Last.Message.ShouldContain("myValue");
     }
 
     // ── WarnIf ──────────────────────────────────────────────────────────
@@ -68,18 +73,18 @@ public class LogIfTests
     [Test]
     public void WarnIf_WhenTrue_LogsAtWarning()
     {
-        var result = log.Log.WarnIf(true, "warning state");
+        var result = log.WarnIf(true, "warning state");
 
         result.ShouldBeTrue();
-        log.Last.Level.ShouldBe(LogLevel.Warning);
-        log.Last.Message.ShouldContain("warning state");
+        logged.Last.Level.ShouldBe(LogLevel.Warning);
+        logged.Last.Message.ShouldContain("warning state");
     }
 
     [Test]
     public void WarnIf_WhenFalse_DoesNotLog()
     {
-        log.Log.WarnIf(false, "x").ShouldBeFalse();
-        log.Entries.ShouldBeEmpty();
+        log.WarnIf(false, "x").ShouldBeFalse();
+        logged.Entries.ShouldBeEmpty();
     }
 
     // ── ErrorIf ─────────────────────────────────────────────────────────
@@ -87,17 +92,17 @@ public class LogIfTests
     [Test]
     public void ErrorIf_WhenTrue_LogsAtError()
     {
-        var result = log.Log.ErrorIf(true, "err state");
+        var result = log.ErrorIf(true, "err state");
 
         result.ShouldBeTrue();
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
     public void ErrorIf_WhenFalse_DoesNotLog()
     {
-        log.Log.ErrorIf(false, "x").ShouldBeFalse();
-        log.Entries.ShouldBeEmpty();
+        log.ErrorIf(false, "x").ShouldBeFalse();
+        logged.Entries.ShouldBeEmpty();
     }
 
     // ── InformationIf ─────────────────────────────────────────────────
@@ -105,18 +110,18 @@ public class LogIfTests
     [Test]
     public void InformationIf_WhenTrue_LogsAtInformation()
     {
-        var result = log.Log.InformationIf(true, "info state");
+        var result = log.InformationIf(true, "info state");
 
         result.ShouldBeTrue();
-        log.Last.Level.ShouldBe(LogLevel.Information);
-        log.Last.Message.ShouldContain("info state");
+        logged.Last.Level.ShouldBe(LogLevel.Information);
+        logged.Last.Message.ShouldContain("info state");
     }
 
     [Test]
     public void InformationIf_WhenFalse_DoesNotLog()
     {
-        log.Log.InformationIf(false, "x").ShouldBeFalse();
-        log.Entries.ShouldBeEmpty();
+        log.InformationIf(false, "x").ShouldBeFalse();
+        logged.Entries.ShouldBeEmpty();
     }
 
     // ── DebugIf ─────────────────────────────────────────────────────────
@@ -124,9 +129,9 @@ public class LogIfTests
     [Test]
     public void DebugIf_WhenTrue_LogsAtDebug()
     {
-        log.Log.DebugIf(true, "debug state");
+        log.DebugIf(true, "debug state");
 
-        log.Last.Level.ShouldBe(LogLevel.Debug);
+        logged.Last.Level.ShouldBe(LogLevel.Debug);
     }
 
     // ── TraceIf / VerboseIf ─────────────────────────────────────────────
@@ -135,17 +140,17 @@ public class LogIfTests
     [Test]
     public void TraceIf_WhenTrue_LogsAtTrace()
     {
-        log.Log.TraceIf(true, "trace state");
+        log.TraceIf(true, "trace state");
 
-        log.Last.Level.ShouldBe(LogLevel.Trace);
+        logged.Last.Level.ShouldBe(LogLevel.Trace);
     }
 #elif SERILOG
     [Test]
     public void VerboseIf_WhenTrue_LogsAtVerbose()
     {
-        log.Log.VerboseIf(true, "verbose state");
+        log.VerboseIf(true, "verbose state");
 
-        log.Last.Level.ShouldBe(LogLevel.Verbose);
+        logged.Last.Level.ShouldBe(LogLevel.Verbose);
     }
 #endif
 
@@ -155,19 +160,19 @@ public class LogIfTests
     public void ExceptionIf_WhenTrue_LogsExceptionAtError()
     {
         var ex = new InvalidOperationException("boom");
-        var result = log.Log.ExceptionIf(true, ex, "ctx");
+        var result = log.ExceptionIf(true, ex, "ctx");
 
         result.ShouldBeTrue();
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Exception.ShouldBe(ex);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Exception.ShouldBe(ex);
     }
 
     [Test]
     public void ExceptionIf_WhenFalse_DoesNotLog()
     {
-        log.Log.ExceptionIf(false, new Exception("x"), "ctx");
+        log.ExceptionIf(false, new Exception("x"), "ctx");
 
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     // ── ExceptionAndThrowIf ─────────────────────────────────────────────
@@ -177,16 +182,16 @@ public class LogIfTests
     {
         var ex = new InvalidOperationException("boom");
         NUnit.Framework.Assert.Throws<InvalidOperationException>(() =>
-                                                                     log.Log.ExceptionAndThrowIf(true, ex, "ctx"));
-        log.Entries.ShouldNotBeEmpty();
+                                                                     log.ExceptionAndThrowIf(true, ex, "ctx"));
+        logged.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
     public void ExceptionAndThrowIf_WhenFalse_DoesNothing()
     {
-        log.Log.ExceptionAndThrowIf(false, new Exception("x"));
+        log.ExceptionAndThrowIf(false, new Exception("x"));
 
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     // ── Return value semantics ──────────────────────────────────────────
@@ -194,13 +199,13 @@ public class LogIfTests
     [Test]
     public void If_ReturnsTrueWhenConditionTrue()
     {
-        log.Log.If(true).ShouldBeTrue();
+        log.If(true).ShouldBeTrue();
     }
 
     [Test]
     public void If_ReturnsFalseWhenConditionFalse()
     {
-        log.Log.If(false).ShouldBeFalse();
+        log.If(false).ShouldBeFalse();
     }
 
     // ── ILoggable / ForLogging integration ─────────────────────────
@@ -209,9 +214,9 @@ public class LogIfTests
     public void If_UsesForLogging()
     {
         var loggableValue = new HasForLogging();
-        log.Log.If(true, loggableValue);
+        log.If(true, loggableValue);
 
-        log.Last.Message.ShouldContain("custom-loggable");
+        logged.Last.Message.ShouldContain("custom-loggable");
     }
 
     class HasForLogging

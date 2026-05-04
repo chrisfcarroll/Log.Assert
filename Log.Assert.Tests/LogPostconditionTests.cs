@@ -7,70 +7,75 @@ namespace Serilog.Assert.Tests;
 [TestFixture]
 public class LogPostconditionTests
 {
-    TestLogger log = null!;
+    TestLogger logged = null!;
+    ILogger log = null!;
 
     [SetUp]
-    public void SetUp() => log = new TestLogger();
+    public void SetUp()
+    {
+        logged = new TestLogger();
+        log = logged.Log;
+    }
 
     [Test]
     public void Postcondition_WhenTrue_DoesNotLog()
     {
-        log.Log.Postcondition(true, "state");
+        log.Postcondition(true, "state");
 
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void Postcondition_WhenFalse_LogsError()
     {
-        log.Log.Postcondition(false, "state");
+        log.Postcondition(false, "state");
 
-        log.Entries.ShouldHaveCount(1);
-        log.Last.Level.ShouldBe(LogLevel.Error);
-        log.Last.Message.ShouldContain("Postcondition Failed");
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Postcondition Failed");
     }
 
     [Test]
     public void Postcondition_WhenFalse_IncludesLoggableState()
     {
-        log.Log.Postcondition(false, "context-value");
+        log.Postcondition(false, "context-value");
 
-        log.Last.Message.ShouldContain("context-value");
+        logged.Last.Message.ShouldContain("context-value");
     }
 
     [Test]
     public void Postcondition_WhenFalse_NullState_LogsEmpty()
     {
-        log.Log.Postcondition(false);
+        log.Postcondition(false);
 
-        log.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
     public void PostconditionNotNull_WhenNotNull_ReturnsValue()
     {
-        var result = log.Log.PostconditionNotNull("hello");
+        var result = log.PostconditionNotNull("hello");
 
         result.ShouldBe("hello");
-        log.Entries.ShouldBeEmpty();
+        logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
     public void PostconditionNotNull_WhenNull_ReturnsNullAndLogs()
     {
         string? value = null;
-        var result = log.Log.PostconditionNotNull(value);
+        var result = log.PostconditionNotNull(value);
 
         result.ShouldBe(value);
-        log.Entries.ShouldNotBeEmpty();
+        logged.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
     public void PostconditionNotNull_WithLoggableState_UsesItInMessage()
     {
         string? value = null;
-        log.Log.PostconditionNotNull(value, "custom message");
+        log.PostconditionNotNull(value, "custom message");
 
-        log.Entries.ShouldNotBeEmpty();
+        logged.Entries.ShouldNotBeEmpty();
     }
 }
