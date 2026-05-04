@@ -21,7 +21,7 @@ public static class LogMe
     {
         if(!log.IsEnabled(logLevel)) return;
         log.Write(logLevel,
-                LogLine.Me,
+                LogLine.me,
                 action,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                 (helpfulInformation ?? "").ForLogging());
@@ -37,7 +37,7 @@ public static class LogMe
     {
         if(!log.IsEnabled(LogLevel.Debug)) return;
         log.Write(LogLevel.Debug,
-                LogLine.MeWithLine,
+                LogLine.meWithLine,
                 action,
                 line,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -55,7 +55,7 @@ public static class LogMe
     {
         if(!log.IsEnabled(LogLevel.Trace)) return;
         log.Write(LogLevel.Trace,
-                LogLine.MeWithLine,
+                LogLine.meWithLine,
                 action,
                 line,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -72,7 +72,7 @@ public static class LogMe
     {
         if(!log.IsEnabled(LogLevel.Verbose)) return;
         log.Write(LogLevel.Verbose,
-                LogLine.MeWithLine,
+                LogLine.meWithLine,
                 action,
                 line,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -115,7 +115,7 @@ public static class LogMe
         ex ??= new ApplicationException(message: $"Exception in {action}");
         if(!log.IsEnabled(LogLevel.Error)) return;
         log.Error(ex,
-                     LogLine.MeException,
+                     LogLine.meException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                      (helpfulInformation ?? "").ForLogging());
@@ -132,7 +132,7 @@ public static class LogMe
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
         log.Error(ex,
-                     LogLine.MeException,
+                     LogLine.meException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                      (helpfulInformation ?? "").ForLogging());
@@ -154,7 +154,7 @@ public static class LogMe
         ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
                                                  $"because Exception in {action}");
         log.Fatal(ex,
-                     LogLine.MeException,
+                     LogLine.meException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                      (helpfulInformation ?? "").ForLogging());
@@ -175,7 +175,7 @@ public static class LogMe
         ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
                                                  $"because Exception in {action}");
         log.Fatal(ex,
-                     LogLine.MeException,
+                     LogLine.meException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                      (helpfulInformation ?? "").ForLogging());

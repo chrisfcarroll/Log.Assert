@@ -7,7 +7,7 @@ namespace Serilog.Assert;
 /// <summary>
 /// The structured log message templates used by Log.Assert methods.
 ///
-/// <p>To use different templates, overwrite these fields with your own strings.
+/// <p>To use different templates, overwrite these properties with your own strings.
 /// Logged arguments will be matched to structured logging Properties in the normal
 /// left-to-right manner used by both extensions.logging and Serilog.</p>
 ///
@@ -47,37 +47,168 @@ namespace Serilog.Assert;
 /// </item>
 /// </list>
 /// </summary>
-#pragma warning disable CS1591 // field names are self-documenting
 public static class LogLine
 {
-    public static string Me = Defaults.Me;
-    public static string MeWithLine = Defaults.MeWithLine;
-    public static string MeException = Defaults.MeException;
+    internal static string me = Defaults.Me;
+    internal static string meWithLine = Defaults.MeWithLine;
+    internal static string meException = Defaults.MeException;
 
-    public static string AssertionFailed = Defaults.AssertionFailed;
-    public static string AssertionNotNullFailed = Defaults.AssertionNotNullFailed;
-    public static string AssertionNotNullOrEmptyFailed = Defaults.AssertionNotNullOrEmptyFailed;
-    public static string AssertionNotNullOrWhitespaceFailed = Defaults.AssertionNotNullOrWhitespaceFailed;
+    internal static string assertionFailed = Defaults.AssertionFailed;
+    internal static string assertionNotNullFailed = Defaults.AssertionNotNullFailed;
+    internal static string assertionNotNullOrEmptyFailed = Defaults.AssertionNotNullOrEmptyFailed;
+    internal static string assertionNotNullOrWhitespaceFailed = Defaults.AssertionNotNullOrWhitespaceFailed;
 
-    public static string PreconditionFailed = Defaults.PreconditionFailed;
-    public static string PreconditionNotNullFailed = Defaults.PreconditionNotNullFailed;
-    public static string PreconditionNotNullOrEmptyFailed = Defaults.PreconditionNotNullOrEmptyFailed;
-    public static string PreconditionNotNullOrWhitespaceFailed = Defaults.PreconditionNotNullOrWhitespaceFailed;
+    internal static string preconditionFailed = Defaults.PreconditionFailed;
+    internal static string preconditionNotNullFailed = Defaults.PreconditionNotNullFailed;
+    internal static string preconditionNotNullOrEmptyFailed = Defaults.PreconditionNotNullOrEmptyFailed;
+    internal static string preconditionNotNullOrWhitespaceFailed = Defaults.PreconditionNotNullOrWhitespaceFailed;
 
-    public static string PostconditionFailed = Defaults.PostconditionFailed;
-    public static string PostconditionNotNullFailed = Defaults.PostconditionNotNullFailed;
-    public static string PostconditionNotNullOrEmptyFailed = Defaults.PostconditionNotNullOrEmptyFailed;
-    public static string PostconditionNotNullOrWhitespaceFailed = Defaults.PostconditionNotNullOrWhitespaceFailed;
+    internal static string postconditionFailed = Defaults.PostconditionFailed;
+    internal static string postconditionNotNullFailed = Defaults.PostconditionNotNullFailed;
+    internal static string postconditionNotNullOrEmptyFailed = Defaults.PostconditionNotNullOrEmptyFailed;
+    internal static string postconditionNotNullOrWhitespaceFailed = Defaults.PostconditionNotNullOrWhitespaceFailed;
 
-    public static string Conditional = Defaults.Conditional;
-    public static string ConditionalWithLine = Defaults.ConditionalWithLine;
-    public static string ExceptionConditional = Defaults.ExceptionConditional;
+    internal static string conditional = Defaults.Conditional;
+    internal static string conditionalWithLine = Defaults.ConditionalWithLine;
+    internal static string exceptionConditional = Defaults.ExceptionConditional;
+
+    /// <summary>
+    /// <p>Used by <see cref="LogMe.Me"/>.</p>
+    /// <p>This template should use 3 properties. The default names from left to right are: Action, Label, @State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string Me { get => me; set { if (value is { Length: <= 255 }) me = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogMe.MeDebug"/>, <c>MeTrace()</c>, <c>MeVerbose()</c>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Line, Label, @State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string MeWithLine { get => meWithLine; set { if (value is { Length: <= 255 }) meWithLine = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogMe.MeException"/>, <see cref="LogMe.MeExceptionThenThrow"/>,
+    /// <c>MeCriticalExceptionThenExitProcessWithCode()</c>, <c>MeFatalExceptionThenExitProcessWithCode()</c>.</p>
+    /// <p>This template should use 3 properties. The default names from left to right are: Action, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string MeException { get => meException; set { if (value is { Length: <= 255 }) meException = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.Assert"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Assertion, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string AssertionFailed { get => assertionFailed; set { if (value is { Length: <= 255 }) assertionFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.AssertNotNull{T}"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Subject, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string AssertionNotNullFailed { get => assertionNotNullFailed; set { if (value is { Length: <= 255 }) assertionNotNullFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.AssertNotNullOrEmpty"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Subject, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string AssertionNotNullOrEmptyFailed { get => assertionNotNullOrEmptyFailed; set { if (value is { Length: <= 255 }) assertionNotNullOrEmptyFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.AssertNotNullOrWhitespace"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Subject, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string AssertionNotNullOrWhitespaceFailed { get => assertionNotNullOrWhitespaceFailed; set { if (value is { Length: <= 255 }) assertionNotNullOrWhitespaceFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.Precondition"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Assertion, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string PreconditionFailed { get => preconditionFailed; set { if (value is { Length: <= 255 }) preconditionFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.PreconditionNotNull{T}"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Subject, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string PreconditionNotNullFailed { get => preconditionNotNullFailed; set { if (value is { Length: <= 255 }) preconditionNotNullFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.PreconditionNotNullOrEmpty"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Subject, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string PreconditionNotNullOrEmptyFailed { get => preconditionNotNullOrEmptyFailed; set { if (value is { Length: <= 255 }) preconditionNotNullOrEmptyFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.PreconditionNotNullOrWhitespace"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Subject, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string PreconditionNotNullOrWhitespaceFailed { get => preconditionNotNullOrWhitespaceFailed; set { if (value is { Length: <= 255 }) preconditionNotNullOrWhitespaceFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.Postcondition"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Assertion, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string PostconditionFailed { get => postconditionFailed; set { if (value is { Length: <= 255 }) postconditionFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.PostconditionNotNull{T}"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Subject, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string PostconditionNotNullFailed { get => postconditionNotNullFailed; set { if (value is { Length: <= 255 }) postconditionNotNullFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.PostconditionNotNullOrEmpty"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Subject, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string PostconditionNotNullOrEmptyFailed { get => postconditionNotNullOrEmptyFailed; set { if (value is { Length: <= 255 }) postconditionNotNullOrEmptyFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogAssert.PostconditionNotNullOrWhitespace"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Subject, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string PostconditionNotNullOrWhitespaceFailed { get => postconditionNotNullOrWhitespaceFailed; set { if (value is { Length: <= 255 }) postconditionNotNullOrWhitespaceFailed = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogConditionally.If"/>, <c>InformationIf()</c>, <c>WarnIf()</c>,
+    /// <c>ErrorIf()</c>, <c>CriticalIf()</c>/<c>FatalIf()</c>,
+    /// <see cref="LogIfNot.IfNot"/>, <c>InformationIfNot()</c>, <c>WarnIfNot()</c>,
+    /// <c>ErrorIfNot()</c>, <c>CriticalIfNot()</c>/<c>FatalIfNot()</c>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Condition, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string Conditional { get => conditional; set { if (value is { Length: <= 255 }) conditional = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogConditionally.DebugIf"/>, <c>TraceIf()</c>/<c>VerboseIf()</c>,
+    /// <see cref="LogIfNot.DebugIfNot"/>, <c>TraceIfNot()</c>/<c>VerboseIfNot()</c>.</p>
+    /// <p>This template should use 5 properties. The default names from left to right are: Action, Line, Condition, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string ConditionalWithLine { get => conditionalWithLine; set { if (value is { Length: <= 255 }) conditionalWithLine = value; } }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogException.ExceptionIf"/>, <see cref="LogException.ExceptionAndThrowIf"/>.</p>
+    /// <p>This template should use 4 properties. The default names from left to right are: Action, Condition, Label, State.</p>
+    /// <p>Setting this property to null or to a string longer than 255 will be silently ignored.</p>
+    /// </summary>
+    public static string ExceptionConditional { get => exceptionConditional; set { if (value is { Length: <= 255 }) exceptionConditional = value; } }
 
 
     /// <summary>
     /// The default structured log message templates used by Log.Assert methods.
     /// </summary>
     /// <seealso cref="LogLine"/>
+    #pragma warning disable CS1591 // constant names are self-documenting
     public static class Defaults
     {
         public const string Me = "{Action}({Label}{@State})";

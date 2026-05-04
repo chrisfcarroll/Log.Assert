@@ -50,7 +50,7 @@ public static class LogException
         ex ??= new ApplicationException(message: $"Exception in {action}");
         log.Write(LogLevel.Error,
                 ex,
-                LogLine.ExceptionConditional,
+                LogLine.exceptionConditional,
                 action,
                 conditionExpression,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -99,7 +99,7 @@ public static class LogException
         if (log.IsEnabled(LogLevel.Error))
             log.Write(LogLevel.Error,
                     ex,
-                    LogLine.ExceptionConditional,
+                    LogLine.exceptionConditional,
                     action,
                     conditionExpression,
                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),

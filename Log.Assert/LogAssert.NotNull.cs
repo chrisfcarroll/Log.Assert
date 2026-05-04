@@ -21,7 +21,7 @@ public static partial class LogAssert
     {
         if (string.IsNullOrEmpty(it))
         {
-            log.Error(LogLine.AssertionNotNullOrEmptyFailed,
+            log.Error(LogLine.assertionNotNullOrEmptyFailed,
                          action,
                          subject,
                          StateLabelIfHelpful(action, label, helpfulInformation),
@@ -45,7 +45,7 @@ public static partial class LogAssert
     {
         if (string.IsNullOrWhiteSpace(it))
         {
-            log.Error(LogLine.AssertionNotNullOrWhitespaceFailed,
+            log.Error(LogLine.assertionNotNullOrWhitespaceFailed,
                          action,
                          subject,
                          StateLabelIfHelpful(action, label, helpfulInformation),
@@ -69,7 +69,7 @@ public static partial class LogAssert
     {
         if (string.IsNullOrEmpty(it))
         {
-            log.Error(LogLine.PreconditionNotNullOrEmptyFailed,
+            log.Error(LogLine.preconditionNotNullOrEmptyFailed,
                          action,
                          subject,
                          StateLabelIfHelpful(action, label, helpfulInformation),
@@ -93,7 +93,7 @@ public static partial class LogAssert
     {
         if (string.IsNullOrWhiteSpace(it))
         {
-            log.Error(LogLine.PreconditionNotNullOrWhitespaceFailed,
+            log.Error(LogLine.preconditionNotNullOrWhitespaceFailed,
                          action,
                          subject,
                          StateLabelIfHelpful(action, label, helpfulInformation),
@@ -117,7 +117,7 @@ public static partial class LogAssert
     {
         if (string.IsNullOrEmpty(it))
         {
-            log.Error(LogLine.PostconditionNotNullOrEmptyFailed,
+            log.Error(LogLine.postconditionNotNullOrEmptyFailed,
                          action,
                          subject,
                          StateLabelIfHelpful(action, label, helpfulInformation),
@@ -141,7 +141,7 @@ public static partial class LogAssert
     {
         if (string.IsNullOrWhiteSpace(it))
         {
-            log.Error(LogLine.PostconditionNotNullOrWhitespaceFailed,
+            log.Error(LogLine.postconditionNotNullOrWhitespaceFailed,
                          action,
                          subject,
                          StateLabelIfHelpful(action, label, helpfulInformation),

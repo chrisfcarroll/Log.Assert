@@ -23,7 +23,7 @@ public static class LogIfNot
         if (condition) return true;
         if (!log.IsEnabled(logLevel)) return false;
         log.Write(logLevel,
-                LogLine.Conditional,
+                LogLine.conditional,
                 action,
                 conditionExpression,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -78,7 +78,7 @@ public static class LogIfNot
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Debug)) return false;
         log.Write(LogLevel.Debug,
-                LogLine.ConditionalWithLine,
+                LogLine.conditionalWithLine,
                 action,
                 line,
                 conditionExpression,
@@ -102,7 +102,7 @@ public static class LogIfNot
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Trace)) return false;
         log.Write(LogLevel.Trace,
-                LogLine.ConditionalWithLine,
+                LogLine.conditionalWithLine,
                 action,
                 line,
                 conditionExpression,
@@ -136,7 +136,7 @@ public static class LogIfNot
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Verbose)) return false;
         log.Write(LogLevel.Verbose,
-                LogLine.ConditionalWithLine,
+                LogLine.conditionalWithLine,
                 action,
                 line,
                 conditionExpression,
