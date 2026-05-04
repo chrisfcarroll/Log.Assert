@@ -1,6 +1,8 @@
-using Microsoft.Extensions.Logging;
-
+#if EXTENSIONS_LOGGING
 namespace Log.Assert.Tests;
+#elif SERILOG
+namespace Serilog.Assert.Tests;
+#endif
 
 [TestFixture]
 public class LogPreconditionTests
@@ -13,7 +15,7 @@ public class LogPreconditionTests
     [Test]
     public void Precondition_WhenTrue_DoesNotLog()
     {
-        log.Precondition(true, "state");
+        log.Log.Precondition(true, "state");
 
         NUnit.Framework.Assert.That(log.Entries, Is.Empty);
     }
@@ -21,7 +23,7 @@ public class LogPreconditionTests
     [Test]
     public void Precondition_WhenFalse_LogsError()
     {
-        log.Precondition(false, "state");
+        log.Log.Precondition(false, "state");
 
         NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
         NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
@@ -31,7 +33,7 @@ public class LogPreconditionTests
     [Test]
     public void Precondition_WhenFalse_IncludesLoggableState()
     {
-        log.Precondition(false, "context-value");
+        log.Log.Precondition(false, "context-value");
 
         NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("context-value"));
     }
@@ -39,25 +41,25 @@ public class LogPreconditionTests
     [Test]
     public void Precondition_WhenFalse_NullState_LogsEmpty()
     {
-        log.Precondition(false);
+        log.Log.Precondition(false);
 
         NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
     }
 
     [Test]
-    public void PreconditionNotNull_WhenNotNull_ReturnsTrue()
+    public void PreconditionNotNull_WhenNotNull_ReturnsValue()
     {
-        var result = log.PreconditionNotNull("hello");
+        var result = log.Log.PreconditionNotNull("hello");
 
         NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
         NUnit.Framework.Assert.That(log.Entries, Is.Empty);
     }
 
     [Test]
-    public void PreconditionNotNull_WhenNull_ReturnsFalseAndLogs()
+    public void PreconditionNotNull_WhenNull_ReturnsNullAndLogs()
     {
         string? value = null;
-        var result = log.PreconditionNotNull(value);
+        var result = log.Log.PreconditionNotNull(value);
 
         NUnit.Framework.Assert.That(result, Is.EqualTo(value));
         NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
@@ -67,7 +69,7 @@ public class LogPreconditionTests
     public void PreconditionNotNull_WithLoggableState_UsesItInMessage()
     {
         string? value = null;
-        log.PreconditionNotNull(value, "custom message");
+        log.Log.PreconditionNotNull(value, "custom message");
 
         NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
     }

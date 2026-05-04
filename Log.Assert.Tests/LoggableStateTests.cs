@@ -1,4 +1,8 @@
+#if EXTENSIONS_LOGGING
 namespace Log.Assert.Tests;
+#elif SERILOG
+namespace Serilog.Assert.Tests;
+#endif
 
 [TestFixture]
 public class LoggableStateTests

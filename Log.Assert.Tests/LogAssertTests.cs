@@ -1,6 +1,8 @@
-using Microsoft.Extensions.Logging;
-
+#if EXTENSIONS_LOGGING
 namespace Log.Assert.Tests;
+#elif SERILOG
+namespace Serilog.Assert.Tests;
+#endif
 
 [TestFixture]
 public class LogAssertTests
@@ -13,7 +15,7 @@ public class LogAssertTests
     [Test]
     public void Assert_WhenTrue_DoesNotLog()
     {
-        log.Assert(true, "state");
+        log.Log.Assert(true, "state");
 
         NUnit.Framework.Assert.That(log.Entries, Is.Empty);
     }
@@ -21,7 +23,7 @@ public class LogAssertTests
     [Test]
     public void Assert_WhenFalse_LogsError()
     {
-        log.Assert(false, "state");
+        log.Log.Assert(false, "state");
 
         NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
         NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
@@ -31,7 +33,7 @@ public class LogAssertTests
     [Test]
     public void Assert_WhenFalse_IncludesLoggableState()
     {
-        log.Assert(false, "context-value");
+        log.Log.Assert(false, "context-value");
 
         NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("context-value"));
     }
@@ -39,25 +41,25 @@ public class LogAssertTests
     [Test]
     public void Assert_WhenFalse_NullState_LogsEmpty()
     {
-        log.Assert(false);
+        log.Log.Assert(false);
 
         NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
     }
 
     [Test]
-    public void AssertNotNull_WhenNotNull_ReturnsTrue()
+    public void AssertNotNull_WhenNotNull_ReturnsValue()
     {
-        var result = log.AssertNotNull("hello");
+        var result = log.Log.AssertNotNull("hello");
 
         NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
         NUnit.Framework.Assert.That(log.Entries, Is.Empty);
     }
 
     [Test]
-    public void AssertNotNull_WhenNull_ReturnsFalseAndLogs()
+    public void AssertNotNull_WhenNull_ReturnsNullAndLogs()
     {
         string? value = null;
-        var result = log.AssertNotNull(value);
+        var result = log.Log.AssertNotNull(value);
 
         NUnit.Framework.Assert.That(result, Is.EqualTo(value));
         NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
@@ -67,7 +69,7 @@ public class LogAssertTests
     public void AssertNotNull_WithLoggableState_UsesItInMessage()
     {
         string? value = null;
-        log.AssertNotNull(value, "custom message");
+        log.Log.AssertNotNull(value, "custom message");
 
         NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
     }

@@ -1,9 +1,11 @@
-
-
+#if EXTENSIONS_LOGGING
 namespace Log.Assert.Tests;
+#elif SERILOG
+namespace Serilog.Assert.Tests;
+#endif
 
 [TestFixture]
-public class StateNameIfHelpfulTests
+public class StateLabelIfHelpfulTests
 {
     [Test]
     public void ReturnsEmpty_WhenNull()

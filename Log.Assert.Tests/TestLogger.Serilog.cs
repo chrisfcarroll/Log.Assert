@@ -3,11 +3,6 @@ using Serilog.Events;
 
 namespace Serilog.Assert.Tests;
 
-/// <summary>
-/// A simple test logger that captures log events for test assertions.
-/// Uses a custom sink to collect Serilog LogEvents, then exposes them
-/// as simplified LogEntry records matching the original test pattern.
-/// </summary>
 public class TestLogger
 {
     readonly TestSink _sink = new();

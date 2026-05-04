@@ -1,6 +1,8 @@
-using Microsoft.Extensions.Logging;
-
+#if EXTENSIONS_LOGGING
 namespace Log.Assert.Tests;
+#elif SERILOG
+namespace Serilog.Assert.Tests;
+#endif
 
 [TestFixture]
 public class LogPostconditionTests
@@ -13,7 +15,7 @@ public class LogPostconditionTests
     [Test]
     public void Postcondition_WhenTrue_DoesNotLog()
     {
-        log.Postcondition(true, "state");
+        log.Log.Postcondition(true, "state");
 
         NUnit.Framework.Assert.That(log.Entries, Is.Empty);
     }
@@ -21,7 +23,7 @@ public class LogPostconditionTests
     [Test]
     public void Postcondition_WhenFalse_LogsError()
     {
-        log.Postcondition(false, "state");
+        log.Log.Postcondition(false, "state");
 
         NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
         NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
@@ -31,7 +33,7 @@ public class LogPostconditionTests
     [Test]
     public void Postcondition_WhenFalse_IncludesLoggableState()
     {
-        log.Postcondition(false, "context-value");
+        log.Log.Postcondition(false, "context-value");
 
         NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("context-value"));
     }
@@ -39,25 +41,25 @@ public class LogPostconditionTests
     [Test]
     public void Postcondition_WhenFalse_NullState_LogsEmpty()
     {
-        log.Postcondition(false);
+        log.Log.Postcondition(false);
 
         NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
     }
 
     [Test]
-    public void PostconditionNotNull_WhenNotNull_ReturnsTrue()
+    public void PostconditionNotNull_WhenNotNull_ReturnsValue()
     {
-        var result = log.PostconditionNotNull("hello");
+        var result = log.Log.PostconditionNotNull("hello");
 
         NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
         NUnit.Framework.Assert.That(log.Entries, Is.Empty);
     }
 
     [Test]
-    public void PostconditionNotNull_WhenNull_ReturnsFalseAndLogs()
+    public void PostconditionNotNull_WhenNull_ReturnsNullAndLogs()
     {
         string? value = null;
-        var result = log.PostconditionNotNull(value);
+        var result = log.Log.PostconditionNotNull(value);
 
         NUnit.Framework.Assert.That(result, Is.EqualTo(value));
         NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
@@ -67,7 +69,7 @@ public class LogPostconditionTests
     public void PostconditionNotNull_WithLoggableState_UsesItInMessage()
     {
         string? value = null;
-        log.PostconditionNotNull(value, "custom message");
+        log.Log.PostconditionNotNull(value, "custom message");
 
         NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
     }

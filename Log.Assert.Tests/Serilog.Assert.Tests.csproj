@@ -1,13 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <DefineConstants>$(DefineConstants);SERILOG</DefineConstants>
   </PropertyGroup>
-
+  <ItemGroup>
+    <Compile Remove="TestLogger.ExtensionsLogging.cs" />
+    <Compile Remove="ReadMeTests.ExtensionsLogging.cs" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.0" />
@@ -16,15 +19,10 @@
     <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
     <PackageReference Include="TestBase" Version="5.4.0-preview3" />
   </ItemGroup>
-
   <ItemGroup>
     <Using Include="NUnit.Framework" />
-    <Using Include="Serilog" />
-    <Using Include="Serilog.Assert" />
   </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\Log.Assert\Serilog.Assert.csproj" />
   </ItemGroup>
-
 </Project>
