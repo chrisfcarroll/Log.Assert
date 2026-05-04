@@ -23,9 +23,9 @@ public static class LogLine
     public const string PostconditionNotNullOrEmptyFailed = "{Action}:Postcondition Not Null Or Empty Failed:{Subject}:{Label}{State}";
     public const string PostconditionNotNullOrWhitespaceFailed = "{Action}:Postcondition Not Null Or Whitespace Failed:{Subject}:{Label}{State}";
 
-    public const string Member = "{Action}({Label}{@State})";
-    public const string MemberWithLine = "{Action}:{Line}({Label}{@State})";
-    public const string MemberException = "{Action}({Label}{State})";
+    public const string Me = "{Action}({Label}{@State})";
+    public const string MeWithLine = "{Action}:{Line}({Label}{@State})";
+    public const string MeException = "{Action}({Label}{State})";
 
     public const string Conditional = "{Action}:{Condition}:{Label}{State}";
     public const string ConditionalWithLine = "{Action}:{Line}:{Condition}:{Label}{State}";

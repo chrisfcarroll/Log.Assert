@@ -9,10 +9,10 @@ namespace Serilog.Assert;
 /// <summary>
 /// ILogger extension methods for logging the current Method call.
 /// </summary>
-public static class LogMember
+public static class LogMe
 {
     /// <summary>Log the current member name, optionally with state, at <paramref name="logLevel"/>.</summary>
-    public static void Member(this ILogger log,
+    public static void Me(this ILogger log,
                               object? helpfulInformation = null,
                               [CallerArgumentExpression("helpfulInformation")]
                               string? label = "",
@@ -21,14 +21,14 @@ public static class LogMember
     {
         if(!log.IsEnabled(logLevel)) return;
         log.Write(logLevel,
-                LogLine.Member,
+                LogLine.Me,
                 action,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                 (helpfulInformation ?? "").ForLogging());
     }
 
     /// <summary>Log the current member name at Debug. Also logs line number.</summary>
-    public static void MemberDebug(this ILogger log,
+    public static void MeDebug(this ILogger log,
                                    object? helpfulInformation = null,
                                    [CallerArgumentExpression("helpfulInformation")]
                                    string? label = null,
@@ -37,7 +37,7 @@ public static class LogMember
     {
         if(!log.IsEnabled(LogLevel.Debug)) return;
         log.Write(LogLevel.Debug,
-                LogLine.MemberWithLine,
+                LogLine.MeWithLine,
                 action,
                 line,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -46,7 +46,7 @@ public static class LogMember
 
 #if EXTENSIONS_LOGGING
     /// <summary>Log the current member name at Trace. Also logs line number.</summary>
-    public static void MemberTrace(this ILogger log,
+    public static void MeTrace(this ILogger log,
                                    object? helpfulInformation = null,
                                    [CallerArgumentExpression("helpfulInformation")]
                                    string? label = null,
@@ -55,7 +55,7 @@ public static class LogMember
     {
         if(!log.IsEnabled(LogLevel.Trace)) return;
         log.Write(LogLevel.Trace,
-                LogLine.MemberWithLine,
+                LogLine.MeWithLine,
                 action,
                 line,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -63,7 +63,7 @@ public static class LogMember
     }
 #elif SERILOG
     /// <summary>Log the current member name at Verbose. Also logs line number.</summary>
-    public static void MemberVerbose(this ILogger log,
+    public static void MeVerbose(this ILogger log,
                                      object? helpfulInformation = null,
                                      [CallerArgumentExpression("helpfulInformation")]
                                      string? label = null,
@@ -72,7 +72,7 @@ public static class LogMember
     {
         if(!log.IsEnabled(LogLevel.Verbose)) return;
         log.Write(LogLevel.Verbose,
-                LogLine.MemberWithLine,
+                LogLine.MeWithLine,
                 action,
                 line,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -81,31 +81,31 @@ public static class LogMember
 #endif
 
     /// <summary>Log the current member name at Warning.</summary>
-    public static void MemberWarning(this ILogger log,
+    public static void MeWarning(this ILogger log,
                                      object? helpfulInformation = null,
                                      [CallerArgumentExpression("helpfulInformation")]
                                      string? label = null,
                                      [CallerMemberName] string action = "")
-        => Member(log,
+        => Me(log,
                    helpfulInformation,
                    label,
                    LogLevel.Warning,
                    action);
 
     /// <summary>Log the current member name at Error.</summary>
-    public static void MemberError(this ILogger log,
+    public static void MeError(this ILogger log,
                                    object? helpfulInformation = null,
                                    [CallerArgumentExpression("helpfulInformation")]
                                    string? label = null,
                                    [CallerMemberName] string action = "")
-        => Member(log,
+        => Me(log,
                    helpfulInformation,
                    label,
                    LogLevel.Error,
                    action);
 
     /// <summary>Log <paramref name="ex"/> at Error in the current member.</summary>
-    public static void MemberException(this ILogger log,
+    public static void MeException(this ILogger log,
                                        Exception? ex,
                                        object? helpfulInformation = null,
                                        [CallerArgumentExpression("helpfulInformation")]
@@ -115,7 +115,7 @@ public static class LogMember
         ex ??= new ApplicationException(message: $"Exception in {action}");
         if(!log.IsEnabled(LogLevel.Error)) return;
         log.Error(ex,
-                     LogLine.MemberException,
+                     LogLine.MeException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                      (helpfulInformation ?? "").ForLogging());
@@ -123,7 +123,7 @@ public static class LogMember
 
     /// <summary>Log <paramref name="ex"/> at Error in the current member, then throw.</summary>
     [DoesNotReturn]
-    public static void MemberExceptionThenThrow(this ILogger log,
+    public static void MeExceptionThenThrow(this ILogger log,
                                                 Exception? ex,
                                                 object? helpfulInformation = null,
                                                 [CallerArgumentExpression("helpfulInformation")]
@@ -132,7 +132,7 @@ public static class LogMember
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
         log.Error(ex,
-                     LogLine.MemberException,
+                     LogLine.MeException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                      (helpfulInformation ?? "").ForLogging());
@@ -142,7 +142,7 @@ public static class LogMember
 #if EXTENSIONS_LOGGING
     /// <summary>Log <paramref name="ex"/> at Critical, then <see cref="Environment.Exit"/>.</summary>
     [DoesNotReturn]
-    public static void MemberCriticalExceptionThenExitProcessWithCode(
+    public static void MeCriticalExceptionThenExitProcessWithCode(
                         this ILogger log,
                         Exception? ex,
                         int exitCode,
@@ -154,7 +154,7 @@ public static class LogMember
         ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
                                                  $"because Exception in {action}");
         log.Fatal(ex,
-                     LogLine.MemberException,
+                     LogLine.MeException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                      (helpfulInformation ?? "").ForLogging());
@@ -163,7 +163,7 @@ public static class LogMember
 #elif SERILOG
     /// <summary>Log <paramref name="ex"/> at Fatal, then <see cref="Environment.Exit"/>.</summary>
     [DoesNotReturn]
-    public static void MemberFatalExceptionThenExitProcessWithCode(
+    public static void MeFatalExceptionThenExitProcessWithCode(
                         this ILogger log,
                         Exception? ex,
                         int exitCode,
@@ -175,7 +175,7 @@ public static class LogMember
         ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
                                                  $"because Exception in {action}");
         log.Fatal(ex,
-                     LogLine.MemberException,
+                     LogLine.MeException,
                      action,
                      LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                      (helpfulInformation ?? "").ForLogging());

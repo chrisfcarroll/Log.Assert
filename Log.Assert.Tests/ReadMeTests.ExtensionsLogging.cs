@@ -72,7 +72,7 @@ public class ReadMeExample(ILogger<ReadMeExample> log)
 {
     public string GoBang(string target, int guess)
     {
-        log.Member( helpfulInformation: (target,guess) );
+        log.Me( helpfulInformation: (target,guess) );
         log.PreconditionNotNull(target);
 
         var graphemes = new StringInfo(target??"");
@@ -91,7 +91,7 @@ public class ReadMeExample(ILogger<ReadMeExample> log)
 
         log.PreconditionNotNull(target);
         log.Postcondition(remainder.Length < target.Length);
-        log.Member(remainder);
+        log.Me(remainder);
         return remainder;
     }
 

@@ -5,7 +5,7 @@ namespace Serilog.Assert.Tests;
 #endif
 
 [TestFixture]
-public class LogMemberTests
+public class LogMeTests
 {
     TestLogger logged = null!;
     ILogger log = null!;
@@ -20,7 +20,7 @@ public class LogMemberTests
     [Test]
     public void Call_DefaultsToInformation()
     {
-        log.Member("state");
+        log.Me("state");
 
         TestContext.Out.WriteLine(logged.Last.Message);
 
@@ -32,10 +32,10 @@ public class LogMemberTests
     public void Call_RespectsLogLevel()
     {
 #if EXTENSIONS_LOGGING
-        log.Member("s", logLevel: LogLevel.Critical);
+        log.Me("s", logLevel: LogLevel.Critical);
         logged.Last.Level.ShouldBe(LogLevel.Critical);
 #elif SERILOG
-        log.Member("s", logLevel: LogLevel.Fatal);
+        log.Me("s", logLevel: LogLevel.Fatal);
         logged.Last.Level.ShouldBe(LogLevel.Fatal);
 #endif
     }
@@ -43,7 +43,7 @@ public class LogMemberTests
     [Test]
     public void CallAsDebug_LogsAtDebug()
     {
-        log.MemberDebug("state");
+        log.MeDebug("state");
 
         logged.Last.Level.ShouldBe(LogLevel.Debug);
     }
@@ -52,7 +52,7 @@ public class LogMemberTests
     [Test]
     public void CallAsTrace_LogsAtTrace()
     {
-        log.MemberTrace("state");
+        log.MeTrace("state");
 
         logged.Last.Level.ShouldBe(LogLevel.Trace);
     }
@@ -60,7 +60,7 @@ public class LogMemberTests
     [Test]
     public void CallAsVerbose_LogsAtVerbose()
     {
-        log.MemberVerbose("state");
+        log.MeVerbose("state");
 
         logged.Last.Level.ShouldBe(LogLevel.Verbose);
     }
@@ -69,7 +69,7 @@ public class LogMemberTests
     [Test]
     public void CallAsWarning_LogsAtWarning()
     {
-        log.MemberWarning("state");
+        log.MeWarning("state");
 
         logged.Last.Level.ShouldBe(LogLevel.Warning);
     }
@@ -77,7 +77,7 @@ public class LogMemberTests
     [Test]
     public void CallAsError_LogsAtError()
     {
-        log.MemberError("state");
+        log.MeError("state");
 
         logged.Last.Level.ShouldBe(LogLevel.Error);
     }
@@ -86,7 +86,7 @@ public class LogMemberTests
     public void CallWithException_LogsExceptionAtError()
     {
         var ex = new InvalidOperationException("boom");
-        log.MemberException(ex, "ctx");
+        log.MeException(ex, "ctx");
 
         logged.Last.Level.ShouldBe(LogLevel.Error);
         logged.Last.Exception.ShouldBe(ex);
@@ -97,14 +97,14 @@ public class LogMemberTests
     {
         var ex = new InvalidOperationException("boom");
         NUnit.Framework.Assert.Throws<InvalidOperationException>(() =>
-                                                                     log.MemberExceptionThenThrow(ex, helpfulInformation: "ctx"));
+                                                                     log.MeExceptionThenThrow(ex, helpfulInformation: "ctx"));
         logged.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
     public void Call_NullState_LogsEmptyString()
     {
-        log.Member();
+        log.Me();
 
         logged.Entries.ShouldHaveCount(1);
     }
@@ -112,7 +112,7 @@ public class LogMemberTests
     [Test]
     public void Call_WithStateName_IncludesLabel()
     {
-        log.Member("val", label: "myParam");
+        log.Me("val", label: "myParam");
 
         logged.Last.Message.ShouldContain("myParam=");
     }
@@ -121,7 +121,7 @@ public class LogMemberTests
     public void Call_UsesForLogging()
     {
         var obj = new CustomLoggable();
-        log.Member(obj);
+        log.Me(obj);
 
         logged.Last.Message.ShouldContain("custom-log-output");
     }

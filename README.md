@@ -6,7 +6,7 @@ for sleeker and more incisive logging code.
 ```
 public string GoBang(string target, int guess)
 {
-    log.Member( (target,guess) );
+    log.Me( (target,guess) );
     log.PreconditionNotNull(target);
 
     var graphemes = new StringInfo(target??"");
@@ -26,13 +26,13 @@ public string GoBang(string target, int guess)
 
     log.PreconditionNotNull(target);
     log.Postcondition(remainder.Length < target.Length);
-    log.Member(remainder);
+    log.Me(remainder);
     return remainder;
 }
 ```
 ## What is Logged?
 
-- All methods log the current Method or Member name.
+- All methods log the current method name.
 - Assertions, Pre-, and Post-Conditions log nothing at all if they pass.
 - Assertions, Pre-, and Post-Conditions log the literal failed expression if they fail.
 - log.If() logs nothing at all if the condition is false
@@ -63,7 +63,7 @@ Depending on your logger template configuration:
 
 The custom properties provided to structured logging are:
 
-- All methods log the current Method or Member name as a string `{Action}`
+- All methods log the current method name as a string `{Action}`
 - Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string
 - log.If() and log.IfNot() log their `{Condition}` as a literal code string 
 - All methods log optional helpfulInformation as an object `{@State}` and a string `{Label}`
@@ -71,7 +71,7 @@ The custom properties provided to structured logging are:
 
 So {State} is the only complex property. 
 The {Action} string can be overridden: 
-- `log.Member(action:"Overridden name")`
+- `log.Me(action:"Overridden name")`
 
 Preconditions and postconditions count as assertions not as conditions.
 
@@ -85,12 +85,12 @@ Preconditions and postconditions count as assertions not as conditions.
 All methods accept an optional additonal helpfulInformation parameter, and an optional label for it.
 
 ```
-log.Member()
-log.MemberDebug()
-log.MemberTrace()   //Log.Assert
-log.MemberVerbose() //Serilog.Assert
-log.MemberWarning()
-log.MemberError()
+log.Me()
+log.MeDebug()
+log.MeTrace()   //Log.Assert
+log.MeVerbose() //Serilog.Assert
+log.MeWarning()
+log.MeError()
 
 log.Assert()
 log.AssertNotNull()
@@ -128,28 +128,28 @@ log.FatalIfNot()    //Serilog.Assert
 
 log.ExceptionIf()
 log.ExceptionAndThrowIf()
-log.MemberException()
-log.MemberExceptionThenThrow()
-log.MemberCriticalExceptionThenExitProcessWithCode() //Log.Assert
-log.MemberFatalExceptionThenExitProcessWithCode()    //Serilog.Assert
+log.MeException()
+log.MeExceptionThenThrow()
+log.MeCriticalExceptionThenExitProcessWithCode() //Log.Assert
+log.MeFatalExceptionThenExitProcessWithCode()    //Serilog.Assert
 ```
 
 ## Logging additional helpfulInformation
 
 ```
 //log multiple items of additional state in a ValueTuple or anonymous object.
-log.Member( (this,that,other) );
+log.Me( (this,that,other) );
 
 // By default the log line will auto-label the state:
-"MemberName:(this,that,other)=(value1,value2,value3)"
+"MethodName:(this,that,other)=(value1,value2,value3)"
 
 // You can explicitly label the state:
-log.Member( (this,that,other), "Checkpoints 1 to 3")
-"MemberName:Checkpoints 1 to 3=(value1,value2,value3)"
+log.Me( (this,that,other), "Checkpoints 1 to 3")
+"MethodName:Checkpoints 1 to 3=(value1,value2,value3)"
 
 // additional state can be just a comment:
-log.Member("Comment ...")
-"MemberName:Comment"
+log.Me("Comment ...")
+"MethodName:Comment"
 ```
 
 ### What about performance?

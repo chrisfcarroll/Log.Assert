@@ -28,7 +28,7 @@
     <Title>Log.Assert( it is "A better style of application logging" )</Title>
     <PackageDescription><![CDATA[Log.Assert is a better style of application logging.
 ```
-log.Member();
+log.Me();
 log.PreconditionNotNull(target);
 
 var graphemes = new StringInfo(target??"");
@@ -48,12 +48,12 @@ log.If(graphemes.LengthInTextElements > 0,
 
 log.PreconditionNotNull(target);
 log.Postcondition(remainder.Length < target.Length);
-log.Member(remainder);
+log.Me(remainder);
 return remainder;
 ```
 ## What is Logged?
  
-- All methods log the current Method or Member name.
+- All methods log the current method name.
 - Assertions, Pre-, and Post-Conditions log nothing at all if they pass.
 - Assertions, Pre-, and Post-Conditions log the literal failed expression if they fail.
 - log.If() logs nothing at all if the condition is false
@@ -61,7 +61,7 @@ return remainder;
 - All methods can log additional information, either auto-labelled or explicitly labelled.
 
 ```
-log.Member()
+log.Me()
 
 log.Assert()
 log.AssertNotNull()
@@ -91,9 +91,9 @@ log.ErrorIfNot()
 log.CriticalIfNot()
 log.ExceptionIf()
 log.ExceptionAndThrowIf()
-log.MemberException()
-log.MemberExceptionThenThrow()
-log.MemberCriticalExceptionThenExitProcessWithCode()
+log.MeException()
+log.MeExceptionThenThrow()
+log.MeCriticalExceptionThenExitProcessWithCode()
 ```
 ]]></PackageDescription>
     <PackageReleaseNotes>
