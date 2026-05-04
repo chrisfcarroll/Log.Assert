@@ -17,7 +17,7 @@ public class LogAssertTests
     {
         log.Log.Assert(true, "state");
 
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -25,9 +25,9 @@ public class LogAssertTests
     {
         log.Log.Assert(false, "state");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("Assertion Failed"));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
+        log.Last.Message.ShouldContain("Assertion Failed");
     }
 
     [Test]
@@ -35,7 +35,7 @@ public class LogAssertTests
     {
         log.Log.Assert(false, "context-value");
 
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("context-value"));
+        log.Last.Message.ShouldContain("context-value");
     }
 
     [Test]
@@ -43,7 +43,7 @@ public class LogAssertTests
     {
         log.Log.Assert(false);
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
+        log.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
@@ -51,8 +51,8 @@ public class LogAssertTests
     {
         var result = log.Log.AssertNotNull("hello");
 
-        NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        result.ShouldBe("hello");
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -61,8 +61,8 @@ public class LogAssertTests
         string? value = null;
         var result = log.Log.AssertNotNull(value);
 
-        NUnit.Framework.Assert.That(result, Is.EqualTo(value));
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
+        result.ShouldBe(value);
+        log.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -71,6 +71,6 @@ public class LogAssertTests
         string? value = null;
         log.Log.AssertNotNull(value, "custom message");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
+        log.Entries.ShouldNotBeEmpty();
     }
 }

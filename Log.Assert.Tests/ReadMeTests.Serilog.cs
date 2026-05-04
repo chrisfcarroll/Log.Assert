@@ -1,6 +1,5 @@
 using System.Globalization;
 using Serilog.Events;
-using TestBase;
 
 namespace Serilog.Assert.Tests;
 

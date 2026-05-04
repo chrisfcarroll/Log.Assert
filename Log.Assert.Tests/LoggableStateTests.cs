@@ -11,45 +11,40 @@ public class LoggableStateTests
     public void ForLogging_Null_ReturnsNull()
     {
         object? x = null;
-        NUnit.Framework.Assert.That(x.ForLogging(), Is.Null);
+        x.ForLogging().ShouldBeNull();
     }
 
     [Test]
     public void ForLogging_ValueType_ReturnsSelf()
     {
-        var result = 42.ForLogging();
-        NUnit.Framework.Assert.That(result, Is.EqualTo(42));
+        42.ForLogging().ShouldBe(42);
     }
 
     [Test]
     public void ForLogging_String_ReturnsToString()
     {
-        var result = "hello".ForLogging();
-        NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
+        "hello".ForLogging().ShouldBe("hello");
     }
 
     [Test]
     public void ForLogging_ObjectWithMethod_CallsMethod()
     {
         var obj = new WithForLogging();
-        var result = obj.ForLogging();
-        NUnit.Framework.Assert.That(result, Is.EqualTo("custom-output"));
+        obj.ForLogging().ShouldBe("custom-output");
     }
 
     [Test]
     public void ForLogging_ObjectWithoutMethod_ReturnsToString()
     {
         var obj = new WithoutForLogging();
-        var result = obj.ForLogging();
-        NUnit.Framework.Assert.That(result, Is.EqualTo("WithoutForLogging.ToString"));
+        obj.ForLogging().ShouldBe("WithoutForLogging.ToString");
     }
 
     [Test]
     public void ForLogging_ILoggable_CallsForLogging()
     {
         var obj = new LoggableWithInterface();
-        var result = obj.ForLogging();
-        NUnit.Framework.Assert.That(result, Is.EqualTo("from-interface"));
+        obj.ForLogging().ShouldBe("from-interface");
     }
 
     class WithForLogging

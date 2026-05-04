@@ -19,8 +19,8 @@ public class LogMemberTests
 
         TestContext.Out.WriteLine(log.Last.Message);
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Information));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("state"));
+        log.Last.Level.ShouldBe(LogLevel.Information);
+        log.Last.Message.ShouldContain("state");
     }
 
     [Test]
@@ -28,10 +28,10 @@ public class LogMemberTests
     {
 #if EXTENSIONS_LOGGING
         log.Log.Member("s", logLevel: LogLevel.Critical);
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Critical));
+        log.Last.Level.ShouldBe(LogLevel.Critical);
 #elif SERILOG
         log.Log.Member("s", logLevel: LogLevel.Fatal);
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Fatal));
+        log.Last.Level.ShouldBe(LogLevel.Fatal);
 #endif
     }
 
@@ -40,7 +40,7 @@ public class LogMemberTests
     {
         log.Log.MemberDebug("state");
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Debug));
+        log.Last.Level.ShouldBe(LogLevel.Debug);
     }
 
 #if EXTENSIONS_LOGGING
@@ -49,7 +49,7 @@ public class LogMemberTests
     {
         log.Log.MemberTrace("state");
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Trace));
+        log.Last.Level.ShouldBe(LogLevel.Trace);
     }
 #elif SERILOG
     [Test]
@@ -57,7 +57,7 @@ public class LogMemberTests
     {
         log.Log.MemberVerbose("state");
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Verbose));
+        log.Last.Level.ShouldBe(LogLevel.Verbose);
     }
 #endif
 
@@ -66,7 +66,7 @@ public class LogMemberTests
     {
         log.Log.MemberWarning("state");
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Warning));
+        log.Last.Level.ShouldBe(LogLevel.Warning);
     }
 
     [Test]
@@ -74,7 +74,7 @@ public class LogMemberTests
     {
         log.Log.MemberError("state");
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
+        log.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
@@ -83,8 +83,8 @@ public class LogMemberTests
         var ex = new InvalidOperationException("boom");
         log.Log.MemberException(ex, "ctx");
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
-        NUnit.Framework.Assert.That(log.Last.Exception, Is.SameAs(ex));
+        log.Last.Level.ShouldBe(LogLevel.Error);
+        log.Last.Exception.ShouldBe(ex);
     }
 
     [Test]
@@ -93,7 +93,7 @@ public class LogMemberTests
         var ex = new InvalidOperationException("boom");
         NUnit.Framework.Assert.Throws<InvalidOperationException>(() =>
                                                                      log.Log.MemberExceptionThenThrow(ex, helpfulInformation: "ctx"));
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
+        log.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -101,7 +101,7 @@ public class LogMemberTests
     {
         log.Log.Member();
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
+        log.Entries.ShouldHaveCount(1);
     }
 
     [Test]
@@ -109,7 +109,7 @@ public class LogMemberTests
     {
         log.Log.Member("val", label: "myParam");
 
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("myParam="));
+        log.Last.Message.ShouldContain("myParam=");
     }
 
     [Test]
@@ -118,7 +118,7 @@ public class LogMemberTests
         var obj = new CustomLoggable();
         log.Log.Member(obj);
 
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("custom-log-output"));
+        log.Last.Message.ShouldContain("custom-log-output");
     }
 
     class CustomLoggable

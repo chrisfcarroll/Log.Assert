@@ -19,8 +19,8 @@ public class LogAssertNotNullTests
     {
         var result = log.Log.AssertNotNullOrEmpty("hello");
 
-        NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        result.ShouldBe("hello");
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -29,9 +29,9 @@ public class LogAssertNotNullTests
         string? value = null;
         log.Log.AssertNotNullOrEmpty(value);
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("Assertion Not Null Or Empty Failed"));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
+        log.Last.Message.ShouldContain("Assertion Not Null Or Empty Failed");
     }
 
     [Test]
@@ -39,8 +39,8 @@ public class LogAssertNotNullTests
     {
         log.Log.AssertNotNullOrEmpty("");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     // ── AssertNotNullOrWhitespace ───────────────────────────────────────
@@ -50,8 +50,8 @@ public class LogAssertNotNullTests
     {
         var result = log.Log.AssertNotNullOrWhitespace("hello");
 
-        NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        result.ShouldBe("hello");
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -60,9 +60,9 @@ public class LogAssertNotNullTests
         string? value = null;
         log.Log.AssertNotNullOrWhitespace(value);
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("Assertion Not Null Or Whitespace Failed"));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
+        log.Last.Message.ShouldContain("Assertion Not Null Or Whitespace Failed");
     }
 
     [Test]
@@ -70,8 +70,8 @@ public class LogAssertNotNullTests
     {
         log.Log.AssertNotNullOrWhitespace("   ");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
@@ -79,7 +79,7 @@ public class LogAssertNotNullTests
     {
         log.Log.AssertNotNullOrWhitespace("");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
+        log.Entries.ShouldHaveCount(1);
     }
 
     // ── PreconditionNotNullOrEmpty ──────────────────────────────────────
@@ -89,8 +89,8 @@ public class LogAssertNotNullTests
     {
         var result = log.Log.PreconditionNotNullOrEmpty("hello");
 
-        NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        result.ShouldBe("hello");
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -99,9 +99,9 @@ public class LogAssertNotNullTests
         string? value = null;
         log.Log.PreconditionNotNullOrEmpty(value);
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("Precondition Not Null Or Empty Failed"));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
+        log.Last.Message.ShouldContain("Precondition Not Null Or Empty Failed");
     }
 
     [Test]
@@ -109,8 +109,8 @@ public class LogAssertNotNullTests
     {
         log.Log.PreconditionNotNullOrEmpty("");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     // ── PreconditionNotNullOrWhitespace ─────────────────────────────────
@@ -120,8 +120,8 @@ public class LogAssertNotNullTests
     {
         var result = log.Log.PreconditionNotNullOrWhitespace("hello");
 
-        NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        result.ShouldBe("hello");
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -130,9 +130,9 @@ public class LogAssertNotNullTests
         string? value = null;
         log.Log.PreconditionNotNullOrWhitespace(value);
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("Precondition Not Null Or Whitespace Failed"));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
+        log.Last.Message.ShouldContain("Precondition Not Null Or Whitespace Failed");
     }
 
     [Test]
@@ -140,8 +140,8 @@ public class LogAssertNotNullTests
     {
         log.Log.PreconditionNotNullOrWhitespace("   ");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     // ── PostconditionNotNullOrEmpty ─────────────────────────────────────
@@ -151,8 +151,8 @@ public class LogAssertNotNullTests
     {
         var result = log.Log.PostconditionNotNullOrEmpty("hello");
 
-        NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        result.ShouldBe("hello");
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -161,9 +161,9 @@ public class LogAssertNotNullTests
         string? value = null;
         log.Log.PostconditionNotNullOrEmpty(value);
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("Postcondition Not Null Or Empty Failed"));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
+        log.Last.Message.ShouldContain("Postcondition Not Null Or Empty Failed");
     }
 
     [Test]
@@ -171,8 +171,8 @@ public class LogAssertNotNullTests
     {
         log.Log.PostconditionNotNullOrEmpty("");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     // ── PostconditionNotNullOrWhitespace ────────────────────────────────
@@ -182,8 +182,8 @@ public class LogAssertNotNullTests
     {
         var result = log.Log.PostconditionNotNullOrWhitespace("hello");
 
-        NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        result.ShouldBe("hello");
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -192,9 +192,9 @@ public class LogAssertNotNullTests
         string? value = null;
         log.Log.PostconditionNotNullOrWhitespace(value);
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("Postcondition Not Null Or Whitespace Failed"));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
+        log.Last.Message.ShouldContain("Postcondition Not Null Or Whitespace Failed");
     }
 
     [Test]
@@ -202,7 +202,7 @@ public class LogAssertNotNullTests
     {
         log.Log.PostconditionNotNullOrWhitespace("   ");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
     }
 }

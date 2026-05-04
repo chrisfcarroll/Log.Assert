@@ -17,7 +17,7 @@ public class LogPreconditionTests
     {
         log.Log.Precondition(true, "state");
 
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -25,9 +25,9 @@ public class LogPreconditionTests
     {
         log.Log.Precondition(false, "state");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("Precondition Failed"));
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Error);
+        log.Last.Message.ShouldContain("Precondition Failed");
     }
 
     [Test]
@@ -35,7 +35,7 @@ public class LogPreconditionTests
     {
         log.Log.Precondition(false, "context-value");
 
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("context-value"));
+        log.Last.Message.ShouldContain("context-value");
     }
 
     [Test]
@@ -43,7 +43,7 @@ public class LogPreconditionTests
     {
         log.Log.Precondition(false);
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
+        log.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
@@ -51,8 +51,8 @@ public class LogPreconditionTests
     {
         var result = log.Log.PreconditionNotNull("hello");
 
-        NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        result.ShouldBe("hello");
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -61,8 +61,8 @@ public class LogPreconditionTests
         string? value = null;
         var result = log.Log.PreconditionNotNull(value);
 
-        NUnit.Framework.Assert.That(result, Is.EqualTo(value));
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
+        result.ShouldBe(value);
+        log.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -71,6 +71,6 @@ public class LogPreconditionTests
         string? value = null;
         log.Log.PreconditionNotNull(value, "custom message");
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
+        log.Entries.ShouldNotBeEmpty();
     }
 }

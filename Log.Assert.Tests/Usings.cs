@@ -1,3 +1,5 @@
+global using TestBase;
+
 #if EXTENSIONS_LOGGING
 global using Microsoft.Extensions.Logging;
 global using Log.Assert;

@@ -10,42 +10,42 @@ public class StateLabelIfHelpfulTests
     [Test]
     public void ReturnsEmpty_WhenNull()
     {
-        NUnit.Framework.Assert.That(LogAssert.StateLabelIfHelpful("action", null), Is.EqualTo(""));
+        LogAssert.StateLabelIfHelpful("action", null).ShouldBe("");
     }
 
     [Test]
     public void ReturnsEmpty_WhenEmpty()
     {
-        NUnit.Framework.Assert.That(LogAssert.StateLabelIfHelpful("action", ""), Is.EqualTo(""));
+        LogAssert.StateLabelIfHelpful("action", "").ShouldBe("");
     }
 
     [Test]
     public void ReturnsEmpty_WhenSameAsAction()
     {
-        NUnit.Framework.Assert.That(LogAssert.StateLabelIfHelpful("DoStuff", "DoStuff"), Is.EqualTo(""));
+        LogAssert.StateLabelIfHelpful("DoStuff", "DoStuff").ShouldBe("");
     }
 
     [Test]
     public void ReturnsEmpty_WhenEndsWithForLogging()
     {
-        NUnit.Framework.Assert.That(LogAssert.StateLabelIfHelpful("action", "obj.ForLogging()"), Is.EqualTo(""));
+        LogAssert.StateLabelIfHelpful("action", "obj.ForLogging()").ShouldBe("");
     }
 
     [Test]
     public void ReturnsNameWithColon_WhenHelpful()
     {
-        NUnit.Framework.Assert.That(LogAssert.StateLabelIfHelpful("action", "userId"), Is.EqualTo("userId="));
+        LogAssert.StateLabelIfHelpful("action", "userId").ShouldBe("userId=");
     }
 
     [Test]
     public void ReturnsEmpty_WhenHelpfulInformationIsStringMatchingTrimmedLabel()
     {
-        NUnit.Framework.Assert.That(LogAssert.StateLabelIfHelpful("action", "\"Comment\"", "Comment"), Is.EqualTo(""));
+        LogAssert.StateLabelIfHelpful("action", "\"Comment\"", "Comment").ShouldBe("");
     }
 
     [Test]
     public void ReturnsLabel_WhenHelpfulInformationIsStringNotMatchingLabel()
     {
-        NUnit.Framework.Assert.That(LogAssert.StateLabelIfHelpful("action", "\"myLabel\"", "different"), Is.EqualTo("myLabel="));
+        LogAssert.StateLabelIfHelpful("action", "\"myLabel\"", "different").ShouldBe("myLabel=");
     }
 }

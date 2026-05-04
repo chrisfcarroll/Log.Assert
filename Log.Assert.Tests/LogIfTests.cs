@@ -19,10 +19,10 @@ public class LogIfTests
     {
         var result = log.Log.If(true, "some state");
 
-        NUnit.Framework.Assert.That(result, Is.True);
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Information));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("some state"));
+        result.ShouldBeTrue();
+        log.Entries.ShouldHaveCount(1);
+        log.Last.Level.ShouldBe(LogLevel.Information);
+        log.Last.Message.ShouldContain("some state");
     }
 
     [Test]
@@ -30,8 +30,8 @@ public class LogIfTests
     {
         var result = log.Log.If(false, "some state");
 
-        NUnit.Framework.Assert.That(result, Is.False);
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        result.ShouldBeFalse();
+        log.Entries.ShouldBeEmpty();
     }
 
     [Test]
@@ -39,7 +39,7 @@ public class LogIfTests
     {
         log.Log.If(true);
 
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.EqualTo(1));
+        log.Entries.ShouldHaveCount(1);
     }
 
     [Test]
@@ -47,10 +47,10 @@ public class LogIfTests
     {
 #if EXTENSIONS_LOGGING
         log.Log.If(true, "state", logLevel: LogLevel.Critical);
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Critical));
+        log.Last.Level.ShouldBe(LogLevel.Critical);
 #elif SERILOG
         log.Log.If(true, "state", logLevel: LogLevel.Fatal);
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Fatal));
+        log.Last.Level.ShouldBe(LogLevel.Fatal);
 #endif
     }
 
@@ -59,8 +59,8 @@ public class LogIfTests
     {
         log.Log.If(true, "myValue", label: "myLabel");
 
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("myLabel="));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("myValue"));
+        log.Last.Message.ShouldContain("myLabel=");
+        log.Last.Message.ShouldContain("myValue");
     }
 
     // ── WarnIf ──────────────────────────────────────────────────────────
@@ -70,16 +70,16 @@ public class LogIfTests
     {
         var result = log.Log.WarnIf(true, "warning state");
 
-        NUnit.Framework.Assert.That(result, Is.True);
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Warning));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("warning state"));
+        result.ShouldBeTrue();
+        log.Last.Level.ShouldBe(LogLevel.Warning);
+        log.Last.Message.ShouldContain("warning state");
     }
 
     [Test]
     public void WarnIf_WhenFalse_DoesNotLog()
     {
-        NUnit.Framework.Assert.That(log.Log.WarnIf(false, "x"), Is.False);
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        log.Log.WarnIf(false, "x").ShouldBeFalse();
+        log.Entries.ShouldBeEmpty();
     }
 
     // ── ErrorIf ─────────────────────────────────────────────────────────
@@ -89,15 +89,15 @@ public class LogIfTests
     {
         var result = log.Log.ErrorIf(true, "err state");
 
-        NUnit.Framework.Assert.That(result, Is.True);
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
+        result.ShouldBeTrue();
+        log.Last.Level.ShouldBe(LogLevel.Error);
     }
 
     [Test]
     public void ErrorIf_WhenFalse_DoesNotLog()
     {
-        NUnit.Framework.Assert.That(log.Log.ErrorIf(false, "x"), Is.False);
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        log.Log.ErrorIf(false, "x").ShouldBeFalse();
+        log.Entries.ShouldBeEmpty();
     }
 
     // ── InformationIf ─────────────────────────────────────────────────
@@ -107,16 +107,16 @@ public class LogIfTests
     {
         var result = log.Log.InformationIf(true, "info state");
 
-        NUnit.Framework.Assert.That(result, Is.True);
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Information));
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("info state"));
+        result.ShouldBeTrue();
+        log.Last.Level.ShouldBe(LogLevel.Information);
+        log.Last.Message.ShouldContain("info state");
     }
 
     [Test]
     public void InformationIf_WhenFalse_DoesNotLog()
     {
-        NUnit.Framework.Assert.That(log.Log.InformationIf(false, "x"), Is.False);
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        log.Log.InformationIf(false, "x").ShouldBeFalse();
+        log.Entries.ShouldBeEmpty();
     }
 
     // ── DebugIf ─────────────────────────────────────────────────────────
@@ -126,7 +126,7 @@ public class LogIfTests
     {
         log.Log.DebugIf(true, "debug state");
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Debug));
+        log.Last.Level.ShouldBe(LogLevel.Debug);
     }
 
     // ── TraceIf / VerboseIf ─────────────────────────────────────────────
@@ -137,7 +137,7 @@ public class LogIfTests
     {
         log.Log.TraceIf(true, "trace state");
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Trace));
+        log.Last.Level.ShouldBe(LogLevel.Trace);
     }
 #elif SERILOG
     [Test]
@@ -145,7 +145,7 @@ public class LogIfTests
     {
         log.Log.VerboseIf(true, "verbose state");
 
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Verbose));
+        log.Last.Level.ShouldBe(LogLevel.Verbose);
     }
 #endif
 
@@ -157,9 +157,9 @@ public class LogIfTests
         var ex = new InvalidOperationException("boom");
         var result = log.Log.ExceptionIf(true, ex, "ctx");
 
-        NUnit.Framework.Assert.That(result, Is.True);
-        NUnit.Framework.Assert.That(log.Last.Level, Is.EqualTo(LogLevel.Error));
-        NUnit.Framework.Assert.That(log.Last.Exception, Is.SameAs(ex));
+        result.ShouldBeTrue();
+        log.Last.Level.ShouldBe(LogLevel.Error);
+        log.Last.Exception.ShouldBe(ex);
     }
 
     [Test]
@@ -167,7 +167,7 @@ public class LogIfTests
     {
         log.Log.ExceptionIf(false, new Exception("x"), "ctx");
 
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        log.Entries.ShouldBeEmpty();
     }
 
     // ── ExceptionAndThrowIf ─────────────────────────────────────────────
@@ -178,7 +178,7 @@ public class LogIfTests
         var ex = new InvalidOperationException("boom");
         NUnit.Framework.Assert.Throws<InvalidOperationException>(() =>
                                                                      log.Log.ExceptionAndThrowIf(true, ex, "ctx"));
-        NUnit.Framework.Assert.That(log.Entries, Has.Count.GreaterThanOrEqualTo(1));
+        log.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -186,7 +186,7 @@ public class LogIfTests
     {
         log.Log.ExceptionAndThrowIf(false, new Exception("x"));
 
-        NUnit.Framework.Assert.That(log.Entries, Is.Empty);
+        log.Entries.ShouldBeEmpty();
     }
 
     // ── Return value semantics ──────────────────────────────────────────
@@ -194,13 +194,13 @@ public class LogIfTests
     [Test]
     public void If_ReturnsTrueWhenConditionTrue()
     {
-        NUnit.Framework.Assert.That(log.Log.If(true), Is.True);
+        log.Log.If(true).ShouldBeTrue();
     }
 
     [Test]
     public void If_ReturnsFalseWhenConditionFalse()
     {
-        NUnit.Framework.Assert.That(log.Log.If(false), Is.False);
+        log.Log.If(false).ShouldBeFalse();
     }
 
     // ── ILoggable / ForLogging integration ─────────────────────────
@@ -211,7 +211,7 @@ public class LogIfTests
         var loggableValue = new HasForLogging();
         log.Log.If(true, loggableValue);
 
-        NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("custom-loggable"));
+        log.Last.Message.ShouldContain("custom-loggable");
     }
 
     class HasForLogging
