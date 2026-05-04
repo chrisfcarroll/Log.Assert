@@ -119,7 +119,8 @@ log.FatalIf()    //Serilog.Assert
 log.IfNot()
 log.InformationIfNot()
 log.DebugIfNot()
-log.TraceIfNot()
+log.TraceIfNot()    //Log.Assert
+log.VerboseIfNot()  //Serilog.Assert
 log.WarnIfNot()
 log.ErrorIfNot()
 log.CriticalIfNot() //Log.Assert
