@@ -1,4 +1,7 @@
-# Log.Assert( it is "A better style of application logging" ).
+## `Log.Assert(it is "A better style of application logging." )`
+
+Log.Assert and Serilog.Assert are a sleeker and more incisive way to write application logging code.
+
 ```
 public string GoBang(string target, int guess)
 {
@@ -34,20 +37,49 @@ public string GoBang(string target, int guess)
 - log.If() logs nothing at all if the condition is false
 - log.If() logs the literal condition expression if it is true
 - All methods can log additional information, either auto-labelled or explicitly labelled.
+ 
+## Do Assertions throw?
+
+No, they log. Traditionally, assertions have run only when code is compiled in debug mode, and are stripped out for release. Log.Assert strongly encourages you to instead keep the assertions and log the failures.
+
+### Do I have to use pre- and post-condition logging everywhere now?
+
+No, you don't.
 
 ## Example output
 
 Depending on your logger template configuration:
 ```
-GoBang((target,guess)=(12🍾4💥, 1))
-GoBang:Precondition Not Null Failed:target:
-GoBang:Assertion Failed:graphemes.LengthInTextElements > 0:
-GoBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
-GoBang:graphemes.LengthInTextElements > 0:Remaining after Removal:(12🍾4💥, 1, 5)
-GoBang:Postcondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
-GoBang(remainder=1🍾4💥)
+[INF] GoBang((target,guess)=(12🍾4💥, 1))
+[ERR] GoBang:Precondition Not Null Failed:target:
+[ERR] GoBang:Assertion Failed:graphemes.LengthInTextElements > 0:
+[ERR] GoBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
+[INF] GoBang:graphemes.LengthInTextElements > 0:Remaining after Removal:(12🍾4💥, 1, 5)
+[ERR] GoBang:Postcondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
+[INF] GoBang(remainder=1🍾4💥)
 ```
-## All Methods
+### Structured Logging
+
+The custom properties provided to structured logging are:
+
+- All methods log the current Method or Member name as a string `{Action}`
+- Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string
+- log.If() and log.IfNot() log their `{Condition}` as a literal code string 
+- All methods log optional helpfulInformation as an object `{@State}` and a string `{Label}`
+- Exceptions log {Exception} just as the frameworks normally do.
+
+So {State} is the only complex property. 
+The {Action} string can be overridden: 
+- `log.Member(action:"Overridden name")`
+
+Preconditions and postconditions count as assertions not as conditions.
+
+### Log Level
+- Assertions, Pre-, and Post-Conditions log at level Error.
+- Other methods default to logging at level Information, with named overload versions for other log levels.
+- Exceptions log at level Error by default.
+
+# All Methods
 
 All methods accept an optional additonal helpfulInformation parameter, and an optional label for it.
 
@@ -118,3 +150,17 @@ log.Member( (this,that,other), "Checkpoints 1 to 3")
 log.Member("Comment ...")
 "MemberName:Comment"
 ```
+
+### What about performance?
+
+For applications where the billionths of a second it takes to compute an assertion success are more critical than knowing about assertion failures, then you will not want to use logged assertions, you can use traditional assertions instead. I mention in passing that programs running on virtual infrastructure or making network calls don't fall into that category.
+
+#### Billionth of a second?
+
+I reckon a typical boolean assertion in a hotspot in a running program won't go beyond your processor's L1 cache, so we're talking clock cycles not milliseconds.
+
+### Reference and Inspiration
+
+The point that logging production assertion failures can be an eye-opener was made some years ago in Jim Coplien's paper, Most Unit Testing is Waste. Why would you test _only_ in a unit test run? Test in production too, it's what the pros do. (I offer no opinion on whether his title is statistically true. Obviously none of _my_ unit tests are waste, because I deleted all the pointless ones).
+
+Proofs of program correctness have not been as fashionable as automated testing for the past thirty years. Now is your change to join the trendsetters before everyone is doing it.
