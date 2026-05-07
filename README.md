@@ -1,4 +1,4 @@
-## `Log.Assert(it is "A better style of application logging." )`
+## `log.Assert(it is "A better style of application logging." )`
 
 Log.Assert and Serilog.Assert are a sleeker and more incisive way to write application logging code.
 
