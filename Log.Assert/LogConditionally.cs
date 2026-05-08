@@ -15,8 +15,9 @@ public static class LogConditionally
     /// </param>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
     /// anything you think would be helpful to see when scanning the logs. Will be logged
@@ -57,8 +58,9 @@ public static class LogConditionally
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Information"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
     /// anything you think would be helpful to see when scanning the logs. Will be logged
@@ -93,8 +95,9 @@ public static class LogConditionally
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Warning"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
     /// anything you think would be helpful to see when scanning the logs. Will be logged
@@ -129,8 +132,9 @@ public static class LogConditionally
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Error"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
     /// anything you think would be helpful to see when scanning the logs. Will be logged
@@ -165,8 +169,9 @@ public static class LogConditionally
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Debug"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
     /// anything you think would be helpful to see when scanning the logs. Will be logged
@@ -208,8 +213,9 @@ public static class LogConditionally
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Trace"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
     /// anything you think would be helpful to see when scanning the logs. Will be logged
@@ -250,8 +256,9 @@ public static class LogConditionally
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Verbose"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
     /// anything you think would be helpful to see when scanning the logs. Will be logged
@@ -295,8 +302,9 @@ public static class LogConditionally
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Critical"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
     /// anything you think would be helpful to see when scanning the logs. Will be logged
@@ -331,8 +339,9 @@ public static class LogConditionally
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Fatal"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="helpfulInformation">
     /// anything you think would be helpful to see when scanning the logs. Will be logged

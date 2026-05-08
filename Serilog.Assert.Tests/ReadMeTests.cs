@@ -12,7 +12,7 @@ public class ReadMeTests
     {
         new ReadMeExample(log.Log).GoBang("12🍾4💥", 1);
 
-        log.Entries.ForEach(e => TestContext.WriteLine(e));
+        log.Entries.ForEach(e => TestContext.Out.WriteLine(e));
 
         log.Entries.ShouldHaveCount(3);
 
@@ -29,7 +29,7 @@ public class ReadMeTests
         {
             // The method threw. The logging will tell us why:
         }
-        log.Entries.ForEach(e => TestContext.WriteLine(e));
+        log.Entries.ForEach(e => TestContext.Out.WriteLine(e));
 
         log.Entries.ShouldHaveCount(4);
 

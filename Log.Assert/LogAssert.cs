@@ -15,8 +15,9 @@ public static partial class LogAssert
     /// If <paramref name="assertion"/> is false, log at <see cref="LogLevel.Error"/>.
     /// Otherwise, do nothing.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="assertion">the value being asserted as true</param>
     /// <param name="assertionExpression">
     /// Compiler generated: the expression being asserted as true.
@@ -88,8 +89,9 @@ public static partial class LogAssert
     /// If <paramref name="preCondition"/> is false, log at <see cref="LogLevel.Error"/>.
     /// Otherwise, do nothing.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="preCondition">the value being asserted as true</param>
     /// <param name="assertionExpression">
     /// Compiler generated: the expression being asserted as true.
@@ -159,8 +161,9 @@ public static partial class LogAssert
     /// If <paramref name="postCondition"/> is false, log at <see cref="LogLevel.Error"/>.
     /// Otherwise, do nothing.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="postCondition">the value being asserted as true</param>
     /// <param name="assertionExpression">
     /// Compiler generated: the expression being asserted as true.

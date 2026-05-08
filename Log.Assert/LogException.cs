@@ -14,8 +14,9 @@ public static class LogException
     /// at <see cref="LogLevel.Error"/>.
     /// Either way, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="ex">
     /// The exception to log. If null, an <see cref="ApplicationException"/> will be created
@@ -62,8 +63,9 @@ public static class LogException
     /// at <see cref="LogLevel.Error"/> then throw it.
     /// Otherwise, return <paramref name="condition"/>.
     /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
-    /// name "State", and log <paramref name="label"/> under the property name "Label".
+    /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
+    /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="ex">
     /// The exception to log. If null, an <see cref="ApplicationException"/> will be created

@@ -21,6 +21,10 @@ public interface ILoggable
     public object? ForLogging();
 }
 
+/// <summary>
+/// Provides a default implementation of <see cref="ILoggable.ForLogging"/>
+/// which works for any object.
+/// </summary>
 public static class LoggableState
 {
     /// <summary>
