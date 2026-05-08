@@ -1,4 +1,10 @@
 global using System.Runtime.CompilerServices;
-global using Serilog;
-global using Serilog.Events;
+
+#if EXTENSIONS_LOGGING
+global using Microsoft.Extensions.Logging;
+
+#elif SERILOG
+
 global using LogLevel = Serilog.Events.LogEventLevel;
+
+#endif

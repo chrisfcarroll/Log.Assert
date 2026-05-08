@@ -112,7 +112,7 @@ log.MemberCriticalExceptionThenExitProcessWithCode()
     <RepositoryUrl>https://github.com/chrisfcarroll/TestBase</RepositoryUrl>
     <RequireLicenseAcceptance>false</RequireLicenseAcceptance>
     <IncludeSymbols>true</IncludeSymbols>
-    <PackageTags>logging;debug;CallerArgumentExpression</PackageTags>
+    <PackageTags>logging;debug;CallerArgumentExpression;Serilog;Microsoft.Extensions.Logging</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 </Project>
