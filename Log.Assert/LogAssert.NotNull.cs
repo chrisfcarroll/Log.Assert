@@ -8,6 +8,7 @@ namespace Serilog.Assert;
 
 public static partial class LogAssert
 {
+    /// <summary>Log error if <paramref name="it"/> is null or empty. Returns <c>it!</c>.</summary>
     [return:NotNull]
     public static string AssertNotNullOrEmpty(this ILogger log,
                                               [NotNull] string? it,
@@ -31,6 +32,7 @@ public static partial class LogAssert
         #pragma warning restore CS8777
     }
 
+    /// <summary>Log error if <paramref name="it"/> is null or whitespace. Returns <c>it!</c>.</summary>
     [return:NotNull]
     public static string AssertNotNullOrWhitespace(this ILogger log,
                                                     [NotNull] string? it,
@@ -54,6 +56,7 @@ public static partial class LogAssert
         #pragma warning restore CS8777
     }
 
+    /// <summary>Log error if <paramref name="it"/> is null or empty. Returns <c>it!</c>.</summary>
     [return:NotNull]
     public static string PreconditionNotNullOrEmpty(this ILogger log,
                                                      [NotNull] string? it,
@@ -77,6 +80,7 @@ public static partial class LogAssert
         #pragma warning restore CS8777
     }
 
+    /// <summary>Log error if <paramref name="it"/> is null or whitespace. Returns <c>it!</c>.</summary>
     [return:NotNull]
     public static string PreconditionNotNullOrWhitespace(this ILogger log,
                                                           [NotNull] string? it,
@@ -100,6 +104,7 @@ public static partial class LogAssert
         #pragma warning restore CS8777
     }
 
+    /// <summary>Log error if <paramref name="it"/> is null or empty. Returns <c>it!</c>.</summary>
     [return:NotNull]
     public static string PostconditionNotNullOrEmpty(this ILogger log,
                                                       [NotNull] string? it,
@@ -123,6 +128,7 @@ public static partial class LogAssert
         #pragma warning restore CS8777
     }
 
+    /// <summary>Log error if <paramref name="it"/> is null or whitespace. Returns <c>it!</c>.</summary>
     [return:NotNull]
     public static string PostconditionNotNullOrWhitespace(this ILogger log,
                                                            [NotNull] string? it,

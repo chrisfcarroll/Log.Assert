@@ -4,6 +4,8 @@ namespace Log.Assert;
 namespace Serilog.Assert;
 #endif
 
+/// <summary>Structured log message templates.</summary>
+#pragma warning disable CS1591 // field names are self-documenting
 public static class LogLine
 {
     public const string AssertionFailed = "{Action}:Assertion Failed:{Assertion}:{Label}{State}";

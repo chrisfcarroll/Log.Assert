@@ -9,6 +9,7 @@ namespace Serilog.Assert;
 /// </summary>
 public static class LogIfNot
 {
+    /// <summary>If <paramref name="condition"/> is false, log. Returns <paramref name="condition"/>.</summary>
     public static bool IfNot(this ILogger log,
                              bool condition,
                              object? helpfulInformation = null,
@@ -30,6 +31,7 @@ public static class LogIfNot
         return false;
     }
 
+    /// <summary>If <paramref name="condition"/> is false, log at Information.</summary>
     public static bool InformationIfNot(this ILogger log,
                                         bool condition,
                                         object? helpfulInformation = null,
@@ -40,6 +42,7 @@ public static class LogIfNot
                                         string? conditionExpression = "")
         => IfNot(log, condition, helpfulInformation, label, LogLevel.Information, action, conditionExpression);
 
+    /// <summary>If <paramref name="condition"/> is false, log at Warning.</summary>
     public static bool WarnIfNot(this ILogger log,
                                  bool condition,
                                  object? helpfulInformation = null,
@@ -50,6 +53,7 @@ public static class LogIfNot
                                  string? conditionExpression = "")
         => IfNot(log, condition, helpfulInformation, label, LogLevel.Warning, action, conditionExpression);
 
+    /// <summary>If <paramref name="condition"/> is false, log at Error.</summary>
     public static bool ErrorIfNot(this ILogger log,
                                   bool condition,
                                   object? helpfulInformation = null,
@@ -60,6 +64,7 @@ public static class LogIfNot
                                   string? conditionExpression = "")
         => IfNot(log, condition, helpfulInformation, label, LogLevel.Error, action, conditionExpression);
 
+    /// <summary>If <paramref name="condition"/> is false, log at Debug.</summary>
     public static bool DebugIfNot(this ILogger log,
                                   bool condition,
                                   object? helpfulInformation = null,
@@ -83,6 +88,7 @@ public static class LogIfNot
     }
 
 #if EXTENSIONS_LOGGING
+    /// <summary>If <paramref name="condition"/> is false, log at Trace.</summary>
     public static bool TraceIfNot(this ILogger log,
                                   bool condition,
                                   object? helpfulInformation = null,
@@ -105,6 +111,7 @@ public static class LogIfNot
         return false;
     }
 
+    /// <summary>If <paramref name="condition"/> is false, log at Critical.</summary>
     public static bool CriticalIfNot(this ILogger log,
                                      bool condition,
                                      object? helpfulInformation = null,
@@ -115,6 +122,7 @@ public static class LogIfNot
                                      string? conditionExpression = "")
         => IfNot(log, condition, helpfulInformation, label, LogLevel.Critical, action, conditionExpression);
 #elif SERILOG
+    /// <summary>If <paramref name="condition"/> is false, log at Verbose.</summary>
     public static bool VerboseIfNot(this ILogger log,
                                     bool condition,
                                     object? helpfulInformation = null,
@@ -137,6 +145,7 @@ public static class LogIfNot
         return false;
     }
 
+    /// <summary>If <paramref name="condition"/> is false, log at Fatal.</summary>
     public static bool FatalIfNot(this ILogger log,
                                   bool condition,
                                   object? helpfulInformation = null,

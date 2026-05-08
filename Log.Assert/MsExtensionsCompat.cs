@@ -4,7 +4,7 @@
 
 namespace Log.Assert;
 
-internal static class MsExtensionsCompat
+static class MsExtensionsCompat
 {
     internal static void Error(this ILogger log, string message, params object?[] args)
         => log.LogError(message, args);

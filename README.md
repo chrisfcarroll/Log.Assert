@@ -1,6 +1,7 @@
 ## `log.Assert(it is "A better style of application logging." )`
 
-Log.Assert and Serilog.Assert are a sleeker and more incisive way to write application logging code.
+Log.Assert and Serilog.Assert add assertion-style application logging to ILogger,
+for sleeker and more incisive logging code.
 
 ```
 public string GoBang(string target, int guess)

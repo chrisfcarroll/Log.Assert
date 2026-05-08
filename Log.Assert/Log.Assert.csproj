@@ -8,9 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Usings.Serilog.cs" />
-  </ItemGroup>
-  <ItemGroup>
     <InternalsVisibleTo Include="Log.Assert.Tests" />
   </ItemGroup>
   <ItemGroup Condition=" $([System.Text.RegularExpressions.Regex]::IsMatch( '$(TargetFramework)', 'net[891].+' )) ">
