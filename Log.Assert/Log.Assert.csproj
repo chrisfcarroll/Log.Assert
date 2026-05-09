@@ -105,11 +105,11 @@ log.MeCriticalExceptionThenExitProcessWithCode()
     <PackageLicenseExpression>LGPL-2.1-or-later</PackageLicenseExpression>
     <Authors>Chris F Carroll</Authors>
     <Owners>Chris F Carroll</Owners>
-    <PackageProjectUrl>https://github.com/chrisfcarroll/TestBase</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/chrisfcarroll/TestBase</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/chrisfcarroll/Log.Assert</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/chrisfcarroll/Log.Assert</RepositoryUrl>
     <RequireLicenseAcceptance>false</RequireLicenseAcceptance>
     <IncludeSymbols>true</IncludeSymbols>
-    <PackageTags>logging;debug;CallerArgumentExpression;Serilog;Microsoft.Extensions.Logging</PackageTags>
+    <PackageTags>logging;monitoring;assertions;debug;CallerArgumentExpression;Serilog;Microsoft.Extensions.Logging</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 </Project>
