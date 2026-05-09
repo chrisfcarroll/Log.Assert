@@ -41,13 +41,11 @@ public class LoggableStateTests
     }
 
     [Test]
-    public void ForLogging_ILoggable_CallsForLoggingNotForLogging()
+    public void ForLogging_ILoggable_CallsForLogging()
     {
-        // ILoggable.ForLogging() is not called by ForLogging — the interface
-        // is just a reminder. But if the class also has ForLogging(), that IS called.
-        var obj = new LoggableWithMethod();
+        var obj = new LoggableWithInterface();
         var result = obj.ForLogging();
-        NUnit.Framework.Assert.That(result, Is.EqualTo("from-method"));
+        NUnit.Framework.Assert.That(result, Is.EqualTo("from-interface"));
     }
 
     class WithForLogging

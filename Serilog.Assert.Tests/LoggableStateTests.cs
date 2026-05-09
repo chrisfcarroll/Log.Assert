@@ -41,11 +41,11 @@ public class LoggableStateTests
     }
 
     [Test]
-    public void ForLogging_ILoggable_CallsForLoggingNotForLogging()
+    public void ForLogging_ILoggable_CallsForLogging()
     {
-        var obj = new LoggableWithMethod();
+        var obj = new LoggableWithInterface();
         var result = obj.ForLogging();
-        NUnit.Framework.Assert.That(result, Is.EqualTo("from-method"));
+        NUnit.Framework.Assert.That(result, Is.EqualTo("from-interface"));
     }
 
     class WithForLogging
