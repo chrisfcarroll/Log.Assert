@@ -25,8 +25,8 @@
     <AssemblyFileVersion>0.1</AssemblyFileVersion>
     <PackageVersion>0.1</PackageVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Title>Log.Assert( it is "A better style of application logging" )</Title>
-    <PackageDescription><![CDATA[Log.Assert is a better style of application logging.
+    <Title>log.Assert(less is " more. More useful logging with less code." )</Title>
+    <PackageDescription><![CDATA[Log.Assert and Serilog.Assert add assertion-style application logging to ILogger.
 ```
 log.Me();
 log.PreconditionNotNull(target);
