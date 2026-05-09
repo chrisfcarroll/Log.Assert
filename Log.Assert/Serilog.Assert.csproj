@@ -50,7 +50,7 @@ return remainder;
 ```
 ## What is Logged?
 
-- All methods log the current method name.
+- All methods log the current method or member name.
 - Assertions, Pre-, and Post-Conditions log nothing at all if they pass.
 - Assertions, Pre-, and Post-Conditions log the literal failed expression if they fail.
 - log.If() logs nothing at all if the condition is false

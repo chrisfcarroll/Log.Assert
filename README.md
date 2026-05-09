@@ -1,7 +1,6 @@
-## `log.Assert(it is "A better style of application logging." )`
+## `log.Assert(less is " more. More useful logging with less code." )`
 
-Log.Assert and Serilog.Assert add assertion-style application logging to ILogger,
-for sleeker and more incisive logging code.
+Log.Assert and Serilog.Assert add assertion-style application logging to ILogger.
 
 ```
 public string GoBang(string target, int guess)
@@ -32,7 +31,7 @@ public string GoBang(string target, int guess)
 ```
 ## What is Logged?
 
-- All methods log the current method name.
+- All methods log the current method or member name.
 - Assertions, Pre-, and Post-Conditions log nothing at all if they pass.
 - Assertions, Pre-, and Post-Conditions log the literal failed expression if they fail.
 - log.If() logs nothing at all if the condition is false
@@ -63,7 +62,7 @@ Depending on your logger template configuration:
 
 The custom properties provided to structured logging are:
 
-- All methods log the current method name as a string `{Action}`
+- All methods log the current method or member name as a string `{Action}`
 - Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string
 - log.If() and log.IfNot() log their `{Condition}` as a literal code string 
 - All methods log optional helpfulInformation as an object `{@State}` and a string `{Label}`
