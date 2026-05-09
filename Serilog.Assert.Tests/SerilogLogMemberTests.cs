@@ -102,7 +102,7 @@ public class SerilogLogMemberTests
     }
 
     [Test]
-    public void Call_UsesToLoggableState()
+    public void Call_UsesForLogging()
     {
         var obj = new CustomLoggable();
         log.Member(obj);
@@ -112,6 +112,6 @@ public class SerilogLogMemberTests
 
     class CustomLoggable
     {
-        public object ToLoggableState() => "custom-log-output";
+        public object ForLogging() => "custom-log-output";
     }
 }

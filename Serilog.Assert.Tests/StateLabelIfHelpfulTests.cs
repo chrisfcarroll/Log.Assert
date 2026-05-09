@@ -22,9 +22,9 @@ public class StateLabelIfHelpfulTests
     }
 
     [Test]
-    public void ReturnsEmpty_WhenEndsWithToLoggableState()
+    public void ReturnsEmpty_WhenEndsWithForLogging()
     {
-        NUnit.Framework.Assert.That(Serilog.Assert.LogAssert.StateLabelIfHelpful("action", "obj.ToLoggableState()"), Is.EqualTo(""));
+        NUnit.Framework.Assert.That(Serilog.Assert.LogAssert.StateLabelIfHelpful("action", "obj.ForLogging()"), Is.EqualTo(""));
     }
 
     [Test]

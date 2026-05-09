@@ -187,21 +187,21 @@ public class LogIfTests
         NUnit.Framework.Assert.That(log.If(false), Is.False);
     }
 
-    // ── ILoggable / ToLoggableState integration ─────────────────────────
+    // ── ILoggable / ForLogging integration ─────────────────────────
 
     [Test]
-    public void If_UsesToLoggableState()
+    public void If_UsesForLogging()
     {
-        var loggableValue = new HasToLoggableState();
+        var loggableValue = new HasForLogging();
         log.If(true, helpfulInformation: loggableValue);
 
         NUnit.Framework.Assert.That(log.Last.Message, Does.Contain("custom-loggable"));
     }
 
-    class HasToLoggableState
+    class HasForLogging
     {
         // ReSharper disable UnusedMember.Local
-        public object ToLoggableState() => "custom-loggable";
+        public object ForLogging() => "custom-loggable";
         // ReSharper restore UnusedMember.Local
     }
 }

@@ -4,65 +4,69 @@ namespace Log.Assert.Tests;
 public class LoggableStateTests
 {
     [Test]
-    public void ToLoggableState_Null_ReturnsNull()
+    public void ForLogging_Null_ReturnsNull()
     {
         object? x = null;
         NUnit.Framework.Assert.That(x.ForLogging(), Is.Null);
     }
 
     [Test]
-    public void ToLoggableState_ValueType_ReturnsSelf()
+    public void ForLogging_ValueType_ReturnsSelf()
     {
         var result = 42.ForLogging();
         NUnit.Framework.Assert.That(result, Is.EqualTo(42));
     }
 
     [Test]
-    public void ToLoggableState_String_ReturnsToString()
+    public void ForLogging_String_ReturnsToString()
     {
         var result = "hello".ForLogging();
         NUnit.Framework.Assert.That(result, Is.EqualTo("hello"));
     }
 
     [Test]
-    public void ToLoggableState_ObjectWithMethod_CallsMethod()
+    public void ForLogging_ObjectWithMethod_CallsMethod()
     {
-        var obj = new WithToLoggableState();
-        var result = obj.ToLoggableState();
+        var obj = new WithForLogging();
+        var result = obj.ForLogging();
         NUnit.Framework.Assert.That(result, Is.EqualTo("custom-output"));
     }
 
     [Test]
-    public void ToLoggableState_ObjectWithoutMethod_ReturnsToString()
+    public void ForLogging_ObjectWithoutMethod_ReturnsToString()
     {
-        var obj = new WithoutToLoggableState();
+        var obj = new WithoutForLogging();
         var result = obj.ForLogging();
-        NUnit.Framework.Assert.That(result, Is.EqualTo("WithoutToLoggableState.ToString"));
+        NUnit.Framework.Assert.That(result, Is.EqualTo("WithoutForLogging.ToString"));
     }
 
     [Test]
-    public void ToLoggableState_ILoggable_CallsToLoggableStateNotForLogging()
+    public void ForLogging_ILoggable_CallsForLoggingNotForLogging()
     {
-        // ILoggable.ForLogging() is not called by ToLoggableState — the interface
-        // is just a reminder. But if the class also has ToLoggableState(), that IS called.
+        // ILoggable.ForLogging() is not called by ForLogging — the interface
+        // is just a reminder. But if the class also has ForLogging(), that IS called.
         var obj = new LoggableWithMethod();
-        var result = obj.ToLoggableState();
+        var result = obj.ForLogging();
         NUnit.Framework.Assert.That(result, Is.EqualTo("from-method"));
     }
 
-    class WithToLoggableState
+    class WithForLogging
     {
-        public object ToLoggableState() => "custom-output";
+        public object ForLogging() => "custom-output";
     }
 
-    class WithoutToLoggableState
+    class WithoutForLogging
     {
-        public override string ToString() => "WithoutToLoggableState.ToString";
+        public override string ToString() => "WithoutForLogging.ToString";
     }
 
-    class LoggableWithMethod : ILoggable
+    class LoggableWithMethod
     {
-        public object? ForLogging() => "from-interface";
-        public object ToLoggableState() => "from-method";
+        public object ForLogging() => "from-method";
+    }
+
+    class LoggableWithInterface : ILoggable
+    {
+        public object ForLogging() => "from-interface";
     }
 }

@@ -103,7 +103,7 @@ public class LogMemberTests
     }
 
     [Test]
-    public void LogMember_UsesToLoggableState()
+    public void LogMember_UsesForLogging()
     {
         var obj = new CustomLoggable();
         log.Member(helpfulInformation: obj);
@@ -114,7 +114,7 @@ public class LogMemberTests
     class CustomLoggable
     {
         // ReSharper disable UnusedMember.Local
-        public object ToLoggableState() => "custom-log-output";
+        public object ForLogging() => "custom-log-output";
         // ReSharper restore UnusedMember.Local
     }
 }

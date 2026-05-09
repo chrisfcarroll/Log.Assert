@@ -24,9 +24,9 @@ public class StateNameIfHelpfulTests
     }
 
     [Test]
-    public void ReturnsEmpty_WhenEndsWithToLoggableState()
+    public void ReturnsEmpty_WhenEndsWithForLogging()
     {
-        NUnit.Framework.Assert.That(LogAssert.StateLabelIfHelpful("action", "obj.ToLoggableState()"), Is.EqualTo(""));
+        NUnit.Framework.Assert.That(LogAssert.StateLabelIfHelpful("action", "obj.ForLogging()"), Is.EqualTo(""));
     }
 
     [Test]

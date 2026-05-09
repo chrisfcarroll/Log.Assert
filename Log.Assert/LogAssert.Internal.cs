@@ -25,7 +25,7 @@ public static partial class LogAssert
                                                object? subject = null)
         => (label is null or ""
             || label.Trim('"') == action
-            || label.EndsWith(".ToLoggableState()")
+            || label.EndsWith(".ForLogging()")
             || (subject is string s && label.Trim('"') == s)
             )
                 ? ""

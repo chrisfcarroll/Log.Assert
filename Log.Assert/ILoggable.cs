@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 #if EXTENSIONS_LOGGING
@@ -8,15 +9,15 @@ namespace Serilog.Assert;
 #endif
 
 /// <summary>
-/// An optional interface to remind you to add
-/// a ToLoggableState() method to your class, to summarize useful state and to
-/// mask or omit sensitive information.
+/// An optional interface to remind you to add a ForLogging() method to your
+/// class, to mask or omit sensitive information and to record only as much
+/// state as is worthwhile.
 /// </summary>
 public interface ILoggable
 {
     /// <summary>
-    /// Return something that usefully logs your object, and masks
-    /// any sensitive information.
+    /// Return worthwhile information about your object that masks or omits
+    /// any sensitive information
     /// </summary>
     public object? ForLogging();
 }
@@ -28,33 +29,40 @@ public interface ILoggable
 public static class LoggableState
 {
     /// <summary>
-    /// Returns something that is loggable. For ValueTypes, returns the value itself.
-    /// Otherwise, returns ToString().
+    /// Returns something that is loggable for an object that has no declared
+    /// ForLogging() method. For ValueTypes, returns the value
+    /// itself. Otherwise, returns ToString().
     ///
-    /// "Override" this fallback method by defining public object ToLoggableState()
-    /// on your classes, and optionally declaring them to implement ILoggable.
+    /// <p>Override this default extension method by defining a
+    /// <c>public object ForLogging()</c> on your class, to mask or omit
+    /// sensitive information, and to control the logging of only as much state as is
+    /// worthwhile.</p>
+    ///
+    /// <p>Optionally declaring your classes as <see cref="ILoggable"/> to
+    /// enforce the override.</p>
     /// </summary>
+    [return:NotNullIfNotNull("state")]
     public static object? ForLogging<T>(this T state)
     {
         return state switch
         {
             null => null,
-            _ when TryInvokeInstanceToLoggableState(state, out var loggable) => loggable,
+            _ when TryInvokeInstanceForLogging(state, out var loggable) => loggable,
             ValueType => state,
             _ => state.ToString()
         };
     }
 
-    static readonly ConcurrentDictionary<Type, MethodInfo?> ToLoggableStateMethodCache = new();
+    static readonly ConcurrentDictionary<Type, MethodInfo?> ForLoggingMethodCache = new();
 
-    static bool TryInvokeInstanceToLoggableState(object obj, out object? loggable)
+    static bool TryInvokeInstanceForLogging(object obj, out object? loggable)
     {
         var type = obj.GetType();
 
-        var method = ToLoggableStateMethodCache.GetOrAdd(type, static t =>
+        var method = ForLoggingMethodCache.GetOrAdd(type, static t =>
         {
             var mi = t.GetMethod(
-                "ToLoggableState",
+                "ForLogging",
                 BindingFlags.Instance | BindingFlags.Public,
                 binder: null,
                 types: Type.EmptyTypes,
@@ -63,11 +71,7 @@ public static class LoggableState
             return mi is not null && mi.ReturnType != typeof(void) ? mi : null;
         });
 
-        if (method is null)
-        {
-            loggable = null;
-            return false;
-        }
+        if (method is null) { loggable = null; return false; }
 
         loggable = method.Invoke(obj, parameters: null);
         return true;
