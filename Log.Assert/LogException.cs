@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 #if EXTENSIONS_LOGGING
 namespace Log.Assert;
 #elif SERILOG
@@ -9,6 +11,126 @@ namespace Serilog.Assert;
 /// </summary>
 public static class LogException
 {
+
+    /// <summary>Log <paramref name="ex"/> at Error in the current member.</summary>
+    public static Exception Exception(this ILogger log,
+                                      Exception? ex,
+                                      object? helpfulInformation = null,
+                                      [CallerArgumentExpression("helpfulInformation")]
+                                      string? label = null,
+                                      [CallerMemberName] string action = "")
+    {
+        ex ??= new ApplicationException(message: $"Exception in {action}");
+        if(!log.IsEnabled(LogLevel.Error)) return ex;
+        log.Error(ex,
+                     TemplateStrings.exception,
+                     action,
+                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
+                     (helpfulInformation ?? "").ForLogging());
+        return ex;
+    }
+
+    /// <summary>Log <paramref name="ex"/> at Error in the current member, then throw.</summary>
+    [DoesNotReturn]
+    public static void ExceptionThenThrow(this ILogger log,
+                                                Exception? ex,
+                                                object? helpfulInformation = null,
+                                                [CallerArgumentExpression("helpfulInformation")]
+                                                string? label = null,
+                                                [CallerMemberName] string action = "")
+    {
+        ex ??= new ApplicationException(message: $"Exception in {action}");
+        log.Error(ex,
+                     TemplateStrings.exception,
+                     action,
+                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
+                     (helpfulInformation ?? "").ForLogging());
+        throw ex;
+    }
+
+    #if EXTENSIONS_LOGGING
+
+    /// <summary>Log <paramref name="ex"/> at Critical in the current member, then throw it.</summary>
+    [DoesNotReturn]
+    public static void CriticalThenThrow(this ILogger log,
+                                         Exception? ex,
+                                         object? helpfulInformation = null,
+                                         [CallerArgumentExpression("helpfulInformation")]
+                                         string? label = null,
+                                         [CallerMemberName] string action = "")
+    {
+        ex ??= new ApplicationException(message: $"Exception in {action}");
+        log.Log(LogLevel.Critical,
+                ex,
+                TemplateStrings.exception,
+                action,
+                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
+                (helpfulInformation ?? "").ForLogging());
+        throw ex;
+    }
+    
+    /// <summary>Log <paramref name="ex"/> at Critical, then <see cref="Environment.Exit"/>.</summary>
+    [DoesNotReturn]
+    public static void CriticalExceptionThenExitProcessWithCode(
+                        this ILogger log,
+                        Exception? ex,
+                        int exitCode,
+                        object? helpfulInformation = null,
+                        [CallerArgumentExpression("helpfulInformation")]
+                        string? label = null,
+                        [CallerMemberName] string action = "")
+    {
+        ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
+                                                 $"because Exception in {action}");
+        log.Fatal(ex,
+                     TemplateStrings.exception,
+                     action,
+                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
+                     (helpfulInformation ?? "").ForLogging());
+        Environment.Exit(exitCode);
+    }
+    #elif SERILOG
+
+    /// <summary>Log <paramref name="ex"/> at Fatal, then throw it.</summary>
+    public static void FatalThenThrow(this ILogger log,
+                                      Exception? ex,
+                                      object? helpfulInformation = null,
+                                      [CallerArgumentExpression("helpfulInformation")]
+                                      string? label = null,
+                                      [CallerMemberName] string action = "")
+    {
+        ex ??= new ApplicationException(message: $"Exception in {action}");
+        log.Write(LogLevel.Fatal,
+                  ex,
+                  TemplateStrings.exception,
+                  action,
+                  LogAssert.StateLabelIfHelpful(action,label,helpfulInformation),
+                  (helpfulInformation ?? "").ForLogging());
+        throw ex;
+    }
+
+    /// <summary>Log <paramref name="ex"/> at Fatal, then <see cref="Environment.Exit"/>.</summary>
+    [DoesNotReturn]
+    public static void FatalExceptionThenExitProcessWithCode(
+                        this ILogger log,
+                        Exception? ex,
+                        int exitCode,
+                        object? helpfulInformation = null,
+                        [CallerArgumentExpression("helpfulInformation")]
+                        string? label = null,
+                        [CallerMemberName] string action = "")
+    {
+        ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
+                                                 $"because Exception in {action}");
+        log.Fatal(ex,
+                     TemplateStrings.exception,
+                     action,
+                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
+                     (helpfulInformation ?? "").ForLogging());
+        Environment.Exit(exitCode);
+    }
+    #endif
+    
     /// <summary>
     /// If <paramref name="condition"/> is true, log <paramref name="ex"/>
     /// at <see cref="LogLevel.Error"/>.
@@ -50,7 +172,7 @@ public static class LogException
         ex ??= new ApplicationException(message: $"Exception in {action}");
         log.Write(LogLevel.Error,
                 ex,
-                LogLine.exceptionConditional,
+                TemplateStrings.exceptionConditional,
                 action,
                 conditionExpression,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -84,7 +206,7 @@ public static class LogException
     /// <param name="conditionExpression">
     /// Compiler generated: the expression being tested.
     /// </param>
-    public static bool ExceptionAndThrowIf(this ILogger log,
+    public static bool ExceptionThenThrowIf(this ILogger log,
                                            bool condition,
                                            Exception? ex,
                                            object? helpfulInformation = null,
@@ -99,7 +221,7 @@ public static class LogException
         if (log.IsEnabled(LogLevel.Error))
             log.Write(LogLevel.Error,
                     ex,
-                    LogLine.exceptionConditional,
+                    TemplateStrings.exceptionConditional,
                     action,
                     conditionExpression,
                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
