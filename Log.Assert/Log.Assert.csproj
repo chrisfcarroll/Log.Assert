@@ -92,7 +92,7 @@ log.CriticalIfNot()
 log.ExceptionIf()
 log.ExceptionAndThrowIf()
 log.MeException()
-log.MeExceptionThenThrow()
+log.MeExceptionAndThrow()
 log.MeCriticalExceptionThenExitProcessWithCode()
 ```
 ]]></PackageDescription>

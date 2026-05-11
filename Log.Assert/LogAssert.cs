@@ -42,7 +42,7 @@ public static partial class LogAssert
                               string? label = "")
     {
         if (assertion) return;
-        log.Error(LogLine.assertionFailed,
+        log.Error(TemplateStrings.assertionFailed,
                      action,
                      assertionExpression,
                      StateLabelIfHelpful(action, label, helpfulInformation),
@@ -73,7 +73,7 @@ public static partial class LogAssert
     {
         if (it is null)
         {
-            log.Error(LogLine.assertionNotNullFailed,
+            log.Error(TemplateStrings.assertionNotNullFailed,
                          action,
                          subject,
                          StateLabelIfHelpful(action, label, helpfulInformation),
@@ -116,7 +116,7 @@ public static partial class LogAssert
                                     string? label = "")
     {
         if (preCondition) return;
-        log.Error(LogLine.preconditionFailed,
+        log.Error(TemplateStrings.preconditionFailed,
                      action,
                      assertionExpression,
                      StateLabelIfHelpful(action, label, helpfulInformation),
@@ -146,7 +146,7 @@ public static partial class LogAssert
     {
         if (it is null)
         {
-            log.Error(LogLine.preconditionNotNullFailed,
+            log.Error(TemplateStrings.preconditionNotNullFailed,
                          action,
                          subject,
                          StateLabelIfHelpful(action, label, helpfulInformation),
@@ -188,7 +188,7 @@ public static partial class LogAssert
                                      string? label = "")
     {
         if (postCondition) return;
-        log.Error(LogLine.postconditionFailed,
+        log.Error(TemplateStrings.postconditionFailed,
                      action,
                      assertionExpression,
                      StateLabelIfHelpful(action, label, helpfulInformation),
@@ -218,7 +218,7 @@ public static partial class LogAssert
     {
         if (it is null)
         {
-            log.Error(LogLine.postconditionNotNullFailed,
+            log.Error(TemplateStrings.postconditionNotNullFailed,
                          action,
                          subject,
                          StateLabelIfHelpful(action, label, helpfulInformation),

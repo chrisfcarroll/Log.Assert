@@ -7,7 +7,7 @@ namespace Serilog.Assert;
 /// <summary>
 /// ILogger extension methods for conditional logging.
 /// </summary>
-public static class LogConditionally
+public static class LogIf
 {
     /// <summary>
     /// If <paramref name="condition"/> is true, log at <paramref name="logLevel"/>.
@@ -26,7 +26,7 @@ public static class LogConditionally
         if (!condition) return false;
         if (!log.IsEnabled(logLevel)) return true;
         log.Write(logLevel,
-                LogLine.conditional,
+                TemplateStrings.conditional,
                 action,
                 conditionExpression,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -159,7 +159,7 @@ public static class LogConditionally
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Debug)) return true;
         log.Write(LogLevel.Debug,
-                LogLine.conditionalWithLine,
+                TemplateStrings.conditionalWithLine,
                 action,
                 line,
                 conditionExpression,
@@ -183,7 +183,7 @@ public static class LogConditionally
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Trace)) return true;
         log.Write(LogLevel.Trace,
-                LogLine.conditionalWithLine,
+                TemplateStrings.conditionalWithLine,
                 action,
                 line,
                 conditionExpression,
@@ -206,7 +206,7 @@ public static class LogConditionally
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Verbose)) return true;
         log.Write(LogLevel.Verbose,
-                LogLine.conditionalWithLine,
+                TemplateStrings.conditionalWithLine,
                 action,
                 line,
                 conditionExpression,
