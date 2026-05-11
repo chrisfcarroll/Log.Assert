@@ -21,7 +21,7 @@ public static class LogMe
     {
         if(!log.IsEnabled(logLevel)) return;
         log.Write(logLevel,
-                LogLine.me,
+                TemplateStrings.me,
                 action,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
                 (helpfulInformation ?? "").ForLogging());
@@ -37,7 +37,7 @@ public static class LogMe
     {
         if(!log.IsEnabled(LogLevel.Debug)) return;
         log.Write(LogLevel.Debug,
-                LogLine.meWithLine,
+                TemplateStrings.meWithLine,
                 action,
                 line,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -55,7 +55,7 @@ public static class LogMe
     {
         if(!log.IsEnabled(LogLevel.Trace)) return;
         log.Write(LogLevel.Trace,
-                LogLine.meWithLine,
+                TemplateStrings.meWithLine,
                 action,
                 line,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -72,7 +72,7 @@ public static class LogMe
     {
         if(!log.IsEnabled(LogLevel.Verbose)) return;
         log.Write(LogLevel.Verbose,
-                LogLine.meWithLine,
+                TemplateStrings.meWithLine,
                 action,
                 line,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),

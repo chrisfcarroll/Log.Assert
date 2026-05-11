@@ -32,7 +32,7 @@ public static class LogException
 
     /// <summary>Log <paramref name="ex"/> at Error in the current member, then throw.</summary>
     [DoesNotReturn]
-    public static void ExceptionThenThrow(this ILogger log,
+    public static void ExceptionAndThrow(this ILogger log,
                                                 Exception? ex,
                                                 object? helpfulInformation = null,
                                                 [CallerArgumentExpression("helpfulInformation")]
@@ -206,7 +206,7 @@ public static class LogException
     /// <param name="conditionExpression">
     /// Compiler generated: the expression being tested.
     /// </param>
-    public static bool ExceptionThenThrowIf(this ILogger log,
+    public static bool ExceptionAndThrowIf(this ILogger log,
                                            bool condition,
                                            Exception? ex,
                                            object? helpfulInformation = null,

@@ -23,7 +23,7 @@ public static class LogIfNot
         if (condition) return true;
         if (!log.IsEnabled(logLevel)) return false;
         log.Write(logLevel,
-                LogLine.conditional,
+                TemplateStrings.conditional,
                 action,
                 conditionExpression,
                 LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
@@ -78,7 +78,7 @@ public static class LogIfNot
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Debug)) return false;
         log.Write(LogLevel.Debug,
-                LogLine.conditionalWithLine,
+                TemplateStrings.conditionalWithLine,
                 action,
                 line,
                 conditionExpression,
@@ -87,7 +87,7 @@ public static class LogIfNot
         return false;
     }
 
-#if EXTENSIONS_LOGGING
+    #if EXTENSIONS_LOGGING
     /// <summary>If <paramref name="condition"/> is false, log at Trace.</summary>
     public static bool TraceIfNot(this ILogger log,
                                   bool condition,
@@ -102,7 +102,7 @@ public static class LogIfNot
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Trace)) return false;
         log.Write(LogLevel.Trace,
-                LogLine.conditionalWithLine,
+                TemplateStrings.conditionalWithLine,
                 action,
                 line,
                 conditionExpression,
@@ -121,7 +121,7 @@ public static class LogIfNot
                                      [CallerArgumentExpression("condition")]
                                      string? conditionExpression = "")
         => IfNot(log, condition, helpfulInformation, label, LogLevel.Critical, action, conditionExpression);
-#elif SERILOG
+    #elif SERILOG
     /// <summary>If <paramref name="condition"/> is false, log at Verbose.</summary>
     public static bool VerboseIfNot(this ILogger log,
                                     bool condition,
@@ -136,7 +136,7 @@ public static class LogIfNot
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Verbose)) return false;
         log.Write(LogLevel.Verbose,
-                LogLine.conditionalWithLine,
+                TemplateStrings.conditionalWithLine,
                 action,
                 line,
                 conditionExpression,
@@ -155,5 +155,5 @@ public static class LogIfNot
                                   [CallerArgumentExpression("condition")]
                                   string? conditionExpression = "")
         => IfNot(log, condition, helpfulInformation, label, LogLevel.Fatal, action, conditionExpression);
-#endif
+    #endif
 }

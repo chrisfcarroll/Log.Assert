@@ -11,7 +11,7 @@ namespace Serilog.Assert;
 /// Logged arguments will be matched to structured logging Properties in the normal
 /// left-to-right manner used by both extensions.logging and Serilog.</p>
 ///
-/// <p>Examine the constant strings in <see cref="LogLine.Defaults"/> to see in what order the
+/// <p>Examine the constant strings in <see cref="TemplateStrings.Defaults"/> to see in what order the
 /// arguments are expected.</p>
 ///
 /// <h3>Property names logged by the default templates</h3>
@@ -47,11 +47,11 @@ namespace Serilog.Assert;
 /// </item>
 /// </list>
 /// </summary>
-public static class LogLine
+public static class TemplateStrings
 {
     internal static string me = Defaults.Me;
     internal static string meWithLine = Defaults.MeWithLine;
-    internal static string meException = Defaults.MeException;
+    internal static string exception = Defaults.MeException;
 
     internal static string assertionFailed = Defaults.AssertionFailed;
     internal static string assertionNotNullFailed = Defaults.AssertionNotNullFailed;
@@ -87,12 +87,12 @@ public static class LogLine
     public static string MeWithLine { get => meWithLine; set { if (value is { Length: <= 400 }) meWithLine = value; } }
 
     /// <summary>
-    /// <p>Used by <see cref="LogMe.MeException"/>, <see cref="LogMe.MeExceptionThenThrow"/>,
+    /// <p>Used by <see cref="LogException.Exception"/>, <see cref="LogException.ExceptionAndThrow"/>,
     /// <c>MeCriticalExceptionThenExitProcessWithCode()</c>, <c>MeFatalExceptionThenExitProcessWithCode()</c>.</p>
     /// <p>Default: <c>{Action}({Label}{State})</c> — expects 3 properties.</p>
     /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
     /// </summary>
-    public static string MeException { get => meException; set { if (value is { Length: <= 400 }) meException = value; } }
+    public static string Exception { get => exception; set { if (value is { Length: <= 400 }) exception = value; } }
 
     /// <summary>
     /// <p>Used by <see cref="LogAssert.Assert"/>.</p>
@@ -179,7 +179,7 @@ public static class LogLine
     public static string PostconditionNotNullOrWhitespaceFailed { get => postconditionNotNullOrWhitespaceFailed; set { if (value is { Length: <= 400 }) postconditionNotNullOrWhitespaceFailed = value; } }
 
     /// <summary>
-    /// <p>Used by <see cref="LogConditionally.If"/>, <c>InformationIf()</c>, <c>WarnIf()</c>,
+    /// <p>Used by <see cref="LogIf.If"/>, <c>InformationIf()</c>, <c>WarnIf()</c>,
     /// <c>ErrorIf()</c>, <c>CriticalIf()</c>/<c>FatalIf()</c>,
     /// <see cref="LogIfNot.IfNot"/>, <c>InformationIfNot()</c>, <c>WarnIfNot()</c>,
     /// <c>ErrorIfNot()</c>, <c>CriticalIfNot()</c>/<c>FatalIfNot()</c>.</p>
@@ -189,7 +189,7 @@ public static class LogLine
     public static string Conditional { get => conditional; set { if (value is { Length: <= 400 }) conditional = value; } }
 
     /// <summary>
-    /// <p>Used by <see cref="LogConditionally.DebugIf"/>, <c>TraceIf()</c>/<c>VerboseIf()</c>,
+    /// <p>Used by <see cref="LogIf.DebugIf"/>, <c>TraceIf()</c>/<c>VerboseIf()</c>,
     /// <see cref="LogIfNot.DebugIfNot"/>, <c>TraceIfNot()</c>/<c>VerboseIfNot()</c>.</p>
     /// <p>Default: <c>{Action}:{Line}:{Condition}:{Label}{State}</c> — expects 5 properties.</p>
     /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
@@ -207,7 +207,7 @@ public static class LogLine
     /// <summary>
     /// The default structured log message templates used by Log.Assert methods.
     /// </summary>
-    /// <seealso cref="LogLine"/>
+    /// <seealso cref="TemplateStrings"/>
     #pragma warning disable CS1591 // constant names are self-documenting
     public static class Defaults
     {

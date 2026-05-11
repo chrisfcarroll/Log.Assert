@@ -86,18 +86,18 @@ public class LogMeTests
     public void CallWithException_LogsExceptionAtError()
     {
         var ex = new InvalidOperationException("boom");
-        log.MeException(ex, "ctx");
+        log.Exception(ex, "ctx");
 
         logged.Last.Level.ShouldBe(LogLevel.Error);
         logged.Last.Exception.ShouldBe(ex);
     }
 
     [Test]
-    public void CallWithExceptionThenThrow_LogsThenThrows()
+    public void CallWithExceptionAndThrow_LogsThenThrows()
     {
         var ex = new InvalidOperationException("boom");
         NUnit.Framework.Assert.Throws<InvalidOperationException>(() =>
-                                                                     log.MeExceptionThenThrow(ex, helpfulInformation: "ctx"));
+                                                                     log.ExceptionAndThrow(ex, helpfulInformation: "ctx"));
         logged.Entries.ShouldNotBeEmpty();
     }
 

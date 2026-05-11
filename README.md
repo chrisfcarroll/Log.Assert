@@ -75,7 +75,7 @@ The {Action} string can be overridden:
 Preconditions and postconditions count as assertions not as conditions.
 
 To change the message templates, and the property names used for structured logging,
-set field values on the [LogLines](./Log.Assert/LogLine.cs) static class.
+set field values on the [TemplateStringss](./Log.Assert/TemplateStrings.cs) static class.
 
 ### Log Level
 - Assertions, Pre-, and Post-Conditions log at level Error.

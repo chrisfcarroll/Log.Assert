@@ -90,7 +90,7 @@ log.FatalIfNot()
 log.ExceptionIf()
 log.ExceptionAndThrowIf()
 log.MeException()
-log.MeExceptionThenThrow()
+log.MeExceptionAndThrow()
 log.MeFatalExceptionThenExitProcessWithCode()
 ```
 ]]></PackageDescription>
