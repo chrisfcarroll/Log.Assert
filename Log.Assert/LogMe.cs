@@ -87,10 +87,10 @@ public static class LogMe
                                      string? label = null,
                                      [CallerMemberName] string action = "")
         => Me(log,
-                   helpfulInformation,
-                   label,
-                   LogLevel.Warning,
-                   action);
+               helpfulInformation,
+               label,
+               LogLevel.Warning,
+               action);
 
     /// <summary>Log the current member name at Error.</summary>
     public static void MeError(this ILogger log,
@@ -99,87 +99,8 @@ public static class LogMe
                                    string? label = null,
                                    [CallerMemberName] string action = "")
         => Me(log,
-                   helpfulInformation,
-                   label,
-                   LogLevel.Error,
-                   action);
-
-    /// <summary>Log <paramref name="ex"/> at Error in the current member.</summary>
-    public static void MeException(this ILogger log,
-                                       Exception? ex,
-                                       object? helpfulInformation = null,
-                                       [CallerArgumentExpression("helpfulInformation")]
-                                       string? label = null,
-                                       [CallerMemberName] string action = "")
-    {
-        ex ??= new ApplicationException(message: $"Exception in {action}");
-        if(!log.IsEnabled(LogLevel.Error)) return;
-        log.Error(ex,
-                     LogLine.meException,
-                     action,
-                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                     (helpfulInformation ?? "").ForLogging());
-    }
-
-    /// <summary>Log <paramref name="ex"/> at Error in the current member, then throw.</summary>
-    [DoesNotReturn]
-    public static void MeExceptionThenThrow(this ILogger log,
-                                                Exception? ex,
-                                                object? helpfulInformation = null,
-                                                [CallerArgumentExpression("helpfulInformation")]
-                                                string? label = null,
-                                                [CallerMemberName] string action = "")
-    {
-        ex ??= new ApplicationException(message: $"Exception in {action}");
-        log.Error(ex,
-                     LogLine.meException,
-                     action,
-                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                     (helpfulInformation ?? "").ForLogging());
-        throw ex;
-    }
-
-#if EXTENSIONS_LOGGING
-    /// <summary>Log <paramref name="ex"/> at Critical, then <see cref="Environment.Exit"/>.</summary>
-    [DoesNotReturn]
-    public static void MeCriticalExceptionThenExitProcessWithCode(
-                        this ILogger log,
-                        Exception? ex,
-                        int exitCode,
-                        object? helpfulInformation = null,
-                        [CallerArgumentExpression("helpfulInformation")]
-                        string? label = null,
-                        [CallerMemberName] string action = "")
-    {
-        ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
-                                                 $"because Exception in {action}");
-        log.Fatal(ex,
-                     LogLine.meException,
-                     action,
-                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                     (helpfulInformation ?? "").ForLogging());
-        Environment.Exit(exitCode);
-    }
-#elif SERILOG
-    /// <summary>Log <paramref name="ex"/> at Fatal, then <see cref="Environment.Exit"/>.</summary>
-    [DoesNotReturn]
-    public static void MeFatalExceptionThenExitProcessWithCode(
-                        this ILogger log,
-                        Exception? ex,
-                        int exitCode,
-                        object? helpfulInformation = null,
-                        [CallerArgumentExpression("helpfulInformation")]
-                        string? label = null,
-                        [CallerMemberName] string action = "")
-    {
-        ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
-                                                 $"because Exception in {action}");
-        log.Fatal(ex,
-                     LogLine.meException,
-                     action,
-                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                     (helpfulInformation ?? "").ForLogging());
-        Environment.Exit(exitCode);
-    }
-#endif
+               helpfulInformation,
+               label,
+               LogLevel.Error,
+               action);
 }

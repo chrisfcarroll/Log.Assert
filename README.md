@@ -129,10 +129,10 @@ log.ErrorIfNot()
 log.CriticalIfNot() //Log.Assert
 log.FatalIfNot()    //Serilog.Assert
 
+log.Exception()
 log.ExceptionIf()
+log.ExceptionAndThrow()
 log.ExceptionAndThrowIf()
-log.MeException()
-log.MeExceptionThenThrow()
 log.MeCriticalExceptionThenExitProcessWithCode() //Log.Assert
 log.MeFatalExceptionThenExitProcessWithCode()    //Serilog.Assert
 ```
