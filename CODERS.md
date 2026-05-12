@@ -16,7 +16,7 @@ Extensions.Logging) and `Serilog.Assert` (Serilog). The pieces that make this wo
    live in `Log.Assert/`.
 
 2. **`Directory.Build.props`** — Separates `obj/` and `bin/` output per project name
-   so the two builds don't collide.
+   so the two builds don't collide. (btw, the output paths start with `..` )
 
 3. **Preprocessor symbols** — `Log.Assert.csproj` defines `EXTENSIONS_LOGGING`;
    `Serilog.Assert.csproj` defines `SERILOG`. Shared code uses `#if EXTENSIONS_LOGGING` /
@@ -38,9 +38,11 @@ Less is More. XML docs are required on every public member, but only tell the
 developer things they don't know, not things they can already see from the names.
 No comment is better than verbose comment.
 
-This project differs from [dotnet/runtime coding style](https://github.
-com/dotnet/runtime/blob/main/docs/coding-guidelines/coding-style.md), in the following 
-ways, in `.editorconfig`:
+The only goal of style rules is readability. Scratching the tidiness itch is not a goal. 
+Syntax cannot always determine what is most readable, so syntax-based linting is not
+an infallible oracle.
+
+This project differs from [dotnet/runtime coding style](https://github.com/dotnet/runtime/blob/main/docs/coding-guidelines/coding-style.md), in the following ways, in `.editorconfig`:
 
 | Style                              | This repo                                                  |
 |------------------------------------|------------------------------------------------------------|
@@ -50,11 +52,8 @@ ways, in `.editorconfig`:
 | **Private static fields**          | `camelCase`                                                |
 | **Private static readonly fields** | `PascalCase` or `camelCase`                                |
 | **Private properties**             | `PascalCase` or `camelCase`                                |
-| **Single-line if**                 | Allowed on same line when body is a single short statement |
+| **Single-line if,try,catch**       | Allowed on same line when body is a single short statement |
 | **Redundant parentheses**          | May omit when unnecessary                                  |
-
-The only goal of style rules is readability. Syntax cannot always determine what is most readable. 
-Scratching the tidiness itch is not a goal.
 
 ## chris's conventional commit style
 
@@ -75,8 +74,8 @@ This is experimental. I hypothesize that
 -  openapi.yml = docs 
 -  appsettings.json = config
 
-For these files, a one-word commit is good. But if the change is 
-unexpected or remarkable, then the very brief explanation must tell us the 
+For these files, a one-word commit is often enough. But if the change is 
+unexpected or remarkable, then the very-brief-clarification should tell us the 
 remarkable truth.
 
 #### feature commits change behaviour
@@ -84,45 +83,74 @@ remarkable truth.
 - wip: it will be a feature when it's done
 - change: the requirement has changed
 - tweak: non-requirement behaviour has changed
-- fix: I fix something broken
+- ui: we changed the ui 
+- db: we changed the db
+- fix: we fixed something broken
+- assets: we added or changed some assets
 
 #### tidy commits don't change behaviour
-- tidy: Anything 
-- typo: I fixed a typo
-- rename: it was a rename
+- tidy: Any code change doesn't change behaviour or doc change that doesn't change meaning
+- typo: it was (spelt|spelled) wrong
+- rename: we found a better name
 - design: we thought of a better design
+- domain: we made the domain model more correct
 - simplify: we found a simpler way
-- refactor: if not of the above categories work and 'tidy' seems wrong.
+- move: we found a better place
+- delete: we made it redundant
+- refactor: if none of the above categories work and 'tidy' seems an understatement.
 
 #### doc commits include comments and any human-readable document.
 - docs
 
 #### nfr commits change nfrs and deployments
-- config:
+
+- config: We added or corrected or improved the config
+- secrets: We added or corrected or improved config related to secrets (but we didn't check any secrets in to this repo, obviously)
+- ci: we improved the ci setup
 - build:
-- logging:
-- monitoring: If it's different to logging
-- there are many more nfrs.
 - version: output artefact version has changed, ready for push or deploy
+- security:
+- logging:
+- monitoring: if it's different to logging
+- init: we created a new repo
+- ... there are many more nfrs.
+- <nfrtype>/<othercommittype>: the <othercommittype> is relevant only to the <nfrtype>
 
-
-#### test commits are both scope and type
+#### test commits can be both type and scope
 
 - tests: I added or changed some tests or test infrastructure.
-- testcases: I got or changes some test cases
-- tests/<othercommittype> the <othercommittype> is relevant only to tests
+- testcases: we got or changed some test cases
+- testdata: we got a load of testdata from somewhere
+- tests/<othercommittype>: the <othercommittype> is relevant only to tests
 
 #### others
 - versionbump: A dependency version has changed
+- tool: we added a tool, or the tool added or changed files
+- merge: we fixed a merge
+- revert: we manually reverted something
+- (default git comments for merge and revert are accepted as-is)
+- tryfix: we are trying to fix something broken. Usually 
 
 There is no such thing as a chore commit. Bitrot is an inverse metaphor, it's
 the world that changed, not the code.
 
+#### Some of the above commit types imply a logical scope
+
+In this case, a double commit type is acceptable.
+
+- tests/tidy: we tidied the tests
+- ui/fix: the fix was in the ui
+- domain/tweak: the tweak was in the domain model
+- ci/tryfix:this is the nth commit of a series of attempts to debug the pipeline.yml
+- db/wip: this db change is part of a feature.
+
+Still include filescope if saying 'ui' or `tests` doesn't narrow it down enough.
+
 ### File Scope
 
-briefly name the one, or two, or three most important files changed. Globs are
-acceptable. Directory names are acceptable for bulk changes. Ignore the fact 
-that some changes cascade to other files, name the file where the change originates.
+briefly name the one, or two, or three most important files changed. Globs and/or 
+Directory names are acceptable for bulk changes. Ignore the fact that some changes 
+cascade to other files, name the file where the change originates.
 
 #### Two Purposes in One Commit
 
