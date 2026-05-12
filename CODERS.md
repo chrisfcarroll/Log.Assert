@@ -55,6 +55,9 @@ This project differs from [dotnet/runtime coding style](https://github.com/dotne
 | **Single-line if,try,catch**       | Allowed on same line when body is a single short statement |
 | **Redundant parentheses**          | May omit when unnecessary                                  |
 
+The `internal` accessibility modifier is used to make code elements available to test and diagnostic code. 
+Projects usually have the [assembly:InternalsVisibleTo()] attribute.
+
 ## chris's conventional commit style
 
 `<type>:<filescope>:optional-very-brief-clarification`
