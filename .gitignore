@@ -11,6 +11,8 @@
 *.sln.docstates
 *.env
 
+*.lscache # review next year? https://github.com/microsoft/vscode-dotnettools/issues/2961
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
