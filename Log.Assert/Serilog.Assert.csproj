@@ -58,7 +58,6 @@ return remainder;
 - All methods can log additional information, either auto-labelled or explicitly labelled.
 
 ```
-```
 log.Me()
 
 log.Assert()
@@ -67,6 +66,13 @@ log.Precondition()
 log.PreconditionNotNull()
 log.Postcondition()
 log.PostconditionNotNull()
+
+log.AssertElseThrow()
+log.AssertNotNullElseThrow()
+log.PreconditionElseThrow()
+log.PreconditionNotNullElseThrow()
+log.PostconditionElseThrow()
+log.PostconditionNotNullElseThrow()
 
 log.If()
 log.IfNot()
@@ -91,7 +97,8 @@ log.ExceptionIf()
 log.ExceptionAndThrowIf()
 log.MeException()
 log.MeExceptionAndThrow()
-log.MeFatalExceptionThenExitProcessWithCode()
+log.FatalThenThrow()
+log.FatalExceptionThenExitProcessWithCode()
 ```
 ]]></PackageDescription>
     <PackageReleaseNotes>
