@@ -70,6 +70,13 @@ log.PreconditionNotNull()
 log.Postcondition()
 log.PostconditionNotNull()
 
+log.AssertElseThrow()
+log.AssertNotNullElseThrow()
+log.PreconditionElseThrow()
+log.PreconditionNotNullElseThrow()
+log.PostconditionElseThrow()
+log.PostconditionNotNullElseThrow()
+
 log.If()
 log.IfNot()
 ```
@@ -93,7 +100,8 @@ log.ExceptionIf()
 log.ExceptionAndThrowIf()
 log.MeException()
 log.MeExceptionAndThrow()
-log.MeCriticalExceptionThenExitProcessWithCode()
+log.CriticalThenThrow()
+log.CriticalExceptionThenExitProcessWithCode()
 ```
 ]]></PackageDescription>
     <PackageReleaseNotes>

@@ -109,6 +109,15 @@ log.PostconditionNotNull()
 log.PostconditionNotNullOrEmpty()
 log.PostconditionNotNullOrWhitespace()
 
+log.AssertElseThrow()
+log.AssertNotNullElseThrow()
+
+log.PreconditionElseThrow()
+log.PreconditionNotNullElseThrow()
+
+log.PostconditionElseThrow()
+log.PostconditionNotNullElseThrow()
+
 log.If()
 log.InformationIf()
 log.DebugIf()
@@ -133,8 +142,10 @@ log.Exception()
 log.ExceptionIf()
 log.ExceptionAndThrow()
 log.ExceptionAndThrowIf()
-log.MeCriticalExceptionThenExitProcessWithCode() //Log.Assert
-log.MeFatalExceptionThenExitProcessWithCode()    //Serilog.Assert
+log.CriticalThenThrow()                       //Log.Assert
+log.CriticalExceptionThenExitProcessWithCode() //Log.Assert
+log.FatalThenThrow()                          //Serilog.Assert
+log.FatalExceptionThenExitProcessWithCode()   //Serilog.Assert
 ```
 
 ## Logging additional helpfulInformation
