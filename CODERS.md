@@ -77,9 +77,8 @@ This is experimental. I hypothesize that
 -  openapi.yml = docs 
 -  appsettings.json = config
 
-For these files, a one-word commit is often enough. But if the change is 
-unexpected or remarkable, then the very-brief-clarification should tell us the 
-remarkable truth.
+For these files, a one-word commit is often enough. If the change is unexpected or remarkable, 
+then the commit template becomes <filename-implying-type>:very-brief-clarification
 
 #### feature commits change behaviour
 - feat: it's a feature and it's done
@@ -126,13 +125,14 @@ remarkable truth.
 - testdata: we got a load of testdata from somewhere
 - tests/<othercommittype>: the <othercommittype> is relevant only to tests
 
-#### others
+#### tools, other dependencies, other problems
 - versionbump: A dependency version has changed
 - tool: we added a tool, or the tool added or changed files
-- merge: we fixed a merge
+- merge: we manually fixed a merge
 - revert: we manually reverted something
 - (default git comments for merge and revert are accepted as-is)
-- tryfix: we are trying to fix something broken. Usually 
+- tryfix: One of a series of commits in which we are trying to fix something broken but don't yet know if it is fixed.
+
 
 There is no such thing as a chore commit. Bitrot is an inverse metaphor, it's
 the world that changed, not the code.
@@ -160,10 +160,10 @@ cascade to other files, name the file where the change originates.
 Well, if you must. Text after a pipe ‘|’ is a second commit message  
 
 1. |text1:text2:text3
-    - can only mean another <type>:<filescope>:<optional-very-brief-clarification>
+    - can only mean another <type>:<filescope>:optional-very-brief-clarification
 2. |text1:text2
     - either text1 is a <type> and text2 is a <filescope> 
-    - or text1 is a <filescope> and text2 is a <optional-very-brief-clarification>
+    - or text1 is a <filescope> and text2 is an optional-very-brief-clarification
     - or if you cannot tell which it is, then it can't be a valid ccc message.
 3. |text
     - can only mean that \<type>:\<filescope> are the same and `text` is a
