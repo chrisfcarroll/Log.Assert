@@ -176,6 +176,6 @@ I reckon a typical boolean assertion in a hotspot in a running program won't go 
 
 ### Reference and Inspiration
 
-The point that logging production assertion failures can be an eye-opener was made some years ago in Jim Coplien's paper, Most Unit Testing is Waste. Why would you test _only_ in a unit test run? Test in production too, it's what the pros do. (I offer no opinion on whether his title is statistically true. Obviously none of _my_ unit tests are waste, because I deleted all the pointless ones).
+Logging production assertion failures can be an eye-opener. Jim Coplien made this point some years ago in his paper, Most Unit Testing is Waste. Why would you test _only_ in a unit test run? Test in production too, it's what the pros do. (I offer no opinion on whether his title is statistically true. Obviously none of _my_ unit tests are waste, because I deleted all the pointless ones).
 
 Proofs of program correctness have not been as fashionable as automated testing for the past thirty years. Now is your change to join the trendsetters before everyone is doing it.
