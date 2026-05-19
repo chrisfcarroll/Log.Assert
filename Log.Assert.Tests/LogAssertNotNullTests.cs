@@ -20,12 +20,29 @@ public class LogAssertNotNullTests
     // ── AssertNotNullOrEmpty ────────────────────────────────────────────
 
     [Test]
-    public void AssertNotNullOrEmpty_WhenValid_ReturnsValueAndDoesNotLog()
+    public void AssertNotNullOrEmpty_WhenValid_ReturnsTrueAndDoesNotLog()
     {
         var result = log.AssertNotNullOrEmpty("hello");
 
-        result.ShouldBe("hello");
+        result.AsAsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void AssertNotNullOrEmpty_WhenNull_ReturnsFalse()
+    {
+        string? value = null;
+        var result = log.AssertNotNullOrEmpty(value);
+
+        result.AsAsBool.ShouldBeFalse();
+    }
+
+    [Test]
+    public void AssertNotNullOrEmpty_WhenEmpty_ReturnsFalse()
+    {
+        var result = log.AssertNotNullOrEmpty("");
+
+        result.AsAsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -51,12 +68,29 @@ public class LogAssertNotNullTests
     // ── AssertNotNullOrWhitespace ───────────────────────────────────────
 
     [Test]
-    public void AssertNotNullOrWhitespace_WhenValid_ReturnsValueAndDoesNotLog()
+    public void AssertNotNullOrWhitespace_WhenValid_ReturnsTrueAndDoesNotLog()
     {
         var result = log.AssertNotNullOrWhitespace("hello");
 
-        result.ShouldBe("hello");
+        result.AsAsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void AssertNotNullOrWhitespace_WhenNull_ReturnsFalse()
+    {
+        string? value = null;
+        var result = log.AssertNotNullOrWhitespace(value);
+
+        result.AsAsBool.ShouldBeFalse();
+    }
+
+    [Test]
+    public void AssertNotNullOrWhitespace_WhenWhitespace_ReturnsFalse()
+    {
+        var result = log.AssertNotNullOrWhitespace("   ");
+
+        result.AsAsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -90,12 +124,29 @@ public class LogAssertNotNullTests
     // ── PreconditionNotNullOrEmpty ──────────────────────────────────────
 
     [Test]
-    public void PreconditionNotNullOrEmpty_WhenValid_ReturnsValueAndDoesNotLog()
+    public void PreconditionNotNullOrEmpty_WhenValid_ReturnsTrueAndDoesNotLog()
     {
         var result = log.PreconditionNotNullOrEmpty("hello");
 
-        result.ShouldBe("hello");
+        result.AsAsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void PreconditionNotNullOrEmpty_WhenNull_ReturnsFalse()
+    {
+        string? value = null;
+        var result = log.PreconditionNotNullOrEmpty(value);
+
+        result.AsAsBool.ShouldBeFalse();
+    }
+
+    [Test]
+    public void PreconditionNotNullOrEmpty_WhenEmpty_ReturnsFalse()
+    {
+        var result = log.PreconditionNotNullOrEmpty("");
+
+        result.AsAsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -121,12 +172,29 @@ public class LogAssertNotNullTests
     // ── PreconditionNotNullOrWhitespace ─────────────────────────────────
 
     [Test]
-    public void PreconditionNotNullOrWhitespace_WhenValid_ReturnsValueAndDoesNotLog()
+    public void PreconditionNotNullOrWhitespace_WhenValid_ReturnsTrueAndDoesNotLog()
     {
         var result = log.PreconditionNotNullOrWhitespace("hello");
 
-        result.ShouldBe("hello");
+        result.AsAsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void PreconditionNotNullOrWhitespace_WhenNull_ReturnsFalse()
+    {
+        string? value = null;
+        var result = log.PreconditionNotNullOrWhitespace(value);
+
+        result.AsAsBool.ShouldBeFalse();
+    }
+
+    [Test]
+    public void PreconditionNotNullOrWhitespace_WhenWhitespace_ReturnsFalse()
+    {
+        var result = log.PreconditionNotNullOrWhitespace("   ");
+
+        result.AsAsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -152,12 +220,29 @@ public class LogAssertNotNullTests
     // ── PostconditionNotNullOrEmpty ─────────────────────────────────────
 
     [Test]
-    public void PostconditionNotNullOrEmpty_WhenValid_ReturnsValueAndDoesNotLog()
+    public void PostconditionNotNullOrEmpty_WhenValid_ReturnsTrueAndDoesNotLog()
     {
         var result = log.PostconditionNotNullOrEmpty("hello");
 
-        result.ShouldBe("hello");
+        result.AsAsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void PostconditionNotNullOrEmpty_WhenNull_ReturnsFalse()
+    {
+        string? value = null;
+        var result = log.PostconditionNotNullOrEmpty(value);
+
+        result.AsAsBool.ShouldBeFalse();
+    }
+
+    [Test]
+    public void PostconditionNotNullOrEmpty_WhenEmpty_ReturnsFalse()
+    {
+        var result = log.PostconditionNotNullOrEmpty("");
+
+        result.AsAsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -183,12 +268,29 @@ public class LogAssertNotNullTests
     // ── PostconditionNotNullOrWhitespace ────────────────────────────────
 
     [Test]
-    public void PostconditionNotNullOrWhitespace_WhenValid_ReturnsValueAndDoesNotLog()
+    public void PostconditionNotNullOrWhitespace_WhenValid_ReturnsTrueAndDoesNotLog()
     {
         var result = log.PostconditionNotNullOrWhitespace("hello");
 
-        result.ShouldBe("hello");
+        result.AsAsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void PostconditionNotNullOrWhitespace_WhenNull_ReturnsFalse()
+    {
+        string? value = null;
+        var result = log.PostconditionNotNullOrWhitespace(value);
+
+        result.AsAsBool.ShouldBeFalse();
+    }
+
+    [Test]
+    public void PostconditionNotNullOrWhitespace_WhenWhitespace_ReturnsFalse()
+    {
+        var result = log.PostconditionNotNullOrWhitespace("   ");
+
+        result.AsAsBool.ShouldBeFalse();
     }
 
     [Test]

@@ -52,6 +52,22 @@ public class LogAssertTests
     }
 
     [Test]
+    public void Assert_WhenTrue_ReturnsTrue()
+    {
+        var result = log.Assert(true);
+
+        result.ShouldBeTrue();
+    }
+
+    [Test]
+    public void Assert_WhenFalse_ReturnsFalse()
+    {
+        var result = log.Assert(false);
+
+        result.ShouldBeFalse();
+    }
+
+    [Test]
     public void AssertNotNull_WhenNotNull_ReturnsValue()
     {
         var result = log.AssertNotNull("hello");

@@ -8,9 +8,12 @@ namespace Serilog.Assert;
 
 public static partial class LogAssert
 {
-    /// <summary>Log error if <paramref name="it"/> is null or empty. Returns <c>it!</c>.</summary>
-    [return:NotNull]
-    public static string AssertNotNullOrEmpty(this ILogger log,
+    /// <summary>Log error if <paramref name="it"/> is null or empty.</summary>
+    /// <returns>
+    /// A <see cref="BoolString"/> containing <paramref name="it"/>
+    /// and the result of the assertion. 
+    /// </returns>
+    public static BoolString AssertNotNullOrEmpty(this ILogger log,
                                               [NotNull] string? it,
                                               object? helpfulInformation = null,
                                               [CallerMemberName] string action = "",
@@ -19,7 +22,8 @@ public static partial class LogAssert
                                               [CallerArgumentExpression("helpfulInformation")]
                                               string? label = "")
     {
-        if (string.IsNullOrEmpty(it))
+        var fail = string.IsNullOrEmpty(it);
+        if (fail)
         {
             log.Error(TemplateStrings.assertionNotNullOrEmptyFailed,
                          action,
@@ -28,22 +32,26 @@ public static partial class LogAssert
                          helpfulInformation.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
-        return it!;
+        return new(!fail, it!);
         #pragma warning restore CS8777
     }
 
-    /// <summary>Log error if <paramref name="it"/> is null or whitespace. Returns <c>it!</c>.</summary>
-    [return:NotNull]
-    public static string AssertNotNullOrWhitespace(this ILogger log,
-                                                    [NotNull] string? it,
-                                                    object? helpfulInformation = null,
-                                                    [CallerMemberName] string action = "",
-                                                    [CallerArgumentExpression("it")]
-                                                    string? subject = null,
-                                                    [CallerArgumentExpression("helpfulInformation")]
-                                                    string? label = "")
+    /// <summary>Log error if <paramref name="it"/> is null or whitespace.</summary>
+    /// <returns>
+    /// A <see cref="BoolString"/> containing <paramref name="it"/>
+    /// and the result of the assertion. 
+    /// </returns>
+    public static BoolString AssertNotNullOrWhitespace(this ILogger log,
+                                                       [NotNull] string? it,
+                                                       object? helpfulInformation = null,
+                                                       [CallerMemberName] string action = "",
+                                                       [CallerArgumentExpression("it")]
+                                                       string? subject = null,
+                                                       [CallerArgumentExpression("helpfulInformation")]
+                                                       string? label = "")
     {
-        if (string.IsNullOrWhiteSpace(it))
+        var fail = string.IsNullOrWhiteSpace(it);
+        if (fail)
         {
             log.Error(TemplateStrings.assertionNotNullOrWhitespaceFailed,
                          action,
@@ -52,22 +60,26 @@ public static partial class LogAssert
                          helpfulInformation.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
-        return it!;
+        return new(!fail, it!);
         #pragma warning restore CS8777
     }
 
-    /// <summary>Log error if <paramref name="it"/> is null or empty. Returns <c>it!</c>.</summary>
-    [return:NotNull]
-    public static string PreconditionNotNullOrEmpty(this ILogger log,
-                                                     [NotNull] string? it,
-                                                     object? helpfulInformation = null,
-                                                     [CallerMemberName] string action = "",
-                                                     [CallerArgumentExpression("it")]
-                                                     string? subject = null,
-                                                     [CallerArgumentExpression("helpfulInformation")]
-                                                     string? label = "")
+    /// <summary>Log error if <paramref name="it"/> is null or empty.</summary>
+    /// <returns>
+    /// A <see cref="BoolString"/> containing <paramref name="it"/>
+    /// and the result of the assertion. 
+    /// </returns>
+    public static BoolString PreconditionNotNullOrEmpty(this ILogger log,
+                                                        [NotNull] string? it,
+                                                        object? helpfulInformation = null,
+                                                        [CallerMemberName] string action = "",
+                                                        [CallerArgumentExpression("it")]
+                                                        string? subject = null,
+                                                        [CallerArgumentExpression("helpfulInformation")]
+                                                        string? label = "")
     {
-        if (string.IsNullOrEmpty(it))
+        var fail = string.IsNullOrEmpty(it);
+        if (fail)
         {
             log.Error(TemplateStrings.preconditionNotNullOrEmptyFailed,
                          action,
@@ -76,22 +88,26 @@ public static partial class LogAssert
                          helpfulInformation.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
-        return it!;
+        return new(!fail, it!);
         #pragma warning restore CS8777
     }
 
-    /// <summary>Log error if <paramref name="it"/> is null or whitespace. Returns <c>it!</c>.</summary>
-    [return:NotNull]
-    public static string PreconditionNotNullOrWhitespace(this ILogger log,
-                                                          [NotNull] string? it,
-                                                          object? helpfulInformation = null,
-                                                          [CallerMemberName] string action = "",
-                                                          [CallerArgumentExpression("it")]
-                                                          string? subject = null,
-                                                          [CallerArgumentExpression("helpfulInformation")]
-                                                          string? label = "")
+    /// <summary>Log error if <paramref name="it"/> is null or whitespace.</summary>
+    /// <returns>
+    /// A <see cref="BoolString"/> containing <paramref name="it"/>
+    /// and the result of the assertion. 
+    /// </returns>
+    public static BoolString PreconditionNotNullOrWhitespace(this ILogger log,
+                                                             [NotNull] string? it,
+                                                             object? helpfulInformation = null,
+                                                             [CallerMemberName] string action = "",
+                                                             [CallerArgumentExpression("it")]
+                                                             string? subject = null,
+                                                             [CallerArgumentExpression("helpfulInformation")]
+                                                             string? label = "")
     {
-        if (string.IsNullOrWhiteSpace(it))
+        var fail = string.IsNullOrWhiteSpace(it);
+        if (fail)
         {
             log.Error(TemplateStrings.preconditionNotNullOrWhitespaceFailed,
                          action,
@@ -100,22 +116,26 @@ public static partial class LogAssert
                          helpfulInformation.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
-        return it!;
+        return new(!fail, it!);
         #pragma warning restore CS8777
     }
 
-    /// <summary>Log error if <paramref name="it"/> is null or empty. Returns <c>it!</c>.</summary>
-    [return:NotNull]
-    public static string PostconditionNotNullOrEmpty(this ILogger log,
-                                                      [NotNull] string? it,
-                                                      object? helpfulInformation = null,
-                                                      [CallerMemberName] string action = "",
-                                                      [CallerArgumentExpression("it")]
-                                                      string? subject = null,
-                                                      [CallerArgumentExpression("helpfulInformation")]
-                                                      string? label = "")
+    /// <summary>Log error if <paramref name="it"/> is null or empty.</summary>
+    /// <returns>
+    /// A <see cref="BoolString"/> containing <paramref name="it"/>
+    /// and the result of the assertion. 
+    /// </returns>
+    public static BoolString PostconditionNotNullOrEmpty(this ILogger log,
+                                                         [NotNull] string? it,
+                                                         object? helpfulInformation = null,
+                                                         [CallerMemberName] string action = "",
+                                                         [CallerArgumentExpression("it")]
+                                                         string? subject = null,
+                                                         [CallerArgumentExpression("helpfulInformation")]
+                                                         string? label = "")
     {
-        if (string.IsNullOrEmpty(it))
+        var fail = string.IsNullOrEmpty(it);
+        if (fail)
         {
             log.Error(TemplateStrings.postconditionNotNullOrEmptyFailed,
                          action,
@@ -124,22 +144,26 @@ public static partial class LogAssert
                          helpfulInformation.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
-        return it!;
+        return new(!fail, it!);
         #pragma warning restore CS8777
     }
 
-    /// <summary>Log error if <paramref name="it"/> is null or whitespace. Returns <c>it!</c>.</summary>
-    [return:NotNull]
-    public static string PostconditionNotNullOrWhitespace(this ILogger log,
-                                                           [NotNull] string? it,
-                                                           object? helpfulInformation = null,
-                                                           [CallerMemberName] string action = "",
-                                                           [CallerArgumentExpression("it")]
-                                                           string? subject = null,
-                                                           [CallerArgumentExpression("helpfulInformation")]
-                                                           string? label = "")
+    /// <summary>Log error if <paramref name="it"/> is null or whitespace.</summary>
+    /// <returns>
+    /// A <see cref="BoolString"/> containing <paramref name="it"/>
+    /// and the result of the assertion. 
+    /// </returns>
+    public static BoolString PostconditionNotNullOrWhitespace(this ILogger log,
+                                                              [NotNull] string? it,
+                                                              object? helpfulInformation = null,
+                                                              [CallerMemberName] string action = "",
+                                                              [CallerArgumentExpression("it")]
+                                                              string? subject = null,
+                                                              [CallerArgumentExpression("helpfulInformation")]
+                                                              string? label = "")
     {
-        if (string.IsNullOrWhiteSpace(it))
+        var fail = string.IsNullOrWhiteSpace(it);
+        if (fail)
         {
             log.Error(TemplateStrings.postconditionNotNullOrWhitespaceFailed,
                          action,
@@ -148,7 +172,7 @@ public static partial class LogAssert
                          helpfulInformation.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
-        return it!;
+        return new(!fail, it!);
         #pragma warning restore CS8777
     }
 }

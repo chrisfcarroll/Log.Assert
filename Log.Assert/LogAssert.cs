@@ -32,7 +32,8 @@ public static partial class LogAssert
     /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
     /// under the property name "Label".
     /// </param>
-    public static void Assert(this ILogger log,
+    /// <returns>The value of the <paramref name="assertion"/></returns>
+    public static bool Assert(this ILogger log,
                               bool assertion,
                               object? helpfulInformation = null,
                               [CallerMemberName] string action = "",
@@ -41,12 +42,13 @@ public static partial class LogAssert
                               [CallerArgumentExpression("helpfulInformation")]
                               string? label = "")
     {
-        if (assertion) return;
+        if (assertion) return true;
         log.Error(TemplateStrings.assertionFailed,
                      action,
                      assertionExpression,
                      StateLabelIfHelpful(action, label, helpfulInformation),
                      helpfulInformation.ForLogging() ?? string.Empty);
+        return false;
     }
 
 
@@ -59,7 +61,7 @@ public static partial class LogAssert
     /// operator.
     /// </remarks>
     /// <returns>
-    /// <c>it!</c>, causing static analysis to assume that it is not null.
+    /// <c>it!</c>, causing static analysis in your IDE to assume that it is not null.
     /// </returns>
     [return:NotNull]
     public static T AssertNotNull<T>(this ILogger log,
@@ -106,7 +108,8 @@ public static partial class LogAssert
     /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
     /// under the property name "Label".
     /// </param>
-    public static void Precondition(this ILogger log,
+    /// <returns>The value of the <paramref name="preCondition"/></returns>
+    public static bool Precondition(this ILogger log,
                                     bool preCondition,
                                     object? helpfulInformation = null,
                                     [CallerMemberName] string action = "",
@@ -115,12 +118,13 @@ public static partial class LogAssert
                                     [CallerArgumentExpression("helpfulInformation")]
                                     string? label = "")
     {
-        if (preCondition) return;
+        if (preCondition) return true;
         log.Error(TemplateStrings.preconditionFailed,
                      action,
                      assertionExpression,
                      StateLabelIfHelpful(action, label, helpfulInformation),
                      helpfulInformation.ForLogging() ?? string.Empty);
+        return false;
     }
 
     /// <summary>
@@ -132,7 +136,7 @@ public static partial class LogAssert
     /// operator.
     /// </remarks>
     /// <returns>
-    /// <c>it!</c>, causing static analysis to assume that it is not null.
+    /// <c>it!</c>, causing static analysis in your IDE to assume that it is not null.
     /// </returns>
     [return:NotNull]
     public static T PreconditionNotNull<T>(this ILogger log,
@@ -178,7 +182,8 @@ public static partial class LogAssert
     /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
     /// under the property name "Label".
     /// </param>
-    public static void Postcondition(this ILogger log,
+    /// <returns>The value of the <paramref name="postCondition"/></returns>
+    public static bool Postcondition(this ILogger log,
                                      bool postCondition,
                                      object? helpfulInformation = null,
                                      [CallerMemberName] string action = "",
@@ -187,12 +192,13 @@ public static partial class LogAssert
                                      [CallerArgumentExpression("helpfulInformation")]
                                      string? label = "")
     {
-        if (postCondition) return;
+        if (postCondition) return true;
         log.Error(TemplateStrings.postconditionFailed,
                      action,
                      assertionExpression,
                      StateLabelIfHelpful(action, label, helpfulInformation),
                      helpfulInformation.ForLogging() ?? string.Empty);
+        return false;
     }
 
     /// <summary>
@@ -204,7 +210,7 @@ public static partial class LogAssert
     /// operator.
     /// </remarks>
     /// <returns>
-    /// <c>it!</c>, causing static analysis to assume that it is not null.
+    /// <c>it!</c>, causing static analysis in your IDE to assume that it is not null.
     /// </returns>
     [return:NotNull]
     public static T PostconditionNotNull<T>(this ILogger log,

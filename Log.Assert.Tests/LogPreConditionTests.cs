@@ -52,6 +52,22 @@ public class LogPreconditionTests
     }
 
     [Test]
+    public void Precondition_WhenTrue_ReturnsTrue()
+    {
+        var result = log.Precondition(true);
+
+        result.ShouldBeTrue();
+    }
+
+    [Test]
+    public void Precondition_WhenFalse_ReturnsFalse()
+    {
+        var result = log.Precondition(false);
+
+        result.ShouldBeFalse();
+    }
+
+    [Test]
     public void PreconditionNotNull_WhenNotNull_ReturnsValue()
     {
         var result = log.PreconditionNotNull("hello");
