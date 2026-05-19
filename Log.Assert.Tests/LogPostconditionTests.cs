@@ -52,6 +52,22 @@ public class LogPostconditionTests
     }
 
     [Test]
+    public void Postcondition_WhenTrue_ReturnsTrue()
+    {
+        var result = log.Postcondition(true);
+
+        result.ShouldBeTrue();
+    }
+
+    [Test]
+    public void Postcondition_WhenFalse_ReturnsFalse()
+    {
+        var result = log.Postcondition(false);
+
+        result.ShouldBeFalse();
+    }
+
+    [Test]
     public void PostconditionNotNull_WhenNotNull_ReturnsValue()
     {
         var result = log.PostconditionNotNull("hello");
