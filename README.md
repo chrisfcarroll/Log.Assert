@@ -2,10 +2,10 @@
 
 Log.Assert and Serilog.Assert add assertion-style application logging to ILogger.
 
-```
+```csharp
 public string GoBang(string target, int guess)
 {
-    log.Me( (target,guess) );
+    log.Me();
     log.PreconditionNotNull(target);
 
     var graphemes = new StringInfo(target??"");
@@ -38,49 +38,71 @@ public string GoBang(string target, int guess)
 - log.If() logs the literal condition expression if it is true
 - All methods can log additional information, either auto-labelled or explicitly labelled.
  
-## Do Assertions throw?
+## Do log.Assertions throw?
 
-No, they log. Traditionally, assertions have run only when code is compiled in debug mode, and are stripped out for release. Log.Assert strongly encourages you to instead keep the assertions and log the failures.
+No, they log. Traditionally, assertions are stripped out for release, and take effect
+only when code is compiled in debug mode. Log.Assert strongly encourages you to instead 
+keep the assertions and log the failures.
 
-### Do I have to use pre- and post-condition logging everywhere now?
+### Do I have to use pre- and post-conditions everywhere now?
 
-No, you don't.
+No, you don't. Try a few and see what you learn.
 
 ## Example output
 
-Depending on your logger template configuration:
+Depending on your logger template configuration, something like:
 ```
-[INF] GoBang((target,guess)=(12🍾4💥, 1))
-[ERR] GoBang:Precondition Not Null Failed:target:
-[ERR] GoBang:Assertion Failed:graphemes.LengthInTextElements > 0:
-[ERR] GoBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
-[INF] GoBang:graphemes.LengthInTextElements > 0:Remaining after Removal:(12🍾4💥, 1, 5)
-[ERR] GoBang:Postcondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
-[INF] GoBang(remainder=1🍾4💥)
+INF] GoBang((target,guess)=(12🍾4💥, 1))
+ERR] GoBang:Precondition Not Null Failed:target:
+ERR] GoBang:Assertion Failed:graphemes.LengthInTextElements > 0:
+ERR] GoBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
+INF] GoBang:graphemes.LengthInTextElements > 0:Remaining after Removal:(12🍾4💥, 1, 5)
+ERR] GoBang:Postcondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
+INF] GoBang(remainder=1🍾4💥)
 ```
-### Structured Logging
+## Structured Logging Properties
 
-The custom properties provided to structured logging are:
+The default properties sent to structured logging are:
 
 - All methods log the current method or member name as a string `{Action}`
 - Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string
-- log.If() and log.IfNot() log their `{Condition}` as a literal code string 
+- log.If() and log.IfNot() methods log their `{Condition}` as a literal code string 
 - All methods log optional helpfulInformation as an object `{@State}` and a string `{Label}`
-- Exceptions log {Exception} just as the frameworks normally do.
+- Exceptions log `{Exception}` just as the frameworks normally do.
 
-So {State} is the only complex property. 
-The {Action} string can be overridden: 
-- `log.Me(action:"Overridden name")`
+`{@State}` is the only complex property, everything else is a string.
 
-Preconditions and postconditions count as assertions not as conditions.
+`{Action}` and `{Label}` values can be overridden inline: 
+
+```csharp
+log.Me(state, action:"Not the method name", label:"Not the auto-generated label")
+```
+
+### Changing the Template Strings and Structured Property Names
 
 To change the message templates, and the property names used for structured logging,
-set field values on the [TemplateStringss](./Log.Assert/TemplateStrings.cs) static class.
+set the properties of [TemplateStrings](./Log.Assert/TemplateStrings.cs) static class
+to the template strings and property names you want.
+
+For instance if you set 
+```
+TemplateStrings.Me = "{MethodName}({Title}{Info})";
+```
+Then `log.Me(param1)` will result in structured logging properties:
+```csharp
+{MethodName} = "<Method or member name>"
+{Title} = "param1"
+{Info} = <value of param1>
+```
+instead of the default `{Action}`,`{Label}`,`{State}`.
+
+The default template strings are stored as constants in `TemplateStrings.Defaults`.
 
 ### Log Level
-- Assertions, Pre-, and Post-Conditions log at level Error.
-- Other methods default to logging at level Information, with named overload versions for other log levels.
-- Exceptions log at level Error by default.
+- Assertions, Pre-, and Post-Conditions log at level **Error**.
+- Other methods default to logging at level **Information**, with named methods 
+  for other log levels (see the full list below).
+- Exceptions log at level **Error** by default.
 
 # All Methods
 
@@ -150,8 +172,8 @@ log.FatalExceptionThenExitProcessWithCode()   //Serilog.Assert
 
 ## Logging additional helpfulInformation
 
-```
-//log multiple items of additional state in a ValueTuple or anonymous object.
+```csharp
+//Use a ValueTuple or anonymous object to log multiple items of additional state 
 log.Me( (this,that,other) );
 
 // By default the log line will auto-label the state:
@@ -163,19 +185,25 @@ log.Me( (this,that,other), "Checkpoints 1 to 3")
 
 // additional state can be just a comment:
 log.Me("Comment ...")
-"MethodName:Comment"
+"MethodName:Comment ..."
 ```
 
 ### What about performance?
 
-For applications where the billionths of a second it takes to compute an assertion success are more critical than knowing about assertion failures, then you will not want to use logged assertions, you can use traditional assertions instead. I mention in passing that programs running on virtual infrastructure or making network calls don't fall into that category.
+For applications where the billionths of a second it takes to compute an 
+assertion success are more critical than visibility of assertion failures, then 
+you will not want to use logging assertions, you can use traditional assertions 
+instead. Programs running on shared virtual infrastructure or making a 
+network call do not fall into this category.
 
 #### Billionth of a second?
 
-I reckon a typical boolean assertion in a hotspot in a running program won't go beyond your processor's L1 cache, so we're talking clock cycles not milliseconds.
+I reckon a typical boolean assertion in a hotspot in a running program won't go beyond 
+your processor's L2 cache, so we're talking clock cycles — nanoseconds, not milliseconds.
 
 ### Reference and Inspiration
 
-Logging production assertion failures can be an eye-opener. Jim Coplien made this point some years ago in his paper, Most Unit Testing is Waste. Why would you test _only_ in a unit test run? Test in production too, it's what the pros do. (I offer no opinion on whether his title is statistically true. Obviously none of _my_ unit tests are waste, because I deleted all the pointless ones).
+Logging production assertion failures can be an eye-opener. Jim Coplien made this point some years ago in his paper, Most Unit Testing is Waste. Why would you test _only_ in a unit test run? Test in production too, it's what the pros do. (I offer no opinion on whether his title is statistically true. Obviously none of _my_ unit tests are waste, because I deleted the 
+pointless ones).
 
-Proofs of program correctness have not been as fashionable as automated testing for the past thirty years. Now is your change to join the trendsetters before everyone is doing it.
+Proofs of program correctness have not been as fashionable as automated testing for the past thirty years. Now is your chance to join the trendsetters before everyone is doing it.
