@@ -203,7 +203,6 @@ public static class TemplateStrings
     /// </summary>
     public static string ExceptionConditional { get => exceptionConditional; set { if (value is { Length: <= 400 }) exceptionConditional = value; } }
 
-
     /// <summary>
     /// The default structured log message templates used by Log.Assert methods.
     /// </summary>
@@ -211,6 +210,7 @@ public static class TemplateStrings
     #pragma warning disable CS1591 // constant names are self-documenting
     public static class Defaults
     {
+        // ReSharper disable MemberHidesStaticFromOuterClass
         public const string Me = "{Action}({Label}{@State})";
         public const string MeWithLine = "{Action}:{Line}({Label}{@State})";
         public const string MeException = "{Action}({Label}{State})";
@@ -233,5 +233,6 @@ public static class TemplateStrings
         public const string Conditional = "{Action}:{Condition}:{Label}{State}";
         public const string ConditionalWithLine = "{Action}:{Line}:{Condition}:{Label}{State}";
         public const string ExceptionConditional = "{Action}:Condition Failed:{Condition}:{Label}{State}";
+        // ReSharper restore MemberHidesStaticFromOuterClass
     }
 }
