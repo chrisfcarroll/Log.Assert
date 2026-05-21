@@ -32,17 +32,18 @@ public string GoBang(string target, int guess)
 ## What is Logged?
 
 - All methods log the current method or member name.
-- Assertions, Pre-, and Post-Conditions log nothing at all if they pass.
+- Assertions, Pre-, and Post-Conditions log _nothing at all_ if they pass.
 - Assertions, Pre-, and Post-Conditions log the literal failed expression if they fail.
-- log.If() logs nothing at all if the condition is false
-- log.If() logs the literal condition expression if it is true
+- log.If() methods log _nothing at all_ if the condition is false
+- log.If() methods log the literal condition expression if it is true
 - All methods can log additional information, either auto-labelled or explicitly labelled.
  
 ## Do log.Assertions throw?
 
-No, they log. Traditionally, assertions are stripped out for release, and take effect
+**No**, they log. Traditionally, assertions are stripped out for release, and take effect
 only when code is compiled in debug mode. Log.Assert strongly encourages you to instead 
-keep the assertions and log the failures.
+keep the assertions and log the failures. (But there are also `log.AssertElseThrow()` methods,
+which do throw on failure).
 
 ### Do I have to use pre- and post-conditions everywhere now?
 
