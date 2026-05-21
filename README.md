@@ -1,4 +1,4 @@
-## `log.Assert(less is "more. Less code, more useful logs.")`
+## `Log.Assert( it is "A better style of application logging" )`
 
 Log.Assert and Serilog.Assert add assertion-style application logging to ILogger.
 
