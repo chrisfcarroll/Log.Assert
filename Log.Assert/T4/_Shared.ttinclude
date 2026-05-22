@@ -1,0 +1,95 @@
+<#+
+// ============================================================
+// Shared data model for Log.Assert T4 code generation
+// ============================================================
+
+class AssertionType
+{
+    public string Name;           // "Assert", "Precondition", "Postcondition"
+    public string ParamName;      // "assertion", "preCondition", "postCondition"
+    public string TemplatePrefix; // "assertion", "precondition", "postcondition"
+    public string HumanName;      // "Assertion", "Precondition", "Postcondition"
+}
+
+static readonly AssertionType[] AssertionTypes = new AssertionType[] {
+    new AssertionType { Name = "Assert",        ParamName = "assertion",    TemplatePrefix = "assertion",      HumanName = "Assertion" },
+    new AssertionType { Name = "Precondition",  ParamName = "preCondition", TemplatePrefix = "precondition",   HumanName = "Precondition" },
+    new AssertionType { Name = "Postcondition", ParamName = "postCondition",TemplatePrefix = "postcondition",  HumanName = "Postcondition" },
+};
+
+class ConditionalLevel
+{
+    public string MethodSuffix; // "Information", "Warn", "Error", "Debug", "Trace", "Verbose", "Critical", "Fatal"
+    public string LogLevel;     // "LogLevel.Information", etc.
+    public string Framework;    // "both", "extensions", "serilog"
+    public bool HasLine;        // true for Debug, Trace, Verbose
+}
+
+static readonly ConditionalLevel[] ConditionalLevels = new ConditionalLevel[] {
+    new ConditionalLevel { MethodSuffix = "Information", LogLevel = "LogLevel.Information", Framework = "both",       HasLine = false },
+    new ConditionalLevel { MethodSuffix = "Warn",        LogLevel = "LogLevel.Warning",     Framework = "both",       HasLine = false },
+    new ConditionalLevel { MethodSuffix = "Error",       LogLevel = "LogLevel.Error",       Framework = "both",       HasLine = false },
+    new ConditionalLevel { MethodSuffix = "Debug",       LogLevel = "LogLevel.Debug",       Framework = "both",       HasLine = true },
+    new ConditionalLevel { MethodSuffix = "Trace",       LogLevel = "LogLevel.Trace",       Framework = "extensions", HasLine = true },
+    new ConditionalLevel { MethodSuffix = "Verbose",     LogLevel = "LogLevel.Verbose",     Framework = "serilog",    HasLine = true },
+    new ConditionalLevel { MethodSuffix = "Critical",    LogLevel = "LogLevel.Critical",    Framework = "extensions", HasLine = false },
+    new ConditionalLevel { MethodSuffix = "Fatal",       LogLevel = "LogLevel.Fatal",       Framework = "serilog",    HasLine = false },
+};
+
+class MeLevel
+{
+    public string MethodSuffix; // "Debug", "Trace", "Verbose", "Warning", "Error"
+    public string LogLevel;     // "LogLevel.Debug", etc.
+    public string Framework;    // "both", "extensions", "serilog"
+    public bool HasLine;
+}
+
+static readonly MeLevel[] MeLevels = new MeLevel[] {
+    new MeLevel { MethodSuffix = "Debug",   LogLevel = "LogLevel.Debug",   Framework = "both",       HasLine = true },
+    new MeLevel { MethodSuffix = "Trace",   LogLevel = "LogLevel.Trace",   Framework = "extensions", HasLine = true },
+    new MeLevel { MethodSuffix = "Verbose", LogLevel = "LogLevel.Verbose", Framework = "serilog",    HasLine = true },
+    new MeLevel { MethodSuffix = "Warning", LogLevel = "LogLevel.Warning", Framework = "both",       HasLine = false },
+    new MeLevel { MethodSuffix = "Error",   LogLevel = "LogLevel.Error",   Framework = "both",       HasLine = false },
+};
+
+// Template string entries: field name (camelCase), property name (PascalCase), default constant name, default value
+class TemplateEntry
+{
+    public string FieldName;
+    public string PropertyName;
+    public string DefaultConstName; // in Defaults class; null means same as PropertyName
+    public string DefaultValue;
+    public string DocSummary;
+    public string DocSeeAlso;
+    public string ConstName { get { return DefaultConstName ?? PropertyName; } }
+}
+
+static readonly TemplateEntry[] TemplateEntries = new TemplateEntry[] {
+    new TemplateEntry { FieldName = "me",                                   PropertyName = "Me",                                   DefaultValue = "{Action}({Label}{@State})",                                                      DocSummary = "Used by Me().",                                                                        DocSeeAlso = "LogMe.Me" },
+    new TemplateEntry { FieldName = "meWithLine",                           PropertyName = "MeWithLine",                           DefaultValue = "{Action}:{Line}({Label}{@State})",                                               DocSummary = "Used by MeDebug(), MeTrace(), MeVerbose().",                                           DocSeeAlso = "LogMe.MeDebug" },
+    new TemplateEntry { FieldName = "exception",                            PropertyName = "Exception",   DefaultConstName = "MeException",  DefaultValue = "{Action}({Label}{State})",                                                       DocSummary = "Used by Exception(), ExceptionAndThrow(), CriticalThenThrow(), FatalThenThrow().",      DocSeeAlso = "LogException.Exception" },
+    new TemplateEntry { FieldName = "assertionFailed",                      PropertyName = "AssertionFailed",                      DefaultValue = "{Action}:Assertion Failed:{Assertion}:{Label}{State}",                            DocSummary = "Used by Assert().",                                                                    DocSeeAlso = "LogAssert.Assert" },
+    new TemplateEntry { FieldName = "assertionNotNullFailed",               PropertyName = "AssertionNotNullFailed",               DefaultValue = "{Action}:Assertion Not Null Failed:{Subject}:{Label}{State}",                     DocSummary = "Used by AssertNotNull().",                                                              DocSeeAlso = "LogAssert.AssertNotNull{T}" },
+    new TemplateEntry { FieldName = "assertionNotNullOrEmptyFailed",        PropertyName = "AssertionNotNullOrEmptyFailed",        DefaultValue = "{Action}:Assertion Not Null Or Empty Failed:{Subject}:{Label}{State}",            DocSummary = "Used by AssertNotNullOrEmpty().",                                                       DocSeeAlso = "LogAssert.AssertNotNullOrEmpty" },
+    new TemplateEntry { FieldName = "assertionNotNullOrWhitespaceFailed",   PropertyName = "AssertionNotNullOrWhitespaceFailed",   DefaultValue = "{Action}:Assertion Not Null Or Whitespace Failed:{Subject}:{Label}{State}",       DocSummary = "Used by AssertNotNullOrWhitespace().",                                                  DocSeeAlso = "LogAssert.AssertNotNullOrWhitespace" },
+    new TemplateEntry { FieldName = "preconditionFailed",                   PropertyName = "PreconditionFailed",                   DefaultValue = "{Action}:Precondition Failed:{Assertion}:{Label}{State}",                         DocSummary = "Used by Precondition().",                                                               DocSeeAlso = "LogAssert.Precondition" },
+    new TemplateEntry { FieldName = "preconditionNotNullFailed",            PropertyName = "PreconditionNotNullFailed",            DefaultValue = "{Action}:Precondition Not Null Failed:{Subject}:{Label}{State}",                  DocSummary = "Used by PreconditionNotNull().",                                                        DocSeeAlso = "LogAssert.PreconditionNotNull{T}" },
+    new TemplateEntry { FieldName = "preconditionNotNullOrEmptyFailed",     PropertyName = "PreconditionNotNullOrEmptyFailed",     DefaultValue = "{Action}:Precondition Not Null Or Empty Failed:{Subject}:{Label}{State}",         DocSummary = "Used by PreconditionNotNullOrEmpty().",                                                 DocSeeAlso = "LogAssert.PreconditionNotNullOrEmpty" },
+    new TemplateEntry { FieldName = "preconditionNotNullOrWhitespaceFailed",PropertyName = "PreconditionNotNullOrWhitespaceFailed",DefaultValue = "{Action}:Precondition Not Null Or Whitespace Failed:{Subject}:{Label}{State}",    DocSummary = "Used by PreconditionNotNullOrWhitespace().",                                            DocSeeAlso = "LogAssert.PreconditionNotNullOrWhitespace" },
+    new TemplateEntry { FieldName = "postconditionFailed",                  PropertyName = "PostconditionFailed",                  DefaultValue = "{Action}:Postcondition Failed:{Assertion}:{Label}{State}",                        DocSummary = "Used by Postcondition().",                                                              DocSeeAlso = "LogAssert.Postcondition" },
+    new TemplateEntry { FieldName = "postconditionNotNullFailed",           PropertyName = "PostconditionNotNullFailed",           DefaultValue = "{Action}:Postcondition Not Null Failed:{Subject}:{Label}{State}",                 DocSummary = "Used by PostconditionNotNull().",                                                       DocSeeAlso = "LogAssert.PostconditionNotNull{T}" },
+    new TemplateEntry { FieldName = "postconditionNotNullOrEmptyFailed",    PropertyName = "PostconditionNotNullOrEmptyFailed",    DefaultValue = "{Action}:Postcondition Not Null Or Empty Failed:{Subject}:{Label}{State}",        DocSummary = "Used by PostconditionNotNullOrEmpty().",                                                DocSeeAlso = "LogAssert.PostconditionNotNullOrEmpty" },
+    new TemplateEntry { FieldName = "postconditionNotNullOrWhitespaceFailed",PropertyName = "PostconditionNotNullOrWhitespaceFailed",DefaultValue = "{Action}:Postcondition Not Null Or Whitespace Failed:{Subject}:{Label}{State}", DocSummary = "Used by PostconditionNotNullOrWhitespace().",                                           DocSeeAlso = "LogAssert.PostconditionNotNullOrWhitespace" },
+    new TemplateEntry { FieldName = "conditional",                          PropertyName = "Conditional",                          DefaultValue = "{Action}:{Condition}:{Label}{State}",                                             DocSummary = "Used by If(), IfNot(), and their level-specific variants.",                             DocSeeAlso = "LogIf.If" },
+    new TemplateEntry { FieldName = "conditionalWithLine",                  PropertyName = "ConditionalWithLine",                  DefaultValue = "{Action}:{Line}:{Condition}:{Label}{State}",                                      DocSummary = "Used by DebugIf(), TraceIf()/VerboseIf(), DebugIfNot(), TraceIfNot()/VerboseIfNot().", DocSeeAlso = "LogIf.DebugIf" },
+    new TemplateEntry { FieldName = "exceptionConditional",                 PropertyName = "ExceptionConditional",                 DefaultValue = "{Action}:Condition Failed:{Condition}:{Label}{State}",                            DocSummary = "Used by ExceptionIf(), ExceptionAndThrowIf().",                                        DocSeeAlso = "LogException.ExceptionIf" },
+};
+
+static int PropertyCount(string defaultValue)
+{
+    int count = 0;
+    for (int i = 0; i < defaultValue.Length; i++)
+        if (defaultValue[i] == '{') count++;
+    return count;
+}
+#>
