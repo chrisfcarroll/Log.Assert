@@ -17,6 +17,78 @@ public class LogAssertNotNullTests
         log = logged.Log;
     }
 
+    // ── AssertNotNull (string → BoolString) ──────────────────────────────
+
+    [Test]
+    public void AssertNotNull_String_WhenValid_ReturnsTrueAndDoesNotLog()
+    {
+        var result = log.AssertNotNull("hello");
+
+        result.AsAsBool.ShouldBeTrue();
+        result.AsString.ShouldBe("hello");
+        logged.Entries.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void AssertNotNull_String_WhenNull_ReturnsFalseAndLogs()
+    {
+        string? value = null;
+        var result = log.AssertNotNull(value);
+
+        result.AsAsBool.ShouldBeFalse();
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Assertion Not Null Failed");
+    }
+
+    // ── PreconditionNotNull (string → BoolString) ─────────────────────
+
+    [Test]
+    public void PreconditionNotNull_String_WhenValid_ReturnsTrueAndDoesNotLog()
+    {
+        var result = log.PreconditionNotNull("hello");
+
+        result.AsAsBool.ShouldBeTrue();
+        result.AsString.ShouldBe("hello");
+        logged.Entries.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void PreconditionNotNull_String_WhenNull_ReturnsFalseAndLogs()
+    {
+        string? value = null;
+        var result = log.PreconditionNotNull(value);
+
+        result.AsAsBool.ShouldBeFalse();
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Precondition Not Null Failed");
+    }
+
+    // ── PostconditionNotNull (string → BoolString) ────────────────────
+
+    [Test]
+    public void PostconditionNotNull_String_WhenValid_ReturnsTrueAndDoesNotLog()
+    {
+        var result = log.PostconditionNotNull("hello");
+
+        result.AsAsBool.ShouldBeTrue();
+        result.AsString.ShouldBe("hello");
+        logged.Entries.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void PostconditionNotNull_String_WhenNull_ReturnsFalseAndLogs()
+    {
+        string? value = null;
+        var result = log.PostconditionNotNull(value);
+
+        result.AsAsBool.ShouldBeFalse();
+        logged.Entries.ShouldHaveCount(1);
+        logged.Last.Level.ShouldBe(LogLevel.Error);
+        logged.Last.Message.ShouldContain("Postcondition Not Null Failed");
+    }
+
     // ── AssertNotNullOrEmpty ────────────────────────────────────────────
 
     [Test]

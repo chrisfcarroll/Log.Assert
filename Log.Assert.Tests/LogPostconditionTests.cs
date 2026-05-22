@@ -72,7 +72,7 @@ public class LogPostconditionTests
     {
         var result = log.PostconditionNotNull("hello");
 
-        result.ShouldBe("hello");
+        result.AsString.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
     }
 
@@ -82,7 +82,7 @@ public class LogPostconditionTests
         string? value = null;
         var result = log.PostconditionNotNull(value);
 
-        result.ShouldBe(value);
+        result.AsAsBool.ShouldBeFalse();
         logged.Entries.ShouldNotBeEmpty();
     }
 
