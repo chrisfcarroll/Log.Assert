@@ -1,8 +1,2 @@
 # T4-generated files — collapse in GitHub diffs
-Log.Assert/LogAssert.cs linguist-generated=true
-Log.Assert/LogAssert.NotNull.cs linguist-generated=true
-Log.Assert/LogAssertElseThrow.cs linguist-generated=true
-Log.Assert/LogConditionally.cs linguist-generated=true
-Log.Assert/LogIfNot.cs linguist-generated=true
-Log.Assert/LogMe.cs linguist-generated=true
-Log.Assert/TemplateStrings.cs linguist-generated=true
+Log.Assert/T4/*.cs linguist-generated=true
