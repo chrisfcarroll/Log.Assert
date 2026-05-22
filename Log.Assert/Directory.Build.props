@@ -2,5 +2,20 @@
   <PropertyGroup>
     <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
     <BaseOutputPath>$(MSBuildThisFileDirectory)../bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <TransformOnBuild>true</TransformOnBuild>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="T4.BuildTools" Version="3.0.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <T4Transform Include="T4/LogAssert.tt" />
+    <T4Transform Include="T4/LogAssert.NotNull.tt" />
+    <T4Transform Include="T4/LogAssertElseThrow.tt" />
+    <T4Transform Include="T4/LogConditionally.tt" />
+    <T4Transform Include="T4/LogIfNot.tt" />
+    <T4Transform Include="T4/LogMe.tt" />
+    <T4Transform Include="T4/TemplateStrings.tt" />
+  </ItemGroup>
 </Project>
