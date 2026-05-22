@@ -96,7 +96,7 @@ public class LogAssertNotNullTests
     {
         var result = log.AssertNotNullOrEmpty("hello");
 
-        result.AsAsBool.ShouldBeTrue();
+        result.AsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
@@ -106,7 +106,7 @@ public class LogAssertNotNullTests
         string? value = null;
         var result = log.AssertNotNullOrEmpty(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -114,7 +114,7 @@ public class LogAssertNotNullTests
     {
         var result = log.AssertNotNullOrEmpty("");
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -144,7 +144,7 @@ public class LogAssertNotNullTests
     {
         var result = log.AssertNotNullOrWhitespace("hello");
 
-        result.AsAsBool.ShouldBeTrue();
+        result.AsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
@@ -154,7 +154,7 @@ public class LogAssertNotNullTests
         string? value = null;
         var result = log.AssertNotNullOrWhitespace(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -162,7 +162,7 @@ public class LogAssertNotNullTests
     {
         var result = log.AssertNotNullOrWhitespace("   ");
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -200,7 +200,7 @@ public class LogAssertNotNullTests
     {
         var result = log.PreconditionNotNullOrEmpty("hello");
 
-        result.AsAsBool.ShouldBeTrue();
+        result.AsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
@@ -210,7 +210,7 @@ public class LogAssertNotNullTests
         string? value = null;
         var result = log.PreconditionNotNullOrEmpty(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -218,7 +218,7 @@ public class LogAssertNotNullTests
     {
         var result = log.PreconditionNotNullOrEmpty("");
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -248,7 +248,7 @@ public class LogAssertNotNullTests
     {
         var result = log.PreconditionNotNullOrWhitespace("hello");
 
-        result.AsAsBool.ShouldBeTrue();
+        result.AsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
@@ -258,7 +258,7 @@ public class LogAssertNotNullTests
         string? value = null;
         var result = log.PreconditionNotNullOrWhitespace(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -266,7 +266,7 @@ public class LogAssertNotNullTests
     {
         var result = log.PreconditionNotNullOrWhitespace("   ");
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -296,7 +296,7 @@ public class LogAssertNotNullTests
     {
         var result = log.PostconditionNotNullOrEmpty("hello");
 
-        result.AsAsBool.ShouldBeTrue();
+        result.AsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
@@ -306,7 +306,7 @@ public class LogAssertNotNullTests
         string? value = null;
         var result = log.PostconditionNotNullOrEmpty(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -314,7 +314,7 @@ public class LogAssertNotNullTests
     {
         var result = log.PostconditionNotNullOrEmpty("");
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -344,7 +344,7 @@ public class LogAssertNotNullTests
     {
         var result = log.PostconditionNotNullOrWhitespace("hello");
 
-        result.AsAsBool.ShouldBeTrue();
+        result.AsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
@@ -354,7 +354,7 @@ public class LogAssertNotNullTests
         string? value = null;
         var result = log.PostconditionNotNullOrWhitespace(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]
@@ -362,7 +362,7 @@ public class LogAssertNotNullTests
     {
         var result = log.PostconditionNotNullOrWhitespace("   ");
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
     }
 
     [Test]

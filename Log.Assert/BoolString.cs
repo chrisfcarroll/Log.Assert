@@ -11,7 +11,7 @@ namespace Serilog.Assert;
 public readonly struct BoolString : IEquatable<BoolString>
 {
     /// <summary>The boolean value held by this instance.</summary>
-    public bool AsAsBool { get; }
+    public bool AsBool { get; }
 
     /// <summary>The string value held by this instance.</summary>
     public string AsString { get; }
@@ -21,21 +21,21 @@ public readonly struct BoolString : IEquatable<BoolString>
     /// </summary>
     public BoolString(bool asBool, string asString)
     {
-        AsAsBool = asBool;
+        AsBool = asBool;
         AsString = asString;
     }
 
     /// <summary>True if both value and <see cref="BoolString.ToString" /> match.</summary>
-    public bool Equals(BoolString other) => AsAsBool == other.AsAsBool && AsString == other.AsString;
+    public bool Equals(BoolString other) => AsBool == other.AsBool && AsString == other.AsString;
 
     /// <inheritdoc />
-    public override int GetHashCode() => AsAsBool.GetHashCode() * 397 ^ (AsString != null ? AsString.GetHashCode() : 0);
+    public override int GetHashCode() => AsBool.GetHashCode() * 397 ^ (AsString != null ? AsString.GetHashCode() : 0);
 
     /// <inheritdoc />
     public override string ToString() => AsString;
 
     /// <summary>Return the inner <see cref="System.Boolean" /> value of <paramref name="value" /></summary>
-    public static implicit operator bool(BoolString value) => value.AsAsBool;
+    public static implicit operator bool(BoolString value) => value.AsBool;
 
     /// <summary>Create a new <see cref="BoolString" /> equal to <paramref name="value" />, with a blank message</summary>
     public static implicit operator BoolString(bool value) => new BoolString(value, "");
@@ -53,19 +53,19 @@ public readonly struct BoolString : IEquatable<BoolString>
     public static bool operator !=(BoolString left, bool right) => !(left == right);
 
     /// <summary>Equality with <see cref="System.Boolean" />.</summary>
-    public static bool operator ==(bool left, BoolString right) => left == right.AsAsBool;
+    public static bool operator ==(bool left, BoolString right) => left == right.AsBool;
 
     /// <summary>Inequality with <see cref="System.Boolean" />.</summary>
-    public static bool operator !=(bool left, BoolString right) => left != right.AsAsBool;
+    public static bool operator !=(bool left, BoolString right) => left != right.AsBool;
 
     /// <summary>Equality with <see cref="System.Boolean" />.</summary>
-    public bool Equals(bool obj) => AsAsBool.Equals(obj);
+    public bool Equals(bool obj) => AsBool.Equals(obj);
 
     /// <inheritdoc />
     public override bool Equals(object? obj)
     {
         if (obj == null) return false;
-        if (obj is bool flag) return flag == AsAsBool;
+        if (obj is bool flag) return flag == AsBool;
         return !(obj.GetType() != GetType()) && Equals((BoolString)obj);
     }
 }

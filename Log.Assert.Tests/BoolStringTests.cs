@@ -32,7 +32,7 @@ public class BoolStringTests
     {
         BoolString bws = true;
 
-        bws.AsAsBool.ShouldBeTrue();
+        bws.AsBool.ShouldBeTrue();
     }
 
     [Test]
@@ -40,7 +40,7 @@ public class BoolStringTests
     {
         BoolString bws = false;
 
-        bws.AsAsBool.ShouldBeFalse();
+        bws.AsBool.ShouldBeFalse();
     }
 
     // ── ToString ─────────────────────────────────────────────────────────
