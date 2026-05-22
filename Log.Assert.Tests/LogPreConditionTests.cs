@@ -72,7 +72,7 @@ public class LogPreconditionTests
     {
         var result = log.PreconditionNotNull("hello");
 
-        result.ShouldBe("hello");
+        result.AsString.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
     }
 
@@ -82,7 +82,7 @@ public class LogPreconditionTests
         string? value = null;
         var result = log.PreconditionNotNull(value);
 
-        result.ShouldBe(value);
+        result.AsAsBool.ShouldBeFalse();
         logged.Entries.ShouldNotBeEmpty();
     }
 

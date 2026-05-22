@@ -72,7 +72,7 @@ public class LogAssertTests
     {
         var result = log.AssertNotNull("hello");
 
-        result.ShouldBe("hello");
+        result.AsString.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
     }
 
@@ -82,7 +82,7 @@ public class LogAssertTests
         string? value = null;
         var result = log.AssertNotNull(value);
 
-        result.ShouldBe(value);
+        result.AsAsBool.ShouldBeFalse();
         logged.Entries.ShouldNotBeEmpty();
     }
 
