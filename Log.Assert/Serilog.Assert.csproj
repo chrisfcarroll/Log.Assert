@@ -18,9 +18,9 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <AssemblyVersion>0.1</AssemblyVersion>
-    <AssemblyFileVersion>0.1</AssemblyFileVersion>
-    <PackageVersion>0.1-pre1</PackageVersion>
+    <AssemblyVersion>0.2</AssemblyVersion>
+    <AssemblyFileVersion>0.2</AssemblyFileVersion>
+    <PackageVersion>0.2-pre1</PackageVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Title>log.Assert(less is "more. More useful logging with less code." )</Title>
     <PackageDescription><![CDATA[Serilog.Assert and Log.Assert add assertion-style application logging to ILogger.
