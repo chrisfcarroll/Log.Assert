@@ -82,7 +82,7 @@ public class LogAssertTests
         string? value = null;
         var result = log.AssertNotNull(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
         logged.Entries.ShouldNotBeEmpty();
     }
 

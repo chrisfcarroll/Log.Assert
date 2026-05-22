@@ -82,7 +82,7 @@ public class LogPostconditionTests
         string? value = null;
         var result = log.PostconditionNotNull(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
         logged.Entries.ShouldNotBeEmpty();
     }
 

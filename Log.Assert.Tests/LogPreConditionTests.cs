@@ -82,7 +82,7 @@ public class LogPreconditionTests
         string? value = null;
         var result = log.PreconditionNotNull(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
         logged.Entries.ShouldNotBeEmpty();
     }
 

@@ -10,20 +10,23 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Log.Assert.Tests" />
   </ItemGroup>
-  <ItemGroup Condition=" $([System.Text.RegularExpressions.Regex]::IsMatch( '$(TargetFramework)', 'net[891].+' )) ">
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.7" />
+  <ItemGroup Condition=" $([System.Text.RegularExpressions.Regex]::IsMatch( '$(TargetFramework)', 'net[1].+' )) ">
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup Condition=" $([System.Text.RegularExpressions.Regex]::IsMatch( '$(TargetFramework)', 'net[89].+' )) ">
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
   </ItemGroup>
   <ItemGroup Condition=" $([System.Text.RegularExpressions.Regex]::IsMatch( '$(TargetFramework)', 'net[67].+' )) ">
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="6.0.0" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
   
   <PropertyGroup>
-    <AssemblyVersion>0.1</AssemblyVersion>
-    <AssemblyFileVersion>0.1</AssemblyFileVersion>
-    <PackageVersion>0.1-pre1</PackageVersion>
+    <AssemblyVersion>0.2</AssemblyVersion>
+    <AssemblyFileVersion>0.2</AssemblyFileVersion>
+    <PackageVersion>0.2-pre1</PackageVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Title>log.Assert(less is "more. More useful logging with less code." )</Title>
     <PackageDescription><![CDATA[Log.Assert and Serilog.Assert add assertion-style application logging to ILogger.
@@ -107,7 +110,8 @@ log.CriticalExceptionThenExitProcessWithCode()
     <PackageReleaseNotes>
       ChangeLog
       ---------
-      0.1.0  First release
+      0.2    Downgrade dependencies (Serilog 2.10, Extensions.Logging..Abstraction fx.0.0)
+      0.1    First release
     </PackageReleaseNotes>
     <Copyright>(c) Chris F. Carroll, 2023-2026</Copyright>
     <PackageLicenseExpression>LGPL-2.1-or-later</PackageLicenseExpression>
