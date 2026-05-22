@@ -24,7 +24,7 @@ public class LogAssertNotNullTests
     {
         var result = log.AssertNotNull("hello");
 
-        result.AsAsBool.ShouldBeTrue();
+        result.AsBool.ShouldBeTrue();
         result.AsString.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
     }
@@ -35,7 +35,7 @@ public class LogAssertNotNullTests
         string? value = null;
         var result = log.AssertNotNull(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
         logged.Entries.ShouldHaveCount(1);
         logged.Last.Level.ShouldBe(LogLevel.Error);
         logged.Last.Message.ShouldContain("Assertion Not Null Failed");
@@ -48,7 +48,7 @@ public class LogAssertNotNullTests
     {
         var result = log.PreconditionNotNull("hello");
 
-        result.AsAsBool.ShouldBeTrue();
+        result.AsBool.ShouldBeTrue();
         result.AsString.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
     }
@@ -59,7 +59,7 @@ public class LogAssertNotNullTests
         string? value = null;
         var result = log.PreconditionNotNull(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
         logged.Entries.ShouldHaveCount(1);
         logged.Last.Level.ShouldBe(LogLevel.Error);
         logged.Last.Message.ShouldContain("Precondition Not Null Failed");
@@ -72,7 +72,7 @@ public class LogAssertNotNullTests
     {
         var result = log.PostconditionNotNull("hello");
 
-        result.AsAsBool.ShouldBeTrue();
+        result.AsBool.ShouldBeTrue();
         result.AsString.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
     }
@@ -83,7 +83,7 @@ public class LogAssertNotNullTests
         string? value = null;
         var result = log.PostconditionNotNull(value);
 
-        result.AsAsBool.ShouldBeFalse();
+        result.AsBool.ShouldBeFalse();
         logged.Entries.ShouldHaveCount(1);
         logged.Last.Level.ShouldBe(LogLevel.Error);
         logged.Last.Message.ShouldContain("Postcondition Not Null Failed");
