@@ -68,7 +68,7 @@ public class ReadMeExample(ILogger log)
 {
     public string GoBang(string target, int guess)
     {
-        log.Me( helpfulInformation: (target,guess) );
+        log.Me( usefulState: (target,guess) );
         log.PreconditionNotNull(target);
 
         var graphemes = new StringInfo(target??"");
@@ -80,9 +80,9 @@ public class ReadMeExample(ILogger log)
             new ApplicationException("bang!"));
 
         var remainder = Remove(graphemes,guess);
-        log.DebugIf(remainder.Length == 0,helpfulInformation: "TBC:is this permitted?");
+        log.DebugIf(remainder.Length == 0,usefulState: "TBC:is this permitted?");
         log.If(graphemes.LengthInTextElements > 0,
-                  helpfulInformation: (target,guess,graphemes.LengthInTextElements),
+                  usefulState: (target,guess,graphemes.LengthInTextElements),
                   label: "Remaining after Removal");
 
         log.PreconditionNotNull(target);
