@@ -163,9 +163,9 @@ public static class LogException
                                    object? usefulState = null,
                                    [CallerArgumentExpression("usefulState")]
                                    string? label = "",
-                                   [CallerMemberName] string action = "",
                                    [CallerArgumentExpression("condition")]
-                                   string? conditionExpression = "")
+                                   string? conditionExpression = "",
+                                   [CallerMemberName] string action = "")
     {
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Error)) return true;
@@ -212,9 +212,9 @@ public static class LogException
                                            object? usefulState = null,
                                            [CallerArgumentExpression("usefulState")]
                                            string? label = "",
-                                           [CallerMemberName] string action = "",
                                            [CallerArgumentExpression("condition")]
-                                           string? conditionExpression = "")
+                                           string? conditionExpression = "",
+                                           [CallerMemberName] string action = "")
     {
         if (!condition) return false;
         ex ??= new ApplicationException(message: $"Exception in {action}");

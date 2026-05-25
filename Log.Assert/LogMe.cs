@@ -32,8 +32,8 @@ public static class LogMe
                                    object? usefulState = null,
                                    [CallerArgumentExpression("usefulState")]
                                    string? label = null,
-                                   [CallerMemberName] string action = "",
-                                   [CallerLineNumber] int line = 0)
+                                   [CallerLineNumber] int line = 0,
+                                   [CallerMemberName] string action = "")
     {
         if(!log.IsEnabled(LogLevel.Debug)) return;
         log.Write(LogLevel.Debug,
@@ -50,8 +50,8 @@ public static class LogMe
                                    object? usefulState = null,
                                    [CallerArgumentExpression("usefulState")]
                                    string? label = null,
-                                   [CallerMemberName] string action = "",
-                                   [CallerLineNumber] int line = 0)
+                                   [CallerLineNumber] int line = 0,
+                                   [CallerMemberName] string action = "")
     {
         if(!log.IsEnabled(LogLevel.Trace)) return;
         log.Write(LogLevel.Trace,
@@ -67,8 +67,8 @@ public static class LogMe
                                      object? usefulState = null,
                                      [CallerArgumentExpression("usefulState")]
                                      string? label = null,
-                                     [CallerMemberName] string action = "",
-                                     [CallerLineNumber] int line = 0)
+                                     [CallerLineNumber] int line = 0,
+                                     [CallerMemberName] string action = "")
     {
         if(!log.IsEnabled(LogLevel.Verbose)) return;
         log.Write(LogLevel.Verbose,

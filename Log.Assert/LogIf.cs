@@ -19,9 +19,9 @@ public static class LogIf
                           [CallerArgumentExpression("usefulState")]
                           string? label = "",
                           LogLevel logLevel = LogLevel.Information,
-                          [CallerMemberName] string action = "",
                           [CallerArgumentExpression("condition")]
-                          string? conditionExpression = "")
+                          string? conditionExpression = "",
+                          [CallerMemberName] string action = "")
     {
         if (!condition) return false;
         if (!log.IsEnabled(logLevel)) return true;
@@ -60,16 +60,16 @@ public static class LogIf
                                      object? usefulState = null,
                                      [CallerArgumentExpression("usefulState")]
                                      string? label = "",
-                                     [CallerMemberName] string action = "",
                                      [CallerArgumentExpression("condition")]
-                                     string? conditionExpression = "")
+                                     string? conditionExpression = "",
+                                     [CallerMemberName] string action = "")
         => If(log,
               condition,
               usefulState,
               label,
               LogLevel.Information,
-              action,
-              conditionExpression);
+              conditionExpression,
+              action);
 
     /// <summary>
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Warning"/>.
@@ -97,16 +97,16 @@ public static class LogIf
                               object? usefulState = null,
                               [CallerArgumentExpression("usefulState")]
                               string? label = "",
-                              [CallerMemberName] string action = "",
                               [CallerArgumentExpression("condition")]
-                              string? conditionExpression = "")
+                              string? conditionExpression = "",
+                              [CallerMemberName] string action = "")
         => If(log,
               condition,
               usefulState,
               label,
               LogLevel.Warning,
-              action,
-              conditionExpression);
+              conditionExpression,
+              action);
 
     /// <summary>
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Error"/>.
@@ -134,16 +134,16 @@ public static class LogIf
                                object? usefulState = null,
                                [CallerArgumentExpression("usefulState")]
                                string? label = "",
-                               [CallerMemberName] string action = "",
                                [CallerArgumentExpression("condition")]
-                               string? conditionExpression = "")
+                               string? conditionExpression = "",
+                               [CallerMemberName] string action = "")
         => If(log,
               condition,
               usefulState,
               label,
               LogLevel.Error,
-              action,
-              conditionExpression);
+              conditionExpression,
+              action);
 
     /// <summary>If <paramref name="condition"/> is true, log at Debug. Also logs line number.</summary>
     public static bool DebugIf(this ILogger log,
@@ -151,10 +151,10 @@ public static class LogIf
                                object? usefulState = null,
                                [CallerArgumentExpression("usefulState")]
                                string? label = "",
-                               [CallerMemberName] string action = "",
                                [CallerArgumentExpression("condition")]
                                string? conditionExpression = "",
-                               [CallerLineNumber] int line = 0)
+                               [CallerLineNumber] int line = 0,
+                               [CallerMemberName] string action = "")
     {
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Debug)) return true;
@@ -175,10 +175,10 @@ public static class LogIf
                                object? usefulState = null,
                                [CallerArgumentExpression("usefulState")]
                                string? label = "",
-                               [CallerMemberName] string action = "",
                                [CallerArgumentExpression("condition")]
                                string? conditionExpression = "",
-                               [CallerLineNumber] int line = 0)
+                               [CallerLineNumber] int line = 0,
+                               [CallerMemberName] string action = "")
     {
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Trace)) return true;
@@ -198,10 +198,10 @@ public static class LogIf
                                  object? usefulState = null,
                                  [CallerArgumentExpression("usefulState")]
                                  string? label = "",
-                                 [CallerMemberName] string action = "",
                                  [CallerArgumentExpression("condition")]
                                  string? conditionExpression = "",
-                                 [CallerLineNumber] int line = 0)
+                                 [CallerLineNumber] int line = 0,
+                                 [CallerMemberName] string action = "")
     {
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Verbose)) return true;
@@ -244,16 +244,16 @@ public static class LogIf
                                   object? usefulState = null,
                                   [CallerArgumentExpression("usefulState")]
                                   string? label = "",
-                                  [CallerMemberName] string action = "",
                                   [CallerArgumentExpression("condition")]
-                                  string? conditionExpression = "")
+                                  string? conditionExpression = "",
+                                  [CallerMemberName] string action = "")
         => If(log,
               condition,
               usefulState,
               label,
               LogLevel.Critical,
-              action,
-              conditionExpression);
+              conditionExpression,
+              action);
 #elif SERILOG
     /// <summary>
     /// If <paramref name="condition"/> is true, log at <see cref="LogLevel.Fatal"/>.
@@ -281,15 +281,15 @@ public static class LogIf
                                object? usefulState = null,
                                [CallerArgumentExpression("usefulState")]
                                string? label = "",
-                               [CallerMemberName] string action = "",
                                [CallerArgumentExpression("condition")]
-                               string? conditionExpression = "")
+                               string? conditionExpression = "",
+                               [CallerMemberName] string action = "")
         => If(log,
               condition,
               usefulState,
               label,
               LogLevel.Fatal,
-              action,
-              conditionExpression);
+              conditionExpression,
+              action);
 #endif
 }

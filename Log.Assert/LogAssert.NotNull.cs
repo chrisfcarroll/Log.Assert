@@ -16,11 +16,11 @@ public static partial class LogAssert
     public static BoolString AssertNotNull(this ILogger log,
                                            [NotNull] string? it,
                                            object? usefulState = null,
-                                           [CallerMemberName] string action = "",
+                                           [CallerArgumentExpression("usefulState")]
+                                           string? label = "",
                                            [CallerArgumentExpression("it")]
                                            string? subject = null,
-                                           [CallerArgumentExpression("usefulState")]
-                                           string? label = "")
+                                           [CallerMemberName] string action = "")
     {
         var fail = it is null;
         if (fail)
@@ -44,11 +44,11 @@ public static partial class LogAssert
     public static BoolString AssertNotNullOrEmpty(this ILogger log,
                                               [NotNull] string? it,
                                               object? usefulState = null,
-                                              [CallerMemberName] string action = "",
+                                              [CallerArgumentExpression("usefulState")]
+                                              string? label = "",
                                               [CallerArgumentExpression("it")]
                                               string? subject = null,
-                                              [CallerArgumentExpression("usefulState")]
-                                              string? label = "")
+                                              [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrEmpty(it);
         if (fail)
@@ -72,11 +72,11 @@ public static partial class LogAssert
     public static BoolString AssertNotNullOrWhitespace(this ILogger log,
                                                        [NotNull] string? it,
                                                        object? usefulState = null,
-                                                       [CallerMemberName] string action = "",
+                                                       [CallerArgumentExpression("usefulState")]
+                                                       string? label = "",
                                                        [CallerArgumentExpression("it")]
                                                        string? subject = null,
-                                                       [CallerArgumentExpression("usefulState")]
-                                                       string? label = "")
+                                                       [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrWhiteSpace(it);
         if (fail)
@@ -100,11 +100,11 @@ public static partial class LogAssert
     public static BoolString PreconditionNotNull(this ILogger log,
                                                   [NotNull] string? it,
                                                   object? usefulState = null,
-                                                  [CallerMemberName] string action = "",
+                                                  [CallerArgumentExpression("usefulState")]
+                                                  string? label = "",
                                                   [CallerArgumentExpression("it")]
                                                   string? subject = null,
-                                                  [CallerArgumentExpression("usefulState")]
-                                                  string? label = "")
+                                                  [CallerMemberName] string action = "")
     {
         var fail = it is null;
         if (fail)
@@ -128,11 +128,11 @@ public static partial class LogAssert
     public static BoolString PreconditionNotNullOrEmpty(this ILogger log,
                                                         [NotNull] string? it,
                                                         object? usefulState = null,
-                                                        [CallerMemberName] string action = "",
+                                                        [CallerArgumentExpression("usefulState")]
+                                                        string? label = "",
                                                         [CallerArgumentExpression("it")]
                                                         string? subject = null,
-                                                        [CallerArgumentExpression("usefulState")]
-                                                        string? label = "")
+                                                        [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrEmpty(it);
         if (fail)
@@ -156,11 +156,11 @@ public static partial class LogAssert
     public static BoolString PreconditionNotNullOrWhitespace(this ILogger log,
                                                              [NotNull] string? it,
                                                              object? usefulState = null,
-                                                             [CallerMemberName] string action = "",
+                                                             [CallerArgumentExpression("usefulState")]
+                                                             string? label = "",
                                                              [CallerArgumentExpression("it")]
                                                              string? subject = null,
-                                                             [CallerArgumentExpression("usefulState")]
-                                                             string? label = "")
+                                                             [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrWhiteSpace(it);
         if (fail)
@@ -184,11 +184,11 @@ public static partial class LogAssert
     public static BoolString PostconditionNotNull(this ILogger log,
                                                    [NotNull] string? it,
                                                    object? usefulState = null,
-                                                   [CallerMemberName] string action = "",
+                                                   [CallerArgumentExpression("usefulState")]
+                                                   string? label = "",
                                                    [CallerArgumentExpression("it")]
                                                    string? subject = null,
-                                                   [CallerArgumentExpression("usefulState")]
-                                                   string? label = "")
+                                                   [CallerMemberName] string action = "")
     {
         var fail = it is null;
         if (fail)
@@ -212,11 +212,11 @@ public static partial class LogAssert
     public static BoolString PostconditionNotNullOrEmpty(this ILogger log,
                                                          [NotNull] string? it,
                                                          object? usefulState = null,
-                                                         [CallerMemberName] string action = "",
+                                                         [CallerArgumentExpression("usefulState")]
+                                                         string? label = "",
                                                          [CallerArgumentExpression("it")]
                                                          string? subject = null,
-                                                         [CallerArgumentExpression("usefulState")]
-                                                         string? label = "")
+                                                         [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrEmpty(it);
         if (fail)
@@ -240,11 +240,11 @@ public static partial class LogAssert
     public static BoolString PostconditionNotNullOrWhitespace(this ILogger log,
                                                               [NotNull] string? it,
                                                               object? usefulState = null,
-                                                              [CallerMemberName] string action = "",
+                                                              [CallerArgumentExpression("usefulState")]
+                                                              string? label = "",
                                                               [CallerArgumentExpression("it")]
                                                               string? subject = null,
-                                                              [CallerArgumentExpression("usefulState")]
-                                                              string? label = "")
+                                                              [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrWhiteSpace(it);
         if (fail)
