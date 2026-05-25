@@ -1,4 +1,4 @@
-## `Log.Assert( it is "A better style of application logging" )`
+## `Log.Assert( less  is "More. Less code, more useful data." )`
 
 Log.Assert and Serilog.Assert add assertion-style application logging to ILogger.
 
@@ -20,7 +20,7 @@ public string GoBang(string target, int guess)
    
     log.DebugIf(remainder.Length == 0,"TBC:is this permitted?");
     log.If(graphemes.LengthInTextElements > 0,
-              helpfulInformation: (target,guess,graphemes.LengthInTextElements),
+              usefulState: (target,guess,graphemes.LengthInTextElements),
               label: "Remaining after Removal");
 
     log.PreconditionNotNull(target);
@@ -42,19 +42,18 @@ public string GoBang(string target, int guess)
 
 **No**, they log. Traditionally, assertions are stripped out for release, and take effect
 only when code is compiled in debug mode. Log.Assert strongly encourages you to instead 
-keep the assertions and log the failures. (But there are also `log.AssertElseThrow()` methods,
-which do throw on failure).
+keep the assertions and log the failures. (We do also provide `log.AssertElseThrow()` methods, which throw on failure).
 
 ### Do I have to use pre- and post-conditions everywhere now?
 
-No, you don't. Try a few and see what you learn.
+No, you don't.
 
 ## Example output
 
-Depending on your logger template configuration, something like:
+Depending on your logger configuration, the default templates output something like:
 ```
 INF] GoBang((target,guess)=(12🍾4💥, 1))
-ERR] GoBang:Precondition Not Null Failed:target:
+ERR] GoBang:Precondition Not Null Failed:target
 ERR] GoBang:Assertion Failed:graphemes.LengthInTextElements > 0:
 ERR] GoBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
 INF] GoBang:graphemes.LengthInTextElements > 0:Remaining after Removal:(12🍾4💥, 1, 5)
@@ -65,10 +64,10 @@ INF] GoBang(remainder=1🍾4💥)
 
 The default properties sent to structured logging are:
 
-- All methods log the current method or member name as a string `{Action}`
-- Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string
+- All methods log the current method or member name as a string `{Action}`.
+- Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string.
 - log.If() and log.IfNot() methods log their `{Condition}` as a literal code string 
-- All methods log optional helpfulInformation as an object `{@State}` and a string `{Label}`
+- All methods log optional usefulState as an object `{@State}` and a string `{Label}`
 - Exceptions log `{Exception}` just as the frameworks normally do.
 
 `{@State}` is the only complex property, everything else is a string.
@@ -82,8 +81,8 @@ log.Me(state, action:"Not the method name", label:"Not the auto-generated label"
 ### Changing the Template Strings and Structured Property Names
 
 To change the message templates, and the property names used for structured logging,
-set the properties of [TemplateStrings](./Log.Assert/TemplateStrings.cs) static class
-to the template strings and property names you want.
+set the properties of the static class [TemplateStrings](./Log.Assert/TemplateStrings.cs) to the strings 
+and property names you want.
 
 For instance if you set 
 ```
@@ -107,7 +106,7 @@ The default template strings are stored as constants in `TemplateStrings.Default
 
 # All Methods
 
-All methods accept an optional additonal helpfulInformation parameter, and an optional label for it.
+All methods accept an optional additonal `usefulState` parameter, and an optional label for it.
 
 ```
 log.Me()
@@ -171,7 +170,7 @@ log.FatalThenThrow()                          //Serilog.Assert
 log.FatalExceptionThenExitProcessWithCode()   //Serilog.Assert
 ```
 
-## Logging additional helpfulInformation
+## Logging additional usefulState
 
 ```csharp
 //Use a ValueTuple or anonymous object to log multiple items of additional state 

@@ -12,8 +12,8 @@ public static class LogIfNot
     /// <summary>If <paramref name="condition"/> is false, log. Returns <paramref name="condition"/>.</summary>
     public static bool IfNot(this ILogger log,
                              bool condition,
-                             object? helpfulInformation = null,
-                             [CallerArgumentExpression("helpfulInformation")]
+                             object? usefulState = null,
+                             [CallerArgumentExpression("usefulState")]
                              string? label = "",
                              LogLevel logLevel = LogLevel.Information,
                              [CallerMemberName] string action = "",
@@ -26,49 +26,49 @@ public static class LogIfNot
                 TemplateStrings.conditional,
                 action,
                 conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                helpfulInformation.ForLogging() ?? string.Empty);
+                LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                usefulState.ForLogging() ?? string.Empty);
         return false;
     }
 
     /// <summary>If <paramref name="condition"/> is false, log at Information.</summary>
     public static bool InformationIfNot(this ILogger log,
                                         bool condition,
-                                        object? helpfulInformation = null,
-                                        [CallerArgumentExpression("helpfulInformation")]
+                                        object? usefulState = null,
+                                        [CallerArgumentExpression("usefulState")]
                                         string? label = "",
                                         [CallerMemberName] string action = "",
                                         [CallerArgumentExpression("condition")]
                                         string? conditionExpression = "")
-        => IfNot(log, condition, helpfulInformation, label, LogLevel.Information, action, conditionExpression);
+        => IfNot(log, condition, usefulState, label, LogLevel.Information, action, conditionExpression);
 
     /// <summary>If <paramref name="condition"/> is false, log at Warning.</summary>
     public static bool WarnIfNot(this ILogger log,
                                  bool condition,
-                                 object? helpfulInformation = null,
-                                 [CallerArgumentExpression("helpfulInformation")]
+                                 object? usefulState = null,
+                                 [CallerArgumentExpression("usefulState")]
                                  string? label = "",
                                  [CallerMemberName] string action = "",
                                  [CallerArgumentExpression("condition")]
                                  string? conditionExpression = "")
-        => IfNot(log, condition, helpfulInformation, label, LogLevel.Warning, action, conditionExpression);
+        => IfNot(log, condition, usefulState, label, LogLevel.Warning, action, conditionExpression);
 
     /// <summary>If <paramref name="condition"/> is false, log at Error.</summary>
     public static bool ErrorIfNot(this ILogger log,
                                   bool condition,
-                                  object? helpfulInformation = null,
-                                  [CallerArgumentExpression("helpfulInformation")]
+                                  object? usefulState = null,
+                                  [CallerArgumentExpression("usefulState")]
                                   string? label = "",
                                   [CallerMemberName] string action = "",
                                   [CallerArgumentExpression("condition")]
                                   string? conditionExpression = "")
-        => IfNot(log, condition, helpfulInformation, label, LogLevel.Error, action, conditionExpression);
+        => IfNot(log, condition, usefulState, label, LogLevel.Error, action, conditionExpression);
 
     /// <summary>If <paramref name="condition"/> is false, log at Debug.</summary>
     public static bool DebugIfNot(this ILogger log,
                                   bool condition,
-                                  object? helpfulInformation = null,
-                                  [CallerArgumentExpression("helpfulInformation")]
+                                  object? usefulState = null,
+                                  [CallerArgumentExpression("usefulState")]
                                   string? label = "",
                                   [CallerMemberName] string action = "",
                                   [CallerArgumentExpression("condition")]
@@ -82,8 +82,8 @@ public static class LogIfNot
                 action,
                 line,
                 conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                helpfulInformation.ForLogging() ?? string.Empty);
+                LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                usefulState.ForLogging() ?? string.Empty);
         return false;
     }
 
@@ -91,8 +91,8 @@ public static class LogIfNot
     /// <summary>If <paramref name="condition"/> is false, log at Trace.</summary>
     public static bool TraceIfNot(this ILogger log,
                                   bool condition,
-                                  object? helpfulInformation = null,
-                                  [CallerArgumentExpression("helpfulInformation")]
+                                  object? usefulState = null,
+                                  [CallerArgumentExpression("usefulState")]
                                   string? label = "",
                                   [CallerMemberName] string action = "",
                                   [CallerArgumentExpression("condition")]
@@ -106,27 +106,27 @@ public static class LogIfNot
                 action,
                 line,
                 conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                helpfulInformation.ForLogging() ?? string.Empty);
+                LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                usefulState.ForLogging() ?? string.Empty);
         return false;
     }
 
     /// <summary>If <paramref name="condition"/> is false, log at Critical.</summary>
     public static bool CriticalIfNot(this ILogger log,
                                      bool condition,
-                                     object? helpfulInformation = null,
-                                     [CallerArgumentExpression("helpfulInformation")]
+                                     object? usefulState = null,
+                                     [CallerArgumentExpression("usefulState")]
                                      string? label = "",
                                      [CallerMemberName] string action = "",
                                      [CallerArgumentExpression("condition")]
                                      string? conditionExpression = "")
-        => IfNot(log, condition, helpfulInformation, label, LogLevel.Critical, action, conditionExpression);
+        => IfNot(log, condition, usefulState, label, LogLevel.Critical, action, conditionExpression);
     #elif SERILOG
     /// <summary>If <paramref name="condition"/> is false, log at Verbose.</summary>
     public static bool VerboseIfNot(this ILogger log,
                                     bool condition,
-                                    object? helpfulInformation = null,
-                                    [CallerArgumentExpression("helpfulInformation")]
+                                    object? usefulState = null,
+                                    [CallerArgumentExpression("usefulState")]
                                     string? label = "",
                                     [CallerMemberName] string action = "",
                                     [CallerArgumentExpression("condition")]
@@ -140,20 +140,20 @@ public static class LogIfNot
                 action,
                 line,
                 conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                helpfulInformation.ForLogging() ?? string.Empty);
+                LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                usefulState.ForLogging() ?? string.Empty);
         return false;
     }
 
     /// <summary>If <paramref name="condition"/> is false, log at Fatal.</summary>
     public static bool FatalIfNot(this ILogger log,
                                   bool condition,
-                                  object? helpfulInformation = null,
-                                  [CallerArgumentExpression("helpfulInformation")]
+                                  object? usefulState = null,
+                                  [CallerArgumentExpression("usefulState")]
                                   string? label = "",
                                   [CallerMemberName] string action = "",
                                   [CallerArgumentExpression("condition")]
                                   string? conditionExpression = "")
-        => IfNot(log, condition, helpfulInformation, label, LogLevel.Fatal, action, conditionExpression);
+        => IfNot(log, condition, usefulState, label, LogLevel.Fatal, action, conditionExpression);
     #endif
 }

@@ -97,7 +97,7 @@ public class LogMeTests
     {
         var ex = new InvalidOperationException("boom");
         NUnit.Framework.Assert.Throws<InvalidOperationException>(() =>
-                                                                     log.ExceptionAndThrow(ex, helpfulInformation: "ctx"));
+                                                                     log.ExceptionAndThrow(ex, usefulState: "ctx"));
         logged.Entries.ShouldNotBeEmpty();
     }
 

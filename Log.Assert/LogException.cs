@@ -15,8 +15,8 @@ public static class LogException
     /// <summary>Log <paramref name="ex"/> at Error in the current member.</summary>
     public static Exception Exception(this ILogger log,
                                       Exception? ex,
-                                      object? helpfulInformation = null,
-                                      [CallerArgumentExpression("helpfulInformation")]
+                                      object? usefulState = null,
+                                      [CallerArgumentExpression("usefulState")]
                                       string? label = null,
                                       [CallerMemberName] string action = "")
     {
@@ -25,8 +25,8 @@ public static class LogException
         log.Error(ex,
                      TemplateStrings.exception,
                      action,
-                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                     (helpfulInformation ?? "").ForLogging());
+                     LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                     (usefulState ?? "").ForLogging());
         return ex;
     }
 
@@ -34,8 +34,8 @@ public static class LogException
     [DoesNotReturn]
     public static void ExceptionAndThrow(this ILogger log,
                                                 Exception? ex,
-                                                object? helpfulInformation = null,
-                                                [CallerArgumentExpression("helpfulInformation")]
+                                                object? usefulState = null,
+                                                [CallerArgumentExpression("usefulState")]
                                                 string? label = null,
                                                 [CallerMemberName] string action = "")
     {
@@ -43,8 +43,8 @@ public static class LogException
         log.Error(ex,
                      TemplateStrings.exception,
                      action,
-                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                     (helpfulInformation ?? "").ForLogging());
+                     LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                     (usefulState ?? "").ForLogging());
         throw ex;
     }
 
@@ -54,8 +54,8 @@ public static class LogException
     [DoesNotReturn]
     public static void CriticalThenThrow(this ILogger log,
                                          Exception? ex,
-                                         object? helpfulInformation = null,
-                                         [CallerArgumentExpression("helpfulInformation")]
+                                         object? usefulState = null,
+                                         [CallerArgumentExpression("usefulState")]
                                          string? label = null,
                                          [CallerMemberName] string action = "")
     {
@@ -64,8 +64,8 @@ public static class LogException
                 ex,
                 TemplateStrings.exception,
                 action,
-                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                (helpfulInformation ?? "").ForLogging());
+                LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                (usefulState ?? "").ForLogging());
         throw ex;
     }
     
@@ -75,8 +75,8 @@ public static class LogException
                         this ILogger log,
                         Exception? ex,
                         int exitCode,
-                        object? helpfulInformation = null,
-                        [CallerArgumentExpression("helpfulInformation")]
+                        object? usefulState = null,
+                        [CallerArgumentExpression("usefulState")]
                         string? label = null,
                         [CallerMemberName] string action = "")
     {
@@ -85,8 +85,8 @@ public static class LogException
         log.Fatal(ex,
                      TemplateStrings.exception,
                      action,
-                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                     (helpfulInformation ?? "").ForLogging());
+                     LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                     (usefulState ?? "").ForLogging());
         Environment.Exit(exitCode);
     }
     #elif SERILOG
@@ -94,8 +94,8 @@ public static class LogException
     /// <summary>Log <paramref name="ex"/> at Fatal, then throw it.</summary>
     public static void FatalThenThrow(this ILogger log,
                                       Exception? ex,
-                                      object? helpfulInformation = null,
-                                      [CallerArgumentExpression("helpfulInformation")]
+                                      object? usefulState = null,
+                                      [CallerArgumentExpression("usefulState")]
                                       string? label = null,
                                       [CallerMemberName] string action = "")
     {
@@ -104,8 +104,8 @@ public static class LogException
                   ex,
                   TemplateStrings.exception,
                   action,
-                  LogAssert.StateLabelIfHelpful(action,label,helpfulInformation),
-                  (helpfulInformation ?? "").ForLogging());
+                  LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                  (usefulState ?? "").ForLogging());
         throw ex;
     }
 
@@ -115,8 +115,8 @@ public static class LogException
                         this ILogger log,
                         Exception? ex,
                         int exitCode,
-                        object? helpfulInformation = null,
-                        [CallerArgumentExpression("helpfulInformation")]
+                        object? usefulState = null,
+                        [CallerArgumentExpression("usefulState")]
                         string? label = null,
                         [CallerMemberName] string action = "")
     {
@@ -125,8 +125,8 @@ public static class LogException
         log.Fatal(ex,
                      TemplateStrings.exception,
                      action,
-                     LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                     (helpfulInformation ?? "").ForLogging());
+                     LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                     (usefulState ?? "").ForLogging());
         Environment.Exit(exitCode);
     }
     #endif
@@ -135,7 +135,7 @@ public static class LogException
     /// If <paramref name="condition"/> is true, log <paramref name="ex"/>
     /// at <see cref="LogLevel.Error"/>.
     /// Either way, return <paramref name="condition"/>.
-    /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
+    /// <p>Optionally also log <paramref name="usefulState"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
     /// <param name="log">your <see cref="ILogger"/></param>
@@ -144,12 +144,12 @@ public static class LogException
     /// The exception to log. If null, an <see cref="ApplicationException"/> will be created
     /// with message "Exception in {action}."
     /// </param>
-    /// <param name="helpfulInformation">
+    /// <param name="usefulState">
     /// anything you think would be helpful to see when scanning the logs. Will be logged
     /// under the property name "State".
     /// </param>
     /// <param name="label">
-    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// Optional: a label to describe <paramref name="usefulState"/>. Will be logged
     /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
@@ -160,8 +160,8 @@ public static class LogException
     public static bool ExceptionIf(this ILogger log,
                                    bool condition,
                                    Exception? ex,
-                                   object? helpfulInformation = null,
-                                   [CallerArgumentExpression("helpfulInformation")]
+                                   object? usefulState = null,
+                                   [CallerArgumentExpression("usefulState")]
                                    string? label = "",
                                    [CallerMemberName] string action = "",
                                    [CallerArgumentExpression("condition")]
@@ -175,8 +175,8 @@ public static class LogException
                 TemplateStrings.exceptionConditional,
                 action,
                 conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                helpfulInformation.ForLogging() ?? string.Empty);
+                LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                usefulState.ForLogging() ?? string.Empty);
         return true;
     }
 
@@ -184,7 +184,7 @@ public static class LogException
     /// If <paramref name="condition"/> is true, log <paramref name="ex"/>
     /// at <see cref="LogLevel.Error"/> then throw it.
     /// Otherwise, return <paramref name="condition"/>.
-    /// <p>Optionally also log <paramref name="helpfulInformation"/> under the property
+    /// <p>Optionally also log <paramref name="usefulState"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
     /// <param name="log">your <see cref="ILogger"/></param>
@@ -193,12 +193,12 @@ public static class LogException
     /// The exception to log. If null, an <see cref="ApplicationException"/> will be created
     /// with message "Exception in {action}."
     /// </param>
-    /// <param name="helpfulInformation">
+    /// <param name="usefulState">
     /// anything you think would be helpful to see when scanning the logs. Will be logged
     /// under the property name "State".
     /// </param>
     /// <param name="label">
-    /// Optional: a label to describe <paramref name="helpfulInformation"/>. Will be logged
+    /// Optional: a label to describe <paramref name="usefulState"/>. Will be logged
     /// under the property name "Label".
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
@@ -209,8 +209,8 @@ public static class LogException
     public static bool ExceptionAndThrowIf(this ILogger log,
                                            bool condition,
                                            Exception? ex,
-                                           object? helpfulInformation = null,
-                                           [CallerArgumentExpression("helpfulInformation")]
+                                           object? usefulState = null,
+                                           [CallerArgumentExpression("usefulState")]
                                            string? label = "",
                                            [CallerMemberName] string action = "",
                                            [CallerArgumentExpression("condition")]
@@ -224,8 +224,8 @@ public static class LogException
                     TemplateStrings.exceptionConditional,
                     action,
                     conditionExpression,
-                    LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                    helpfulInformation.ForLogging() ?? string.Empty);
+                    LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                    usefulState.ForLogging() ?? string.Empty);
         throw ex;
     }
 }

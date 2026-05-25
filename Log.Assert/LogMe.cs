@@ -13,8 +13,8 @@ public static class LogMe
 {
     /// <summary>Log the current member name, optionally with state, at <paramref name="logLevel"/>.</summary>
     public static void Me(this ILogger log,
-                              object? helpfulInformation = null,
-                              [CallerArgumentExpression("helpfulInformation")]
+                              object? usefulState = null,
+                              [CallerArgumentExpression("usefulState")]
                               string? label = "",
                               LogLevel logLevel = LogLevel.Information,
                               [CallerMemberName] string action = "")
@@ -23,14 +23,14 @@ public static class LogMe
         log.Write(logLevel,
                 TemplateStrings.me,
                 action,
-                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                (helpfulInformation ?? "").ForLogging());
+                LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                (usefulState ?? "").ForLogging());
     }
 
     /// <summary>Log the current member name at Debug. Also logs line number.</summary>
     public static void MeDebug(this ILogger log,
-                                   object? helpfulInformation = null,
-                                   [CallerArgumentExpression("helpfulInformation")]
+                                   object? usefulState = null,
+                                   [CallerArgumentExpression("usefulState")]
                                    string? label = null,
                                    [CallerMemberName] string action = "",
                                    [CallerLineNumber] int line = 0)
@@ -40,15 +40,15 @@ public static class LogMe
                 TemplateStrings.meWithLine,
                 action,
                 line,
-                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                (helpfulInformation ?? "").ForLogging());
+                LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                (usefulState ?? "").ForLogging());
     }
 
 #if EXTENSIONS_LOGGING
     /// <summary>Log the current member name at Trace. Also logs line number.</summary>
     public static void MeTrace(this ILogger log,
-                                   object? helpfulInformation = null,
-                                   [CallerArgumentExpression("helpfulInformation")]
+                                   object? usefulState = null,
+                                   [CallerArgumentExpression("usefulState")]
                                    string? label = null,
                                    [CallerMemberName] string action = "",
                                    [CallerLineNumber] int line = 0)
@@ -58,14 +58,14 @@ public static class LogMe
                 TemplateStrings.meWithLine,
                 action,
                 line,
-                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                (helpfulInformation ?? "").ForLogging());
+                LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                (usefulState ?? "").ForLogging());
     }
 #elif SERILOG
     /// <summary>Log the current member name at Verbose. Also logs line number.</summary>
     public static void MeVerbose(this ILogger log,
-                                     object? helpfulInformation = null,
-                                     [CallerArgumentExpression("helpfulInformation")]
+                                     object? usefulState = null,
+                                     [CallerArgumentExpression("usefulState")]
                                      string? label = null,
                                      [CallerMemberName] string action = "",
                                      [CallerLineNumber] int line = 0)
@@ -75,31 +75,31 @@ public static class LogMe
                 TemplateStrings.meWithLine,
                 action,
                 line,
-                LogAssert.StateLabelIfHelpful(action, label, helpfulInformation),
-                (helpfulInformation ?? "").ForLogging());
+                LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                (usefulState ?? "").ForLogging());
     }
 #endif
 
     /// <summary>Log the current member name at Warning.</summary>
     public static void MeWarning(this ILogger log,
-                                     object? helpfulInformation = null,
-                                     [CallerArgumentExpression("helpfulInformation")]
+                                     object? usefulState = null,
+                                     [CallerArgumentExpression("usefulState")]
                                      string? label = null,
                                      [CallerMemberName] string action = "")
         => Me(log,
-               helpfulInformation,
+               usefulState,
                label,
                LogLevel.Warning,
                action);
 
     /// <summary>Log the current member name at Error.</summary>
     public static void MeError(this ILogger log,
-                                   object? helpfulInformation = null,
-                                   [CallerArgumentExpression("helpfulInformation")]
+                                   object? usefulState = null,
+                                   [CallerArgumentExpression("usefulState")]
                                    string? label = null,
                                    [CallerMemberName] string action = "")
         => Me(log,
-               helpfulInformation,
+               usefulState,
                label,
                LogLevel.Error,
                action);

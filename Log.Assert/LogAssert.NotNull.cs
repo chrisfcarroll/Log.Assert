@@ -15,11 +15,11 @@ public static partial class LogAssert
     /// </returns>
     public static BoolString AssertNotNull(this ILogger log,
                                            [NotNull] string? it,
-                                           object? helpfulInformation = null,
+                                           object? usefulState = null,
                                            [CallerMemberName] string action = "",
                                            [CallerArgumentExpression("it")]
                                            string? subject = null,
-                                           [CallerArgumentExpression("helpfulInformation")]
+                                           [CallerArgumentExpression("usefulState")]
                                            string? label = "")
     {
         var fail = it is null;
@@ -28,8 +28,8 @@ public static partial class LogAssert
             log.Error(TemplateStrings.assertionNotNullFailed,
                          action,
                          subject,
-                         StateLabelIfHelpful(action, label, helpfulInformation),
-                         helpfulInformation.ForLogging() ?? string.Empty);
+                         StateLabelIfHelpful(action, label, usefulState),
+                         usefulState.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -43,11 +43,11 @@ public static partial class LogAssert
     /// </returns>
     public static BoolString AssertNotNullOrEmpty(this ILogger log,
                                               [NotNull] string? it,
-                                              object? helpfulInformation = null,
+                                              object? usefulState = null,
                                               [CallerMemberName] string action = "",
                                               [CallerArgumentExpression("it")]
                                               string? subject = null,
-                                              [CallerArgumentExpression("helpfulInformation")]
+                                              [CallerArgumentExpression("usefulState")]
                                               string? label = "")
     {
         var fail = string.IsNullOrEmpty(it);
@@ -56,8 +56,8 @@ public static partial class LogAssert
             log.Error(TemplateStrings.assertionNotNullOrEmptyFailed,
                          action,
                          subject,
-                         StateLabelIfHelpful(action, label, helpfulInformation),
-                         helpfulInformation.ForLogging() ?? string.Empty);
+                         StateLabelIfHelpful(action, label, usefulState),
+                         usefulState.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -71,11 +71,11 @@ public static partial class LogAssert
     /// </returns>
     public static BoolString AssertNotNullOrWhitespace(this ILogger log,
                                                        [NotNull] string? it,
-                                                       object? helpfulInformation = null,
+                                                       object? usefulState = null,
                                                        [CallerMemberName] string action = "",
                                                        [CallerArgumentExpression("it")]
                                                        string? subject = null,
-                                                       [CallerArgumentExpression("helpfulInformation")]
+                                                       [CallerArgumentExpression("usefulState")]
                                                        string? label = "")
     {
         var fail = string.IsNullOrWhiteSpace(it);
@@ -84,8 +84,8 @@ public static partial class LogAssert
             log.Error(TemplateStrings.assertionNotNullOrWhitespaceFailed,
                          action,
                          subject,
-                         StateLabelIfHelpful(action, label, helpfulInformation),
-                         helpfulInformation.ForLogging() ?? string.Empty);
+                         StateLabelIfHelpful(action, label, usefulState),
+                         usefulState.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -99,11 +99,11 @@ public static partial class LogAssert
     /// </returns>
     public static BoolString PreconditionNotNull(this ILogger log,
                                                   [NotNull] string? it,
-                                                  object? helpfulInformation = null,
+                                                  object? usefulState = null,
                                                   [CallerMemberName] string action = "",
                                                   [CallerArgumentExpression("it")]
                                                   string? subject = null,
-                                                  [CallerArgumentExpression("helpfulInformation")]
+                                                  [CallerArgumentExpression("usefulState")]
                                                   string? label = "")
     {
         var fail = it is null;
@@ -112,8 +112,8 @@ public static partial class LogAssert
             log.Error(TemplateStrings.preconditionNotNullFailed,
                          action,
                          subject,
-                         StateLabelIfHelpful(action, label, helpfulInformation),
-                         helpfulInformation.ForLogging() ?? string.Empty);
+                         StateLabelIfHelpful(action, label, usefulState),
+                         usefulState.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -127,11 +127,11 @@ public static partial class LogAssert
     /// </returns>
     public static BoolString PreconditionNotNullOrEmpty(this ILogger log,
                                                         [NotNull] string? it,
-                                                        object? helpfulInformation = null,
+                                                        object? usefulState = null,
                                                         [CallerMemberName] string action = "",
                                                         [CallerArgumentExpression("it")]
                                                         string? subject = null,
-                                                        [CallerArgumentExpression("helpfulInformation")]
+                                                        [CallerArgumentExpression("usefulState")]
                                                         string? label = "")
     {
         var fail = string.IsNullOrEmpty(it);
@@ -140,8 +140,8 @@ public static partial class LogAssert
             log.Error(TemplateStrings.preconditionNotNullOrEmptyFailed,
                          action,
                          subject,
-                         StateLabelIfHelpful(action, label, helpfulInformation),
-                         helpfulInformation.ForLogging() ?? string.Empty);
+                         StateLabelIfHelpful(action, label, usefulState),
+                         usefulState.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -155,11 +155,11 @@ public static partial class LogAssert
     /// </returns>
     public static BoolString PreconditionNotNullOrWhitespace(this ILogger log,
                                                              [NotNull] string? it,
-                                                             object? helpfulInformation = null,
+                                                             object? usefulState = null,
                                                              [CallerMemberName] string action = "",
                                                              [CallerArgumentExpression("it")]
                                                              string? subject = null,
-                                                             [CallerArgumentExpression("helpfulInformation")]
+                                                             [CallerArgumentExpression("usefulState")]
                                                              string? label = "")
     {
         var fail = string.IsNullOrWhiteSpace(it);
@@ -168,8 +168,8 @@ public static partial class LogAssert
             log.Error(TemplateStrings.preconditionNotNullOrWhitespaceFailed,
                          action,
                          subject,
-                         StateLabelIfHelpful(action, label, helpfulInformation),
-                         helpfulInformation.ForLogging() ?? string.Empty);
+                         StateLabelIfHelpful(action, label, usefulState),
+                         usefulState.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -183,11 +183,11 @@ public static partial class LogAssert
     /// </returns>
     public static BoolString PostconditionNotNull(this ILogger log,
                                                    [NotNull] string? it,
-                                                   object? helpfulInformation = null,
+                                                   object? usefulState = null,
                                                    [CallerMemberName] string action = "",
                                                    [CallerArgumentExpression("it")]
                                                    string? subject = null,
-                                                   [CallerArgumentExpression("helpfulInformation")]
+                                                   [CallerArgumentExpression("usefulState")]
                                                    string? label = "")
     {
         var fail = it is null;
@@ -196,8 +196,8 @@ public static partial class LogAssert
             log.Error(TemplateStrings.postconditionNotNullFailed,
                          action,
                          subject,
-                         StateLabelIfHelpful(action, label, helpfulInformation),
-                         helpfulInformation.ForLogging() ?? string.Empty);
+                         StateLabelIfHelpful(action, label, usefulState),
+                         usefulState.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -211,11 +211,11 @@ public static partial class LogAssert
     /// </returns>
     public static BoolString PostconditionNotNullOrEmpty(this ILogger log,
                                                          [NotNull] string? it,
-                                                         object? helpfulInformation = null,
+                                                         object? usefulState = null,
                                                          [CallerMemberName] string action = "",
                                                          [CallerArgumentExpression("it")]
                                                          string? subject = null,
-                                                         [CallerArgumentExpression("helpfulInformation")]
+                                                         [CallerArgumentExpression("usefulState")]
                                                          string? label = "")
     {
         var fail = string.IsNullOrEmpty(it);
@@ -224,8 +224,8 @@ public static partial class LogAssert
             log.Error(TemplateStrings.postconditionNotNullOrEmptyFailed,
                          action,
                          subject,
-                         StateLabelIfHelpful(action, label, helpfulInformation),
-                         helpfulInformation.ForLogging() ?? string.Empty);
+                         StateLabelIfHelpful(action, label, usefulState),
+                         usefulState.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -239,11 +239,11 @@ public static partial class LogAssert
     /// </returns>
     public static BoolString PostconditionNotNullOrWhitespace(this ILogger log,
                                                               [NotNull] string? it,
-                                                              object? helpfulInformation = null,
+                                                              object? usefulState = null,
                                                               [CallerMemberName] string action = "",
                                                               [CallerArgumentExpression("it")]
                                                               string? subject = null,
-                                                              [CallerArgumentExpression("helpfulInformation")]
+                                                              [CallerArgumentExpression("usefulState")]
                                                               string? label = "")
     {
         var fail = string.IsNullOrWhiteSpace(it);
@@ -252,8 +252,8 @@ public static partial class LogAssert
             log.Error(TemplateStrings.postconditionNotNullOrWhitespaceFailed,
                          action,
                          subject,
-                         StateLabelIfHelpful(action, label, helpfulInformation),
-                         helpfulInformation.ForLogging() ?? string.Empty);
+                         StateLabelIfHelpful(action, label, usefulState),
+                         usefulState.ForLogging() ?? string.Empty);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
