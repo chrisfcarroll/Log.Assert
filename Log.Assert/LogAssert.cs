@@ -36,11 +36,11 @@ public static partial class LogAssert
     public static bool Assert(this ILogger log,
                               bool assertion,
                               object? usefulState = null,
-                              [CallerMemberName] string action = "",
+                              [CallerArgumentExpression("usefulState")]
+                              string? label = "",
                               [CallerArgumentExpression("assertion")]
                               string? assertionExpression = "",
-                              [CallerArgumentExpression("usefulState")]
-                              string? label = "")
+                              [CallerMemberName] string action = "")
     {
         if (assertion) return true;
         log.Error(TemplateStrings.assertionFailed,
@@ -67,11 +67,11 @@ public static partial class LogAssert
     public static T AssertNotNull<T>(this ILogger log,
                                      [NotNull] T? it,
                                      object? usefulState = null,
-                                     [CallerMemberName] string action = "",
+                                     [CallerArgumentExpression("usefulState")]
+                                     string? label = "",
                                      [CallerArgumentExpression("it")]
                                      string? subject = null,
-                                     [CallerArgumentExpression("usefulState")]
-                                     string? label = "")
+                                     [CallerMemberName] string action = "")
     {
         if (it is null)
         {
@@ -112,11 +112,11 @@ public static partial class LogAssert
     public static bool Precondition(this ILogger log,
                                     bool preCondition,
                                     object? usefulState = null,
-                                    [CallerMemberName] string action = "",
+                                    [CallerArgumentExpression("usefulState")]
+                                    string? label = "",
                                     [CallerArgumentExpression("preCondition")]
                                     string? assertionExpression = "",
-                                    [CallerArgumentExpression("usefulState")]
-                                    string? label = "")
+                                    [CallerMemberName] string action = "")
     {
         if (preCondition) return true;
         log.Error(TemplateStrings.preconditionFailed,
@@ -142,11 +142,11 @@ public static partial class LogAssert
     public static T PreconditionNotNull<T>(this ILogger log,
                                             [NotNull] T? it,
                                             object? usefulState = null,
-                                            [CallerMemberName] string action = "",
+                                            [CallerArgumentExpression("usefulState")]
+                                            string? label = "",
                                             [CallerArgumentExpression("it")]
                                             string? subject = null,
-                                            [CallerArgumentExpression("usefulState")]
-                                            string? label = "")
+                                            [CallerMemberName] string action = "")
     {
         if (it is null)
         {
@@ -186,11 +186,11 @@ public static partial class LogAssert
     public static bool Postcondition(this ILogger log,
                                      bool postCondition,
                                      object? usefulState = null,
-                                     [CallerMemberName] string action = "",
+                                     [CallerArgumentExpression("usefulState")]
+                                     string? label = "",
                                      [CallerArgumentExpression("postCondition")]
                                      string? assertionExpression = "",
-                                     [CallerArgumentExpression("usefulState")]
-                                     string? label = "")
+                                     [CallerMemberName] string action = "")
     {
         if (postCondition) return true;
         log.Error(TemplateStrings.postconditionFailed,
@@ -216,11 +216,11 @@ public static partial class LogAssert
     public static T PostconditionNotNull<T>(this ILogger log,
                                         [NotNull] T? it,
                                         object? usefulState = null,
-                                        [CallerMemberName] string action = "",
+                                        [CallerArgumentExpression("usefulState")]
+                                        string? label = "",
                                         [CallerArgumentExpression("it")]
                                         string? subject = null,
-                                        [CallerArgumentExpression("usefulState")]
-                                        string? label = "")
+                                        [CallerMemberName] string action = "")
     {
         if (it is null)
         {
