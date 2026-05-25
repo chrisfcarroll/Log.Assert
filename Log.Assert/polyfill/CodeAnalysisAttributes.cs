@@ -1,4 +1,4 @@
-#if NETSTANDARD2_0
+#if !NETSTANDARD2_1_OR_GREATER && !NET5_0_OR_GREATER
 
 namespace System.Diagnostics.CodeAnalysis
 {
