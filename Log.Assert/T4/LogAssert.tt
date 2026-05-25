@@ -94,9 +94,5 @@ public static partial class LogAssert
         return it!;
         #pragma warning restore CS8777
     }
-
-<# if (a.Name != "Postcondition") { #>
-
-<# } #>
 <# } #>
 }
