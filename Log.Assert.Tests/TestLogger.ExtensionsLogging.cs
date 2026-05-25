@@ -8,9 +8,13 @@ public class TestLogger : ILogger
 
     public List<LogEntry> Entries { get; } = new();
 
-    public LogEntry Last => Entries[^1];
+    public LogEntry Last => Entries[Entries.Count - 1];
 
+#if NET8_0_OR_GREATER
     public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+#else
+    public IDisposable? BeginScope<TState>(TState state) => null;
+#endif
 
     public bool IsEnabled(LogLevel logLevel) => true;
 
