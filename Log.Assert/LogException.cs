@@ -60,12 +60,11 @@ public static class LogException
                                          [CallerMemberName] string action = "")
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
-        log.Log(LogLevel.Critical,
-                ex,
-                TemplateStrings.exception,
-                action,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                (usefulState ?? "").ForLogging());
+        log.Fatal(ex,
+                     TemplateStrings.exception,
+                     action,
+                     LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                     (usefulState ?? "").ForLogging());
         throw ex;
     }
     

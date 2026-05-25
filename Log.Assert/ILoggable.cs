@@ -61,13 +61,17 @@ public static class LoggableState
 
         var method = ForLoggingMethodCache.GetOrAdd(type, static t =>
         {
+#if NETSTANDARD2_0_OR_GREATER || NET5_0_OR_GREATER || NETFRAMEWORK
             var mi = t.GetMethod(
                 "ForLogging",
                 BindingFlags.Instance | BindingFlags.Public,
                 binder: null,
                 types: Type.EmptyTypes,
                 modifiers: null);
-
+#else
+            var mi = t.GetMethod("ForLogging", BindingFlags.Instance | BindingFlags.Public);
+            if (mi is not null && mi.GetParameters().Length != 0) mi = null;
+#endif
             return mi is not null && mi.ReturnType != typeof(void) ? mi : null;
         });
 
