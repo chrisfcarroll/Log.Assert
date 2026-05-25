@@ -17,7 +17,7 @@ public class TestLogger
     }
 
     public List<LogEntry> Entries => _sink.Entries;
-    public LogEntry Last => Entries[^1];
+    public LogEntry Last => Entries[Entries.Count - 1];
 
     public record LogEntry(LogEventLevel Level, string Message, Exception? Exception);
 
