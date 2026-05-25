@@ -211,8 +211,8 @@ public static class TemplateStrings
     public static class Defaults
     {
         // ReSharper disable MemberHidesStaticFromOuterClass
-        public const string Me = "{Action}({Label}{@State})";
-        public const string MeWithLine = "{Action}:{Line}({Label}{@State})";
+        public const string Me = "{Action}({Label}{State})";
+        public const string MeWithLine = "{Action}:{Line}({Label}{State})";
         public const string MeException = "{Action}({Label}{State})";
 
         public const string AssertionFailed = "{Action}:Assertion Failed:{Assertion}:{Label}{State}";
