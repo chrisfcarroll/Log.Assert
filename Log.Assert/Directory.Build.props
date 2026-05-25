@@ -2,5 +2,7 @@
   <PropertyGroup>
     <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
     <BaseOutputPath>$(MSBuildThisFileDirectory)../bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <NuGetAuditMode>direct</NuGetAuditMode>
+    <NoWarn>$(NoWarn);NETSDK1215;CS8763;CS1574</NoWarn>
   </PropertyGroup>
 </Project>
