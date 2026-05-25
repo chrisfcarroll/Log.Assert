@@ -16,9 +16,9 @@ public static class LogIfNot
                              [CallerArgumentExpression("usefulState")]
                              string? label = "",
                              LogLevel logLevel = LogLevel.Information,
-                             [CallerMemberName] string action = "",
                              [CallerArgumentExpression("condition")]
-                             string? conditionExpression = "")
+                             string? conditionExpression = "",
+                             [CallerMemberName] string action = "")
     {
         if (condition) return true;
         if (!log.IsEnabled(logLevel)) return false;
@@ -37,10 +37,10 @@ public static class LogIfNot
                                         object? usefulState = null,
                                         [CallerArgumentExpression("usefulState")]
                                         string? label = "",
-                                        [CallerMemberName] string action = "",
                                         [CallerArgumentExpression("condition")]
-                                        string? conditionExpression = "")
-        => IfNot(log, condition, usefulState, label, LogLevel.Information, action, conditionExpression);
+                                        string? conditionExpression = "",
+                                        [CallerMemberName] string action = "")
+        => IfNot(log, condition, usefulState, label, LogLevel.Information, conditionExpression, action);
 
     /// <summary>If <paramref name="condition"/> is false, log at Warning.</summary>
     public static bool WarnIfNot(this ILogger log,
@@ -48,10 +48,10 @@ public static class LogIfNot
                                  object? usefulState = null,
                                  [CallerArgumentExpression("usefulState")]
                                  string? label = "",
-                                 [CallerMemberName] string action = "",
                                  [CallerArgumentExpression("condition")]
-                                 string? conditionExpression = "")
-        => IfNot(log, condition, usefulState, label, LogLevel.Warning, action, conditionExpression);
+                                 string? conditionExpression = "",
+                                 [CallerMemberName] string action = "")
+        => IfNot(log, condition, usefulState, label, LogLevel.Warning, conditionExpression, action);
 
     /// <summary>If <paramref name="condition"/> is false, log at Error.</summary>
     public static bool ErrorIfNot(this ILogger log,
@@ -59,10 +59,10 @@ public static class LogIfNot
                                   object? usefulState = null,
                                   [CallerArgumentExpression("usefulState")]
                                   string? label = "",
-                                  [CallerMemberName] string action = "",
                                   [CallerArgumentExpression("condition")]
-                                  string? conditionExpression = "")
-        => IfNot(log, condition, usefulState, label, LogLevel.Error, action, conditionExpression);
+                                  string? conditionExpression = "",
+                                  [CallerMemberName] string action = "")
+        => IfNot(log, condition, usefulState, label, LogLevel.Error, conditionExpression, action);
 
     /// <summary>If <paramref name="condition"/> is false, log at Debug.</summary>
     public static bool DebugIfNot(this ILogger log,
@@ -70,10 +70,10 @@ public static class LogIfNot
                                   object? usefulState = null,
                                   [CallerArgumentExpression("usefulState")]
                                   string? label = "",
-                                  [CallerMemberName] string action = "",
                                   [CallerArgumentExpression("condition")]
                                   string? conditionExpression = "",
-                                  [CallerLineNumber] int line = 0)
+                                  [CallerLineNumber] int line = 0,
+                                  [CallerMemberName] string action = "")
     {
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Debug)) return false;
@@ -94,10 +94,10 @@ public static class LogIfNot
                                   object? usefulState = null,
                                   [CallerArgumentExpression("usefulState")]
                                   string? label = "",
-                                  [CallerMemberName] string action = "",
                                   [CallerArgumentExpression("condition")]
                                   string? conditionExpression = "",
-                                  [CallerLineNumber] int line = 0)
+                                  [CallerLineNumber] int line = 0,
+                                  [CallerMemberName] string action = "")
     {
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Trace)) return false;
@@ -117,10 +117,10 @@ public static class LogIfNot
                                      object? usefulState = null,
                                      [CallerArgumentExpression("usefulState")]
                                      string? label = "",
-                                     [CallerMemberName] string action = "",
                                      [CallerArgumentExpression("condition")]
-                                     string? conditionExpression = "")
-        => IfNot(log, condition, usefulState, label, LogLevel.Critical, action, conditionExpression);
+                                     string? conditionExpression = "",
+                                     [CallerMemberName] string action = "")
+        => IfNot(log, condition, usefulState, label, LogLevel.Critical, conditionExpression, action);
     #elif SERILOG
     /// <summary>If <paramref name="condition"/> is false, log at Verbose.</summary>
     public static bool VerboseIfNot(this ILogger log,
@@ -128,10 +128,10 @@ public static class LogIfNot
                                     object? usefulState = null,
                                     [CallerArgumentExpression("usefulState")]
                                     string? label = "",
-                                    [CallerMemberName] string action = "",
                                     [CallerArgumentExpression("condition")]
                                     string? conditionExpression = "",
-                                    [CallerLineNumber] int line = 0)
+                                    [CallerLineNumber] int line = 0,
+                                    [CallerMemberName] string action = "")
     {
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Verbose)) return false;
@@ -151,9 +151,9 @@ public static class LogIfNot
                                   object? usefulState = null,
                                   [CallerArgumentExpression("usefulState")]
                                   string? label = "",
-                                  [CallerMemberName] string action = "",
                                   [CallerArgumentExpression("condition")]
-                                  string? conditionExpression = "")
-        => IfNot(log, condition, usefulState, label, LogLevel.Fatal, action, conditionExpression);
+                                  string? conditionExpression = "",
+                                  [CallerMemberName] string action = "")
+        => IfNot(log, condition, usefulState, label, LogLevel.Fatal, conditionExpression, action);
     #endif
 }
