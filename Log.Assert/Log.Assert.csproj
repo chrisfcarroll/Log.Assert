@@ -40,9 +40,9 @@
   </ItemGroup>
   
   <PropertyGroup>
-    <AssemblyVersion>0.3</AssemblyVersion>
-    <AssemblyFileVersion>0.3</AssemblyFileVersion>
-    <PackageVersion>0.3-pre1</PackageVersion>
+    <AssemblyVersion>0.4</AssemblyVersion>
+    <AssemblyFileVersion>0.4</AssemblyFileVersion>
+    <PackageVersion>0.4-pre1</PackageVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Title>log.Assert(less is "more. More useful logging with less code.")</Title>
     <PackageDescription><![CDATA[Log.Assert and Serilog.Assert add assertion-style application logging to ILogger.
@@ -126,6 +126,8 @@ log.CriticalExceptionThenExitProcessWithCode()
     <PackageReleaseNotes>
       ChangeLog
       ---------
+      0.4    Support Net4x, Net5, netstandard1.6-2.1
+      0.3    Re-order optional parameters, action is last, usefulState first | Rename usefulState from helpfulInformation
       0.2    Downgrade dependencies (Serilog 2.10, Extensions.Logging..Abstraction fx.0.0)
       0.1    First release
     </PackageReleaseNotes>
