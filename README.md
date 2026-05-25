@@ -65,17 +65,17 @@ INF] GoBang(remainder=1🍾4💥)
 The default properties sent to structured logging are:
 
 - All methods log the current method or member name as a string `{Action}`.
-- Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string.
+- Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string, and the value of their `{Subject}`.
 - log.If() and log.IfNot() methods log their `{Condition}` as a literal code string 
 - All methods log optional usefulState as an object `{@State}` and a string `{Label}`
 - Exceptions log `{Exception}` just as the frameworks normally do.
 
-`{@State}` is the only complex property, everything else is a string.
+`{Subject}` and `{State}` are the only complex properties, everything else is a string.
 
-`{Action}` and `{Label}` values can be overridden inline: 
+Automatic `{Action}` and `{Label}` values can be overridden inline: 
 
 ```csharp
-log.Me(state, action:"Not the method name", label:"Not the auto-generated label")
+log.Me(state, label:"Not the auto-generated label", action:"Not the method name")
 ```
 
 ### Changing the Template Strings and Structured Property Names
