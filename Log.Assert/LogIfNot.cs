@@ -22,12 +22,9 @@ public static class LogIfNot
     {
         if (condition) return true;
         if (!log.IsEnabled(logLevel)) return false;
-        log.Write(logLevel,
-                TemplateStrings.conditional,
-                action,
-                conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                usefulState.ForLogging() ?? string.Empty);
+        log.WriteState(logLevel, TemplateStrings.conditional,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, conditionExpression);
         return false;
     }
 
@@ -77,13 +74,9 @@ public static class LogIfNot
     {
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Debug)) return false;
-        log.Write(LogLevel.Debug,
-                TemplateStrings.conditionalWithLine,
-                action,
-                line,
-                conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                usefulState.ForLogging() ?? string.Empty);
+        log.WriteState(LogLevel.Debug, TemplateStrings.conditionalWithLine,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, line, conditionExpression);
         return false;
     }
 
@@ -101,13 +94,9 @@ public static class LogIfNot
     {
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Trace)) return false;
-        log.Write(LogLevel.Trace,
-                TemplateStrings.conditionalWithLine,
-                action,
-                line,
-                conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                usefulState.ForLogging() ?? string.Empty);
+        log.WriteState(LogLevel.Trace, TemplateStrings.conditionalWithLine,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, line, conditionExpression);
         return false;
     }
 
@@ -135,13 +124,9 @@ public static class LogIfNot
     {
         if (condition) return true;
         if (!log.IsEnabled(LogLevel.Verbose)) return false;
-        log.Write(LogLevel.Verbose,
-                TemplateStrings.conditionalWithLine,
-                action,
-                line,
-                conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                usefulState.ForLogging() ?? string.Empty);
+        log.WriteState(LogLevel.Verbose, TemplateStrings.conditionalWithLine,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, line, conditionExpression);
         return false;
     }
 
