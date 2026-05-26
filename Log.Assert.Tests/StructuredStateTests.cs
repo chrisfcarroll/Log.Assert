@@ -1,7 +1,10 @@
 #if EXTENSIONS_LOGGING
 namespace Log.Assert.Tests;
+
 #elif SERILOG
+using Serilog.Events;
 namespace Serilog.Assert.Tests;
+
 #endif
 
 [TestFixture]
@@ -125,8 +128,8 @@ public class StructuredStateTests
         log.If(true, "some value", label: "context");
 
         logged.Last.Properties.ShouldNotBeNull();
-        logged.Last.Properties!.ContainsKey("State").ShouldBeTrue();
-        logged.Last.Properties!.ContainsKey("Label").ShouldBeTrue();
+        logged.Last.Properties.ContainsKey("State").ShouldBeTrue();
+        logged.Last.Properties.ContainsKey("Label").ShouldBeTrue();
         logged.Last.Message.ShouldContain("some value");
         logged.Last.Message.ShouldContain("context=");
     }
@@ -137,10 +140,19 @@ public class StructuredStateTests
         log.If(true, (42, "hello"), label: "pair");
 
         logged.Last.Properties.ShouldNotBeNull();
-        logged.Last.Properties!.ContainsKey("State").ShouldBeTrue();
-        logged.Last.Properties!.ContainsKey("Label").ShouldBeTrue();
-        logged.Last.Properties!.ContainsKey("Item1").ShouldBeFalse();
-        logged.Last.Properties!.ContainsKey("Item2").ShouldBeFalse();
+        logged.Last.Properties.ContainsKey("State").ShouldBeTrue();
+        logged.Last.Properties.ContainsKey("Label").ShouldBeTrue();
+        logged.Last.Properties.ContainsKey("Item1").ShouldBeFalse();
+        logged.Last.Properties.ContainsKey("Item2").ShouldBeFalse();
+        #if SERILOG
+        (logged.Last.Properties["State"] as SequenceValue)
+            .ShouldNotBeNull()
+            .Elements
+            .Select(e=>e.ToString())
+            .ShouldEqualByValue( new []{"42", "\"hello\""} );
+        #elif EXTENSIONS_LOGGING
+        logged.Last.Properties["State"].ShouldEqualByValue( (42, "hello") );
+        #endif
     }
 
     [Test]
@@ -150,10 +162,18 @@ public class StructuredStateTests
         log.If(true, info, label: "order");
 
         logged.Last.Properties.ShouldNotBeNull();
-        logged.Last.Properties!.ContainsKey("State").ShouldBeTrue();
-        logged.Last.Properties!.ContainsKey("Label").ShouldBeTrue();
-        logged.Last.Properties!.ContainsKey("Id").ShouldBeFalse();
-        logged.Last.Properties!.ContainsKey("Status").ShouldBeFalse();
+        logged.Last.Properties.ContainsKey("State").ShouldBeTrue();
+        logged.Last.Properties.ContainsKey("Label").ShouldBeTrue();
+        logged.Last.Properties.ContainsKey("Id").ShouldBeFalse();
+        logged.Last.Properties.ContainsKey("Status").ShouldBeFalse();
+        logged.Last.Properties["State"]
+            .ShouldNotBeNull()
+            .ToString()
+            /*
+             * Both serilog and extensions.logging turn
+             * the logged property into a string
+             */
+            .ShouldEqualByValue( info.ToString() );
     }
 
     [Test]
