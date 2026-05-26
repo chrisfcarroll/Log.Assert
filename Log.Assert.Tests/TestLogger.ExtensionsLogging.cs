@@ -41,8 +41,15 @@ public class TestLogger : ILogger
         return null;
     }
 
-    public record LogEntry(LogLevel Level, string Message, Exception? Exception,
-                           Dictionary<string, object?>? Properties = null);
+    public record LogEntry(LogLevel Level,
+                           string Message,
+                           Exception? Exception,
+                           Dictionary<string,object?>? Properties = null)
+    {
+        public override string ToString() =>
+            $"{Level} {Message} {Exception?.Message ?? ""} " +
+            $"{string.Join("|",Properties?.Select(kv=> $"{kv.Key}={kv.Value.ForLogging()}") ?? [])}";
+    }
 }
 
 public class TestLogger<T> : TestLogger, ILogger<T>
