@@ -25,12 +25,9 @@ public static class LogIf
     {
         if (!condition) return false;
         if (!log.IsEnabled(logLevel)) return true;
-        log.Write(logLevel,
-                TemplateStrings.conditional,
-                action,
-                conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                usefulState.ForLogging() ?? string.Empty);
+        log.WriteState(logLevel, TemplateStrings.conditional,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, conditionExpression);
         return true;
     }
 
@@ -43,8 +40,9 @@ public static class LogIf
     /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="label">
     /// Optional: a label to describe <paramref name="usefulState"/>. Will be logged
@@ -80,8 +78,9 @@ public static class LogIf
     /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="label">
     /// Optional: a label to describe <paramref name="usefulState"/>. Will be logged
@@ -117,8 +116,9 @@ public static class LogIf
     /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="label">
     /// Optional: a label to describe <paramref name="usefulState"/>. Will be logged
@@ -158,13 +158,9 @@ public static class LogIf
     {
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Debug)) return true;
-        log.Write(LogLevel.Debug,
-                TemplateStrings.conditionalWithLine,
-                action,
-                line,
-                conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                usefulState.ForLogging() ?? string.Empty);
+        log.WriteState(LogLevel.Debug, TemplateStrings.conditionalWithLine,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, line, conditionExpression);
         return true;
     }
 
@@ -182,13 +178,9 @@ public static class LogIf
     {
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Trace)) return true;
-        log.Write(LogLevel.Trace,
-                TemplateStrings.conditionalWithLine,
-                action,
-                line,
-                conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                usefulState.ForLogging() ?? string.Empty);
+        log.WriteState(LogLevel.Trace, TemplateStrings.conditionalWithLine,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, line, conditionExpression);
         return true;
     }
 #elif SERILOG
@@ -205,13 +197,9 @@ public static class LogIf
     {
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Verbose)) return true;
-        log.Write(LogLevel.Verbose,
-                TemplateStrings.conditionalWithLine,
-                action,
-                line,
-                conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                usefulState.ForLogging() ?? string.Empty);
+        log.WriteState(LogLevel.Verbose, TemplateStrings.conditionalWithLine,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, line, conditionExpression);
         return true;
     }
 #endif
@@ -227,8 +215,9 @@ public static class LogIf
     /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="label">
     /// Optional: a label to describe <paramref name="usefulState"/>. Will be logged
@@ -264,8 +253,9 @@ public static class LogIf
     /// <param name="log">your <see cref="ILogger"/></param>
     /// <param name="condition">the value being asserted as true</param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="label">
     /// Optional: a label to describe <paramref name="usefulState"/>. Will be logged
