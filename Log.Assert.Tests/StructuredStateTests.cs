@@ -107,33 +107,87 @@ public class StructuredStateTests
         logged.Last.Properties!["Threshold"].ShouldBe(5);
     }
 
-    // ── Non-anonymous types still work as before ──────────────────────
+    // ── Non-anonymous types log as single {State} with {Label} ────────
 
     [Test]
-    public void If_PlainObject_LogsAsState()
-    {
-        log.If(true, "some value");
-
-        logged.Last.Properties.ShouldNotBeNull();
-        logged.Last.Properties!.ContainsKey("State").ShouldBeTrue();
-    }
-
-    [Test]
-    public void If_Null_LogsEmptyState()
+    public void If_NoState_LogsWithoutStateOrLabel()
     {
         log.If(true);
 
         logged.Entries.ShouldHaveCount(1);
+        logged.Last.Properties.ShouldNotBeNull();
+        logged.Last.Properties!.ContainsKey("Action").ShouldBeTrue();
     }
 
     [Test]
-    public void If_ValueTuple_LogsAsState()
+    public void If_String_LogsAsSingleStateProperty()
     {
-        log.If(true, (1, "two", 3.0));
+        log.If(true, "some value", label: "context");
 
         logged.Last.Properties.ShouldNotBeNull();
         logged.Last.Properties!.ContainsKey("State").ShouldBeTrue();
+        logged.Last.Properties!.ContainsKey("Label").ShouldBeTrue();
+        logged.Last.Message.ShouldContain("some value");
+        logged.Last.Message.ShouldContain("context=");
     }
+
+    [Test]
+    public void If_ValueTuple_LogsAsSingleStateProperty()
+    {
+        log.If(true, (42, "hello"), label: "pair");
+
+        logged.Last.Properties.ShouldNotBeNull();
+        logged.Last.Properties!.ContainsKey("State").ShouldBeTrue();
+        logged.Last.Properties!.ContainsKey("Label").ShouldBeTrue();
+        logged.Last.Properties!.ContainsKey("Item1").ShouldBeFalse();
+        logged.Last.Properties!.ContainsKey("Item2").ShouldBeFalse();
+    }
+
+    [Test]
+    public void If_Record_LogsAsSingleStateProperty()
+    {
+        var info = new OrderInfo(99, "shipped");
+        log.If(true, info, label: "order");
+
+        logged.Last.Properties.ShouldNotBeNull();
+        logged.Last.Properties!.ContainsKey("State").ShouldBeTrue();
+        logged.Last.Properties!.ContainsKey("Label").ShouldBeTrue();
+        logged.Last.Properties!.ContainsKey("Id").ShouldBeFalse();
+        logged.Last.Properties!.ContainsKey("Status").ShouldBeFalse();
+    }
+
+    [Test]
+    public void If_Enumerable_LogsAsSingleStateProperty()
+    {
+        var items = new List<int> { 1, 2, 3 };
+        log.If(true, items, label: "ids");
+
+        logged.Last.Properties.ShouldNotBeNull();
+        logged.Last.Properties!.ContainsKey("State").ShouldBeTrue();
+        logged.Last.Properties!.ContainsKey("Label").ShouldBeTrue();
+    }
+
+    [Test]
+    public void Me_Record_LogsAsSingleStateProperty()
+    {
+        log.Me(new OrderInfo(5, "pending"), label: "order");
+
+        logged.Last.Properties.ShouldNotBeNull();
+        logged.Last.Properties!.ContainsKey("State").ShouldBeTrue();
+        logged.Last.Properties!.ContainsKey("Id").ShouldBeFalse();
+    }
+
+    [Test]
+    public void Assert_ValueTuple_LogsAsSingleStateOnFailure()
+    {
+        log.Assert(false, (1, "two"), label: "pair");
+
+        logged.Last.Properties.ShouldNotBeNull();
+        logged.Last.Properties!.ContainsKey("State").ShouldBeTrue();
+        logged.Last.Properties!.ContainsKey("Item1").ShouldBeFalse();
+    }
+
+    record OrderInfo(int Id, string Status);
 
     // ── Single property anonymous type ────────────────────────────────
 
