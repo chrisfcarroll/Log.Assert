@@ -8,4 +8,5 @@
   <Project Path="Log.Assert.Tests/Serilog.Assert.Tests.csproj" />
   <Project Path="Log.Assert/Log.Assert.csproj" />
   <Project Path="Log.Assert/Serilog.Assert.csproj" />
+  <Project Path="Log.Assert.Benchmarks/Log.Assert.Benchmarks.csproj" />
 </Solution>
