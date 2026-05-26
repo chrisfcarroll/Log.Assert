@@ -1,4 +1,4 @@
-## `Log.Assert( less  is "More. Less code, more useful data." )`
+## `Log.Assert( less  is "More. More useful logging with less code.")`
 
 Log.Assert and Serilog.Assert add assertion-style application logging to ILogger.
 
@@ -52,7 +52,7 @@ No, you don't.
 
 Depending on your logger configuration, the default templates output something like:
 ```
-INF] GoBang((target,guess)=(12🍾4💥, 1))
+INF] GoBang
 ERR] GoBang:Precondition Not Null Failed:target
 ERR] GoBang:Assertion Failed:graphemes.LengthInTextElements > 0:
 ERR] GoBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
