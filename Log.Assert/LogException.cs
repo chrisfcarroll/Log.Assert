@@ -22,11 +22,9 @@ public static class LogException
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
         if(!log.IsEnabled(LogLevel.Error)) return ex;
-        log.Error(ex,
-                     TemplateStrings.exception,
-                     action,
-                     LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                     (usefulState ?? "").ForLogging());
+        log.ErrorState(ex, TemplateStrings.exception,
+                     usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                     action);
         return ex;
     }
 
@@ -40,11 +38,9 @@ public static class LogException
                                                 [CallerMemberName] string action = "")
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
-        log.Error(ex,
-                     TemplateStrings.exception,
-                     action,
-                     LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                     (usefulState ?? "").ForLogging());
+        log.ErrorState(ex, TemplateStrings.exception,
+                     usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                     action);
         throw ex;
     }
 
@@ -60,11 +56,9 @@ public static class LogException
                                          [CallerMemberName] string action = "")
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
-        log.Fatal(ex,
-                     TemplateStrings.exception,
-                     action,
-                     LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                     (usefulState ?? "").ForLogging());
+        log.FatalState(ex, TemplateStrings.exception,
+                     usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                     action);
         throw ex;
     }
     
@@ -81,11 +75,9 @@ public static class LogException
     {
         ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
                                                  $"because Exception in {action}");
-        log.Fatal(ex,
-                     TemplateStrings.exception,
-                     action,
-                     LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                     (usefulState ?? "").ForLogging());
+        log.FatalState(ex, TemplateStrings.exception,
+                     usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                     action);
         Environment.Exit(exitCode);
     }
     #elif SERILOG
@@ -99,12 +91,9 @@ public static class LogException
                                       [CallerMemberName] string action = "")
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
-        log.Write(LogLevel.Fatal,
-                  ex,
-                  TemplateStrings.exception,
-                  action,
-                  LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                  (usefulState ?? "").ForLogging());
+        log.FatalState(ex, TemplateStrings.exception,
+                  usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                  action);
         throw ex;
     }
 
@@ -121,11 +110,9 @@ public static class LogException
     {
         ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
                                                  $"because Exception in {action}");
-        log.Fatal(ex,
-                     TemplateStrings.exception,
-                     action,
-                     LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                     (usefulState ?? "").ForLogging());
+        log.FatalState(ex, TemplateStrings.exception,
+                     usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                     action);
         Environment.Exit(exitCode);
     }
     #endif
@@ -144,8 +131,9 @@ public static class LogException
     /// with message "Exception in {action}."
     /// </param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="label">
     /// Optional: a label to describe <paramref name="usefulState"/>. Will be logged
@@ -169,13 +157,9 @@ public static class LogException
         if (!condition) return false;
         if (!log.IsEnabled(LogLevel.Error)) return true;
         ex ??= new ApplicationException(message: $"Exception in {action}");
-        log.Write(LogLevel.Error,
-                ex,
-                TemplateStrings.exceptionConditional,
-                action,
-                conditionExpression,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                usefulState.ForLogging() ?? string.Empty);
+        log.WriteState(LogLevel.Error, ex, TemplateStrings.exceptionConditional,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, conditionExpression);
         return true;
     }
 
@@ -193,8 +177,9 @@ public static class LogException
     /// with message "Exception in {action}."
     /// </param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="label">
     /// Optional: a label to describe <paramref name="usefulState"/>. Will be logged
@@ -218,13 +203,9 @@ public static class LogException
         if (!condition) return false;
         ex ??= new ApplicationException(message: $"Exception in {action}");
         if (log.IsEnabled(LogLevel.Error))
-            log.Write(LogLevel.Error,
-                    ex,
-                    TemplateStrings.exceptionConditional,
-                    action,
-                    conditionExpression,
-                    LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                    usefulState.ForLogging() ?? string.Empty);
+            log.WriteState(LogLevel.Error, ex, TemplateStrings.exceptionConditional,
+                    usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                    action, conditionExpression);
         throw ex;
     }
 }

@@ -23,8 +23,9 @@ public static class LogAssertElseThrow
     /// Compiler generated: the expression being asserted as true.
     /// </param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
     /// the method) being logged. Will be logged under the property name "Action"</param>
@@ -42,12 +43,9 @@ public static class LogAssertElseThrow
                                        [CallerMemberName] string action = "")
     {
         if (assertion) return;
-        log.Write(LogLevel.Error,
-                  TemplateStrings.assertionFailed,
-                  action,
-                  assertionExpression,
-                  LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                  usefulState.ForLogging() ?? string.Empty);
+        log.ErrorState(TemplateStrings.assertionFailed,
+                  usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                  action, assertionExpression);
     }
 
 
@@ -72,12 +70,9 @@ public static class LogAssertElseThrow
                                               [CallerMemberName] string action = "")
     {
         if (it is null)
-            log.Write(LogLevel.Error,
-                      TemplateStrings.assertionNotNullFailed,
-                      action,
-                      subject,
-                      LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                      usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.assertionNotNullFailed,
+                      usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                      action, subject);
 #pragma warning disable CS8777
         return it!;
 #pragma warning restore CS8777
@@ -96,8 +91,9 @@ public static class LogAssertElseThrow
     /// Compiler generated: the expression being asserted as true.
     /// </param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
     /// the method) being logged. Will be logged under the property name "Action"</param>
@@ -115,12 +111,9 @@ public static class LogAssertElseThrow
                                              [CallerMemberName] string action = "")
     {
         if (preCondition) return;
-        log.Write(LogLevel.Error,
-                  TemplateStrings.preconditionFailed,
-                  action,
-                  assertionExpression,
-                  LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                  usefulState.ForLogging() ?? string.Empty);
+        log.ErrorState(TemplateStrings.preconditionFailed,
+                  usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                  action, assertionExpression);
     }
 
     /// <summary>
@@ -144,12 +137,9 @@ public static class LogAssertElseThrow
                                                     [CallerMemberName] string action = "")
     {
         if (it is null)
-            log.Write(LogLevel.Error,
-                      TemplateStrings.preconditionNotNullFailed,
-                      action,
-                      subject,
-                      LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                      usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.preconditionNotNullFailed,
+                      usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                      action, subject);
 #pragma warning disable CS8777
         return it!;
 #pragma warning restore CS8777
@@ -167,8 +157,9 @@ public static class LogAssertElseThrow
     /// Compiler generated: the expression being asserted as true.
     /// </param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
     /// the method) being logged. Will be logged under the property name "Action"</param>
@@ -186,12 +177,9 @@ public static class LogAssertElseThrow
                                               [CallerMemberName] string action = "")
     {
         if (postCondition) return;
-        log.Write(LogLevel.Error,
-                  TemplateStrings.postconditionFailed,
-                  action,
-                  assertionExpression,
-                  LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                  usefulState.ForLogging() ?? string.Empty);
+        log.ErrorState(TemplateStrings.postconditionFailed,
+                  usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                  action, assertionExpression);
     }
 
     /// <summary>
@@ -215,12 +203,9 @@ public static class LogAssertElseThrow
                                                      [CallerMemberName] string action = "")
     {
         if (it is null)
-            log.Write(LogLevel.Error,
-                      TemplateStrings.postconditionNotNullFailed,
-                      action,
-                      subject,
-                      LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                      usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.postconditionNotNullFailed,
+                      usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                      action, subject);
         #pragma warning disable CS8777
         return it!;
         #pragma warning restore CS8777
