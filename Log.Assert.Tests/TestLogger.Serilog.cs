@@ -19,8 +19,15 @@ public class TestLogger
     public List<LogEntry> Entries => _sink.Entries;
     public LogEntry Last => Entries[Entries.Count - 1];
 
-    public record LogEntry(LogEventLevel Level, string Message, Exception? Exception,
-                           Dictionary<string, object?>? Properties = null);
+    public record LogEntry(LogEventLevel Level,
+                           string Message,
+                           Exception? Exception,
+                           Dictionary<string,object?>? Properties = null)
+    {
+        public override string ToString() =>
+            $"{Level} {Message} {Exception?.Message ?? ""} " +
+            $"{string.Join("|",Properties?.Select(kv=> $"{kv.Key}={kv.Value.ForLogging()}") ?? [])}";
+    }
 
     class TestSink : ILogEventSink
     {

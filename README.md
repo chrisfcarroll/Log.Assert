@@ -78,10 +78,10 @@ Automatic `{Action}` and `{Label}` values can be overridden inline:
 log.Me(state, label:"Not the auto-generated label", action:"Not the method name")
 ```
 
-### Logging Named Structured Properties with Anonymous Objects
+### Log Multiple Additional Structured Properties by Passing an Anonymous Object
 
 If you pass an **anonymous object** as `usefulState`, each of its properties is logged as a
-separate named structured logging property — searchable and filterable in your log aggregator:
+separate named structured logging property.searchable and filterable in your log aggregator:
 
 ```csharp
 log.If(orderReady, new { OrderId = order.Id, CustomerId = customer.Id });
@@ -101,7 +101,9 @@ ERR] Withdraw:Assertion Failed:balance >= 0:AccountId=acct-7, Balance=-5
 INF] HandleRequest(RequestId=corr-abc, Elapsed=47)
 ```
 
-Non-anonymous objects (strings, value tuples, etc.) continue to be logged as a single `{State}` property as before.
+Otherwise, if `usefulState` is anything but an anonymous object, it will be logged as a single 
+property with the name **State**, and the label will be logged as a string property 
+with the name **Label**.
 
 ### Changing the Template Strings and Structured Property Names
 
