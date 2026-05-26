@@ -25,11 +25,9 @@ public static partial class LogAssert
         var fail = it is null;
         if (fail)
         {
-            log.Error(TemplateStrings.assertionNotNullFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.assertionNotNullFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -53,11 +51,9 @@ public static partial class LogAssert
         var fail = string.IsNullOrEmpty(it);
         if (fail)
         {
-            log.Error(TemplateStrings.assertionNotNullOrEmptyFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.assertionNotNullOrEmptyFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -81,11 +77,9 @@ public static partial class LogAssert
         var fail = string.IsNullOrWhiteSpace(it);
         if (fail)
         {
-            log.Error(TemplateStrings.assertionNotNullOrWhitespaceFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.assertionNotNullOrWhitespaceFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -109,11 +103,9 @@ public static partial class LogAssert
         var fail = it is null;
         if (fail)
         {
-            log.Error(TemplateStrings.preconditionNotNullFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.preconditionNotNullFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -137,11 +129,9 @@ public static partial class LogAssert
         var fail = string.IsNullOrEmpty(it);
         if (fail)
         {
-            log.Error(TemplateStrings.preconditionNotNullOrEmptyFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.preconditionNotNullOrEmptyFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -165,11 +155,9 @@ public static partial class LogAssert
         var fail = string.IsNullOrWhiteSpace(it);
         if (fail)
         {
-            log.Error(TemplateStrings.preconditionNotNullOrWhitespaceFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.preconditionNotNullOrWhitespaceFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -193,11 +181,9 @@ public static partial class LogAssert
         var fail = it is null;
         if (fail)
         {
-            log.Error(TemplateStrings.postconditionNotNullFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.postconditionNotNullFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -221,11 +207,9 @@ public static partial class LogAssert
         var fail = string.IsNullOrEmpty(it);
         if (fail)
         {
-            log.Error(TemplateStrings.postconditionNotNullOrEmptyFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.postconditionNotNullOrEmptyFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
@@ -249,11 +233,9 @@ public static partial class LogAssert
         var fail = string.IsNullOrWhiteSpace(it);
         if (fail)
         {
-            log.Error(TemplateStrings.postconditionNotNullOrWhitespaceFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.postconditionNotNullOrWhitespaceFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return new(!fail, it!);
