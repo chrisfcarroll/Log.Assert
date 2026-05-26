@@ -20,11 +20,9 @@ public static class LogMe
                               [CallerMemberName] string action = "")
     {
         if(!log.IsEnabled(logLevel)) return;
-        log.Write(logLevel,
-                TemplateStrings.me,
-                action,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                (usefulState ?? "").ForLogging());
+        log.WriteState(logLevel, TemplateStrings.me,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action);
     }
 
     /// <summary>Log the current member name at Debug. Also logs line number.</summary>
@@ -36,12 +34,9 @@ public static class LogMe
                                    [CallerMemberName] string action = "")
     {
         if(!log.IsEnabled(LogLevel.Debug)) return;
-        log.Write(LogLevel.Debug,
-                TemplateStrings.meWithLine,
-                action,
-                line,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                (usefulState ?? "").ForLogging());
+        log.WriteState(LogLevel.Debug, TemplateStrings.meWithLine,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, line);
     }
 
 #if EXTENSIONS_LOGGING
@@ -54,12 +49,9 @@ public static class LogMe
                                    [CallerMemberName] string action = "")
     {
         if(!log.IsEnabled(LogLevel.Trace)) return;
-        log.Write(LogLevel.Trace,
-                TemplateStrings.meWithLine,
-                action,
-                line,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                (usefulState ?? "").ForLogging());
+        log.WriteState(LogLevel.Trace, TemplateStrings.meWithLine,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, line);
     }
 #elif SERILOG
     /// <summary>Log the current member name at Verbose. Also logs line number.</summary>
@@ -71,12 +63,9 @@ public static class LogMe
                                      [CallerMemberName] string action = "")
     {
         if(!log.IsEnabled(LogLevel.Verbose)) return;
-        log.Write(LogLevel.Verbose,
-                TemplateStrings.meWithLine,
-                action,
-                line,
-                LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                (usefulState ?? "").ForLogging());
+        log.WriteState(LogLevel.Verbose, TemplateStrings.meWithLine,
+                usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                action, line);
     }
 #endif
 
