@@ -67,7 +67,7 @@ The default properties sent to structured logging are:
 - All methods log the current method or member name as a string `{Action}`.
 - Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string, and the value of their `{Subject}`.
 - log.If() and log.IfNot() methods log their `{Condition}` as a literal code string 
-- All methods log optional usefulState as an object `{@State}` and a string `{Label}`
+- All methods log optional usefulState as an object `{State}` and a string `{Label}`
 - Exceptions log `{Exception}` just as the frameworks normally do.
 
 `{Subject}` and `{State}` are the only complex properties, everything else is a string.
@@ -77,6 +77,33 @@ Automatic `{Action}` and `{Label}` values can be overridden inline:
 ```csharp
 log.Me(state, label:"Not the auto-generated label", action:"Not the method name")
 ```
+
+### Log Multiple Additional Structured Properties by Passing an Anonymous Object
+
+If you pass an **anonymous object** as `usefulState`, each of its properties is logged as a
+separate named structured logging property.searchable and filterable in your log aggregator:
+
+```csharp
+log.If(orderReady, new { OrderId = order.Id, CustomerId = customer.Id });
+// Structured properties: {Action}, {Condition}, {OrderId}, {CustomerId}
+
+log.Assert(balance >= 0, new { AccountId = id, Balance = balance });
+// On failure, structured properties: {Action}, {Assertion}, {AccountId}, {Balance}
+
+log.Me(new { RequestId = correlationId, Elapsed = sw.ElapsedMilliseconds });
+// Structured properties: {Action}, {RequestId}, {Elapsed}
+```
+
+Example output:
+```
+INF] ProcessOrder:orderReady:OrderId=ORD-123, CustomerId=42
+ERR] Withdraw:Assertion Failed:balance >= 0:AccountId=acct-7, Balance=-5
+INF] HandleRequest(RequestId=corr-abc, Elapsed=47)
+```
+
+Otherwise, if `usefulState` is anything but an anonymous object, it will be logged as a single 
+property with the name **State**, and the label will be logged as a string property 
+with the name **Label**.
 
 ### Changing the Template Strings and Structured Property Names
 
