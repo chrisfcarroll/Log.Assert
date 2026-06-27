@@ -23,8 +23,9 @@ public static partial class LogAssert
     /// Compiler generated: the expression being asserted as true.
     /// </param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
     /// the method) being logged. Will be logged under the property name "Action"</param>
@@ -43,11 +44,9 @@ public static partial class LogAssert
                               [CallerMemberName] string action = "")
     {
         if (assertion) return true;
-        log.Error(TemplateStrings.assertionFailed,
-                     action,
-                     assertionExpression,
-                     StateLabelIfHelpful(action, label, usefulState),
-                     usefulState.ForLogging() ?? string.Empty);
+        log.ErrorState(TemplateStrings.assertionFailed,
+                     usefulState, StateLabelIfHelpful(action, label, usefulState),
+                     action, assertionExpression);
         return false;
     }
 
@@ -75,11 +74,9 @@ public static partial class LogAssert
     {
         if (it is null)
         {
-            log.Error(TemplateStrings.assertionNotNullFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.assertionNotNullFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return it!;
@@ -99,8 +96,9 @@ public static partial class LogAssert
     /// Compiler generated: the expression being asserted as true.
     /// </param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
     /// the method) being logged. Will be logged under the property name "Action"</param>
@@ -119,11 +117,9 @@ public static partial class LogAssert
                                     [CallerMemberName] string action = "")
     {
         if (preCondition) return true;
-        log.Error(TemplateStrings.preconditionFailed,
-                     action,
-                     assertionExpression,
-                     StateLabelIfHelpful(action, label, usefulState),
-                     usefulState.ForLogging() ?? string.Empty);
+        log.ErrorState(TemplateStrings.preconditionFailed,
+                     usefulState, StateLabelIfHelpful(action, label, usefulState),
+                     action, assertionExpression);
         return false;
     }
 
@@ -150,11 +146,9 @@ public static partial class LogAssert
     {
         if (it is null)
         {
-            log.Error(TemplateStrings.preconditionNotNullFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.preconditionNotNullFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return it!;
@@ -173,8 +167,9 @@ public static partial class LogAssert
     /// Compiler generated: the expression being asserted as true.
     /// </param>
     /// <param name="usefulState">
-    /// anything you think would be helpful to see when scanning the logs. Will be logged
-    /// under the property name "State".
+    /// Anything helpful to see when scanning logs. Logged under property name "State".
+    /// If an anonymous object (e.g. <c>new { UserId, OrderId }</c>), each property is
+    /// logged as a separate structured property instead.
     /// </param>
     /// <param name="action">Compiler populated: the name of the member (for instance,
     /// the method) being logged. Will be logged under the property name "Action"</param>
@@ -193,11 +188,9 @@ public static partial class LogAssert
                                      [CallerMemberName] string action = "")
     {
         if (postCondition) return true;
-        log.Error(TemplateStrings.postconditionFailed,
-                     action,
-                     assertionExpression,
-                     StateLabelIfHelpful(action, label, usefulState),
-                     usefulState.ForLogging() ?? string.Empty);
+        log.ErrorState(TemplateStrings.postconditionFailed,
+                     usefulState, StateLabelIfHelpful(action, label, usefulState),
+                     action, assertionExpression);
         return false;
     }
 
@@ -224,11 +217,9 @@ public static partial class LogAssert
     {
         if (it is null)
         {
-            log.Error(TemplateStrings.postconditionNotNullFailed,
-                         action,
-                         subject,
-                         StateLabelIfHelpful(action, label, usefulState),
-                         usefulState.ForLogging() ?? string.Empty);
+            log.ErrorState(TemplateStrings.postconditionNotNullFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, subject);
         }
         #pragma warning disable CS8777
         return it!;

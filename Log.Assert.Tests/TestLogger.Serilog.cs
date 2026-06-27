@@ -19,7 +19,15 @@ public class TestLogger
     public List<LogEntry> Entries => _sink.Entries;
     public LogEntry Last => Entries[Entries.Count - 1];
 
-    public record LogEntry(LogEventLevel Level, string Message, Exception? Exception);
+    public record LogEntry(LogEventLevel Level,
+                           string Message,
+                           Exception? Exception,
+                           Dictionary<string,object?>? Properties = null)
+    {
+        public override string ToString() =>
+            $"{Level} {Message} {Exception?.Message ?? ""} " +
+            $"{string.Join("|",Properties?.Select(kv=> $"{kv.Key}={kv.Value.ForLogging()}") ?? [])}";
+    }
 
     class TestSink : ILogEventSink
     {
@@ -27,10 +35,18 @@ public class TestLogger
 
         public void Emit(LogEvent logEvent)
         {
+            Dictionary<string, object?>? properties = null;
+            if (logEvent.Properties.Count > 0)
+            {
+                properties = new Dictionary<string, object?>();
+                foreach (var kvp in logEvent.Properties)
+                    properties[kvp.Key] = (kvp.Value is ScalarValue sv) ? sv.Value : kvp.Value;
+            }
             Entries.Add(new LogEntry(
                 logEvent.Level,
                 logEvent.RenderMessage(),
-                logEvent.Exception));
+                logEvent.Exception,
+                properties));
         }
     }
 }
