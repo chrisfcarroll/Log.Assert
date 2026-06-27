@@ -81,3 +81,25 @@ public static class LoggableState
         return true;
     }
 }
+
+
+public static class ForLoggingExtensions
+{
+    /// <summary>
+    /// Log an IList&lt;T> by enumerating the first few items.
+    /// </summary>
+    public static object? ForLogging<T>(this IList<T> list, int maxItemsToShow= 9) => list switch
+    {
+        null => null,
+        _ => $"{{Count={list.Count}, Items={string.Join("\n", list.Take(Math.Max(0,maxItemsToShow)))}}}"
+    };
+
+    /// <summary>
+    /// Log an IList&lt;T> by enumerating the first few items.
+    /// </summary>
+    public static object? ForLogging<T,TP>(this IList<T> list, Func<T,TP> projection, int maxItemsToShow = 999) => list switch
+    {
+        null => null,
+        _ => $"{{Count={list.Count}, Items={string.Join("\n", list.Select(projection).Take(Math.Max(0,maxItemsToShow)))}}}"
+    };
+}
