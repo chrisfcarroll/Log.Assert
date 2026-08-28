@@ -49,40 +49,60 @@ public static class LoggableState
             null => null,
             _ when TryInvokeInstanceForLogging(state, out var loggable) => loggable,
             ValueType => state,
-            _ => state.ToString()
+            _ => ToStringNoThrowElseEmpty(state)
         };
     }
+
+    static string ToStringNoThrowElseEmpty<T>(T? value)
+    {
+        try { return value?.ToString()??""; } catch { return "";}
+    } 
 
     static readonly ConcurrentDictionary<Type, MethodInfo?> ForLoggingMethodCache = new();
 
     static bool TryInvokeInstanceForLogging(object obj, out object? loggable)
     {
-        var type = obj.GetType();
-
-        var method = ForLoggingMethodCache.GetOrAdd(type, static t =>
+        try
         {
-#if NETSTANDARD2_0_OR_GREATER || NET5_0_OR_GREATER || NETFRAMEWORK
-            var mi = t.GetMethod(
-                "ForLogging",
-                BindingFlags.Instance | BindingFlags.Public,
-                binder: null,
-                types: Type.EmptyTypes,
-                modifiers: null);
-#else
+            var type = obj.GetType();
+
+            var method = ForLoggingMethodCache.GetOrAdd(type,
+                                                        static t =>
+                                                        {
+                                                            #if NETSTANDARD2_0_OR_GREATER || NET5_0_OR_GREATER || NETFRAMEWORK
+                                                            var mi = t.GetMethod(
+                                                                "ForLogging",
+                                                                BindingFlags.Instance | BindingFlags.Public,
+                                                                binder: null,
+                                                                types: Type.EmptyTypes,
+                                                                modifiers: null);
+                                                            #else
             var mi = t.GetMethod("ForLogging", BindingFlags.Instance | BindingFlags.Public);
             if (mi is not null && mi.GetParameters().Length != 0) mi = null;
-#endif
-            return mi is not null && mi.ReturnType != typeof(void) ? mi : null;
-        });
+                                                            #endif
+                                                            return mi is not null && mi.ReturnType != typeof(void) ? mi : null;
+                                                        });
 
-        if (method is null) { loggable = null; return false; }
+            if (method is null)
+            {
+                loggable = null;
+                return false;
+            }
 
-        loggable = method.Invoke(obj, parameters: null);
-        return true;
+            loggable = method.Invoke(obj,parameters: null);
+            return true;
+        } 
+        catch
+        {
+            loggable = null;
+            return false;
+        }
     }
 }
 
-
+/// <summary>
+/// <c>ForLogging()</c> implementations for IList&lt;T> and List&lt;T>.  
+/// </summary>
 public static class ForLoggingExtensions
 {
     /// <summary>
@@ -98,6 +118,23 @@ public static class ForLoggingExtensions
     /// Log an IList&lt;T> by enumerating the first few items.
     /// </summary>
     public static object? ForLogging<T,TP>(this IList<T> list, Func<T,TP> projection, int maxItemsToShow = 999) => list switch
+    {
+        null => null,
+        _ => $"{{Count={list.Count}, Items={string.Join("\n", list.Select(projection).Take(Math.Max(0,maxItemsToShow)))}}}"
+    };
+    /// <summary>
+    /// Log an IList&lt;T> by enumerating the first few items.
+    /// </summary>
+    public static object? ForLogging<T>(this List<T> list, int maxItemsToShow= 9) => list switch
+    {
+        null => null,
+        _ => $"{{Count={list.Count}, Items={string.Join("\n", list.Take(Math.Max(0,maxItemsToShow)))}}}"
+    };
+
+    /// <summary>
+    /// Log an IList&lt;T> by enumerating the first few items.
+    /// </summary>
+    public static object? ForLogging<T,TP>(this List<T> list, Func<T,TP> projection, int maxItemsToShow = 999) => list switch
     {
         null => null,
         _ => $"{{Count={list.Count}, Items={string.Join("\n", list.Select(projection).Take(Math.Max(0,maxItemsToShow)))}}}"
