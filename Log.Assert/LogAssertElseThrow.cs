@@ -12,8 +12,8 @@ namespace Serilog.Assert;
 public static class LogAssertElseThrow
 {
     /// <summary>
-    /// If <paramref name="assertion"/> is false, log at <see cref="LogLevel.Error"/>.
-    /// Otherwise, do nothing.
+    /// If <paramref name="assertion"/> is false, log at <see cref="LogLevel.Error"/>
+    /// and throw an <see cref="AssertionFailedException"/>. Otherwise, do nothing.
     /// <p>Optionally also log <paramref name="usefulState"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
@@ -46,19 +46,20 @@ public static class LogAssertElseThrow
         log.ErrorState(TemplateStrings.assertionFailed,
                   usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
                   action, assertionExpression);
+        throw new AssertionFailedException($"Assertion failed: {assertionExpression}");
     }
 
 
     /// <summary>
-    /// Log an error if <paramref name="it"/> is null.
-    /// Either way, return <c>it!</c>.
+    /// If <paramref name="it"/> is null, log an error and throw an
+    /// <see cref="ArgumentNullException"/>. Otherwise, return <c>it</c>.
     /// </summary>
     /// <remarks>
     /// For static nullability analysis, this method is equivalent to using the <c>!</c>
-    /// operator.
+    /// operator when the value is not null.
     /// </remarks>
     /// <returns>
-    /// <c>it!</c>, causing static analysis to assume that it is not null.
+    /// <paramref name="it"/>, causing static analysis to assume that it is not null.
     /// </returns>
     [return: NotNull]
     public static T AssertNotNullElseThrow<T>(this ILogger log,
@@ -70,9 +71,12 @@ public static class LogAssertElseThrow
                                               [CallerMemberName] string action = "")
     {
         if (it is null)
+        {
             log.ErrorState(TemplateStrings.assertionNotNullFailed,
                       usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
                       action, subject);
+            throw new ArgumentNullException(subject, $"Assertion failed: {subject} is null.");
+        }
 #pragma warning disable CS8777
         return it!;
 #pragma warning restore CS8777
@@ -80,8 +84,8 @@ public static class LogAssertElseThrow
 
 
     /// <summary>
-    /// If <paramref name="preCondition"/> is false, log at <see cref="LogLevel.Error"/>.
-    /// Otherwise, do nothing.
+    /// If <paramref name="preCondition"/> is false, log at <see cref="LogLevel.Error"/>
+    /// and throw a <see cref="PreconditionFailedException"/>. Otherwise, do nothing.
     /// <p>Optionally also log <paramref name="usefulState"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
@@ -114,18 +118,19 @@ public static class LogAssertElseThrow
         log.ErrorState(TemplateStrings.preconditionFailed,
                   usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
                   action, assertionExpression);
+        throw new PreconditionFailedException($"Precondition failed: {assertionExpression}");
     }
 
     /// <summary>
-    /// Log an error if <paramref name="it"/> is null.
-    /// Either way, return <c>it!</c>.
+    /// If <paramref name="it"/> is null, log an error and throw an
+    /// <see cref="ArgumentNullException"/>. Otherwise, return <c>it</c>.
     /// </summary>
     /// <remarks>
     /// For static nullability analysis, this method is equivalent to using the <c>!</c>
-    /// operator.
+    /// operator when the value is not null.
     /// </remarks>
     /// <returns>
-    /// <c>it!</c>, causing static analysis to assume that it is not null.
+    /// <paramref name="it"/>, causing static analysis to assume that it is not null.
     /// </returns>
     [return: NotNull]
     public static T PreconditionNotNullElseThrow<T>(this ILogger log,
@@ -137,17 +142,20 @@ public static class LogAssertElseThrow
                                                     [CallerMemberName] string action = "")
     {
         if (it is null)
+        {
             log.ErrorState(TemplateStrings.preconditionNotNullFailed,
                       usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
                       action, subject);
+            throw new ArgumentNullException(subject, $"Precondition failed: {subject} is null.");
+        }
 #pragma warning disable CS8777
         return it!;
 #pragma warning restore CS8777
     }
 
     /// <summary>
-    /// If <paramref name="postCondition"/> is false, log at <see cref="LogLevel.Error"/>.
-    /// Otherwise, do nothing.
+    /// If <paramref name="postCondition"/> is false, log at <see cref="LogLevel.Error"/>
+    /// and throw a <see cref="PostconditionFailedException"/>. Otherwise, do nothing.
     /// <p>Optionally also log <paramref name="usefulState"/> under the property
     /// name "State", and log <paramref name="label"/> under the property name "Label".</p>
     /// </summary>
@@ -180,18 +188,19 @@ public static class LogAssertElseThrow
         log.ErrorState(TemplateStrings.postconditionFailed,
                   usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
                   action, assertionExpression);
+        throw new PostconditionFailedException($"Postcondition failed: {assertionExpression}");
     }
 
     /// <summary>
-    /// Log an error if <paramref name="it"/> is null.
-    /// Either way, return <c>it!</c>.
+    /// If <paramref name="it"/> is null, log an error and throw an
+    /// <see cref="ArgumentNullException"/>. Otherwise, return <c>it</c>.
     /// </summary>
     /// <remarks>
     /// For static nullability analysis, this method is equivalent to using the <c>!</c>
-    /// operator.
+    /// operator when the value is not null.
     /// </remarks>
     /// <returns>
-    /// <c>it!</c>, causing static analysis to assume that it is not null.
+    /// <paramref name="it"/>, causing static analysis to assume that it is not null.
     /// </returns>
     [return: NotNull]
     public static T PostconditionNotNullElseThrow<T>(this ILogger log,
@@ -203,9 +212,12 @@ public static class LogAssertElseThrow
                                                      [CallerMemberName] string action = "")
     {
         if (it is null)
+        {
             log.ErrorState(TemplateStrings.postconditionNotNullFailed,
                       usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
                       action, subject);
+            throw new ArgumentNullException(subject, $"Postcondition failed: {subject} is null.");
+        }
         #pragma warning disable CS8777
         return it!;
         #pragma warning restore CS8777
