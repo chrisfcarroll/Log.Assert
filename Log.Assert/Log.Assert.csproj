@@ -40,9 +40,9 @@
   </ItemGroup>
   
   <PropertyGroup>
-    <AssemblyVersion>0.5</AssemblyVersion>
-    <AssemblyFileVersion>0.5</AssemblyFileVersion>
-    <PackageVersion>0.5-pre1</PackageVersion>
+    <AssemblyVersion>0.6</AssemblyVersion>
+    <AssemblyFileVersion>0.6</AssemblyFileVersion>
+    <PackageVersion>0.6-pre1</PackageVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Title>log.Assert(less is "more. More useful logging with less code.")</Title>
     <PackageDescription><![CDATA[Log.Assert and Serilog.Assert add assertion-style application logging to ILogger.
@@ -126,6 +126,7 @@ log.CriticalExceptionThenExitProcessWithCode()
     <PackageReleaseNotes>
       ChangeLog
       ---------
+      0.6    ElseThrow methods now log and throw typed assertion, precondition, and postcondition failures.
       0.5    Log multiple additional named properties when given usefulState:new {...} anonymous object.
       0.4    Support Net4x, Net5, netstandard1.6-2.1
       0.3    Re-order optional parameters, action is last, usefulState first | Rename usefulState from helpfulInformation
