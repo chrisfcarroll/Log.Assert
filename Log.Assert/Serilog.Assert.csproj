@@ -126,6 +126,7 @@ log.FatalExceptionThenExitProcessWithCode()
     <RepositoryUrl>https://github.com/chrisfcarroll/Log.Assert</RepositoryUrl>
     <RequireLicenseAcceptance>false</RequireLicenseAcceptance>
     <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <PackageTags>logging;monitoring;assertions;debug;CallerArgumentExpression;Serilog;Microsoft.Extensions.Logging</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
