@@ -1,6 +1,6 @@
-## `Log.Assert( less  is "More. More useful logging with less code.")`
+## `log.Assert( less is "More." )`
 
-Log.Assert and Serilog.Assert add assertion-style application logging to ILogger.
+Log.Assert and Serilog.Assert add both sleeker logging and assertion-style logging to ILogger.
 
 ```csharp
 public string GoBang(string target, int guess)
@@ -36,17 +36,17 @@ public string GoBang(string target, int guess)
 - Assertions, Pre-, and Post-Conditions log the literal failed expression if they fail.
 - log.If() methods log _nothing at all_ if the condition is false
 - log.If() methods log the literal condition expression if it is true
-- All methods can log additional information, either auto-labelled or explicitly labelled.
+- All methods log optional additional information or structured properties.
  
 ## Do log.Assertions throw?
 
 **No**, they log. Traditionally, assertions are stripped out for release, and take effect
 only when code is compiled in debug mode. Log.Assert strongly encourages you to instead 
-keep the assertions and log the failures. (We do also provide `log.AssertElseThrow()` methods, which throw on failure).
+keep the assertions and log those failures. But we also provide `log.AssertElseThrow()` methods, which do throw on failure.
 
 ### Do I have to use pre- and post-conditions everywhere now?
 
-No, you don't.
+No, you don't. On the other hand, get ahead of the trend.
 
 ## Example output
 
@@ -81,7 +81,7 @@ log.Me(state, label:"Not the auto-generated label", action:"Not the method name"
 ### Log Multiple Additional Structured Properties by Passing an Anonymous Object
 
 If you pass an **anonymous object** as `usefulState`, each of its properties is logged as a
-separate named structured logging property.searchable and filterable in your log aggregator:
+separate named structured logging property, searchable and filterable in your log aggregator:
 
 ```csharp
 log.If(orderReady, new { OrderId = order.Id, CustomerId = customer.Id });
@@ -220,8 +220,7 @@ log.Me("Comment ...")
 For applications where the billionths of a second it takes to compute an 
 assertion success are more critical than visibility of assertion failures, then 
 you will not want to use logging assertions, you can use traditional assertions 
-instead. Programs running on shared virtual infrastructure or making a 
-network call do not fall into this category.
+instead. Almost no software falls into this category.
 
 #### Billionth of a second?
 
@@ -230,7 +229,6 @@ your processor's L2 cache, so we're talking clock cycles — nanoseconds, not mi
 
 ### Reference and Inspiration
 
-Logging production assertion failures can be an eye-opener. Jim Coplien made this point some years ago in his paper, Most Unit Testing is Waste. Why would you test _only_ in a unit test run? Test in production too, it's what the pros do. (I offer no opinion on whether his title is statistically true. Obviously none of _my_ unit tests are waste, because I deleted the 
-pointless ones).
+Logging production assertion failures can be an eye-opener. Jim Coplien made this point some years ago in his paper, Most Unit Testing is Waste. Why would you test _only_ in a unit test run? Test in production too, it's what the pros do. (I offer no opinion on whether his title is statistically true. Obviously none of _my_ unit tests are waste, because I deleted the pointless ones).
 
-Proofs of program correctness have not been as fashionable as automated testing for the past thirty years. Now is your chance to join the trendsetters before everyone is doing it.
+Proofs of program correctness have not been as fashionable as automated testing for the past thirty years. Now is your chance to join the trendsetters.
