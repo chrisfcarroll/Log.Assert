@@ -65,12 +65,15 @@ INF] GoBang(remainder=1🍾4💥)
 The default properties sent to structured logging are:
 
 - All methods log the current method or member name as a string `{Action}`.
-- Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string, and the value of their `{Subject}`.
+- Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string. NotNull assertions log their `{Subject}` as a literal code string.
 - log.If() and log.IfNot() methods log their `{Condition}` as a literal code string 
 - All methods log optional usefulState as an object `{State}` and a string `{Label}`
 - Exceptions log `{Exception}` just as the frameworks normally do.
+- To have Serilog or NLog destructure `{State}` when used with Microsoft.Extensions.Logging and Log.Assert,
+  call `TemplateStrings.UseDefaultsHintedToDestructureState()` at startup. It sets the default
+  templates to use `{@State}` instead of `{State}`. Serilog.Assert does this by default.
 
-`{Subject}` and `{State}` are the only complex properties, everything else is a string.
+`{State}` is the only complex property, everything else is a string.
 
 Automatic `{Action}` and `{Label}` values can be overridden inline: 
 

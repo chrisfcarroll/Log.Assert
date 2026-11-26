@@ -21,11 +21,13 @@ static class StructuredState
     {
         public readonly PropertyInfo[] Properties;
         public readonly string TemplateFragment; // "PropA={PropA}, PropB={PropB}"
+        public readonly string DestructuringTemplateFragment; // "PropA={@PropA}, PropB={@PropB}"
 
-        public AnonTypeInfo(PropertyInfo[] properties, string templateFragment)
+        public AnonTypeInfo(PropertyInfo[] properties, string templateFragment, string destructuringTemplateFragment)
         {
             Properties = properties;
             TemplateFragment = templateFragment;
+            DestructuringTemplateFragment = destructuringTemplateFragment;
         }
     }
 
@@ -37,9 +39,13 @@ static class StructuredState
             var props = t.GetProperties();
             if (props.Length == 0) return null;
             var parts = new string[props.Length];
+            var destructuringParts = new string[props.Length];
             for (var i = 0; i < props.Length; i++)
+            {
                 parts[i] = props[i].Name + "={" + props[i].Name + "}";
-            return new AnonTypeInfo(props, string.Join(", ", parts));
+                destructuringParts[i] = props[i].Name + "={@" + props[i].Name + "}";
+            }
+            return new AnonTypeInfo(props, string.Join(", ", parts), string.Join(", ", destructuringParts));
         });
     }
 
@@ -92,7 +98,10 @@ static class StructuredState
             var info = GetAnonTypeInfo(usefulState.GetType());
             if (info != null)
             {
-                var expandedTemplate = template.Replace("{Label}{State}", info.TemplateFragment);
+                // A template hinted to destructure {@State} also hints each anonymous property
+                var expandedTemplate = template.Contains("{Label}{@State}")
+                    ? template.Replace("{Label}{@State}", info.DestructuringTemplateFragment)
+                    : template.Replace("{Label}{State}", info.TemplateFragment);
 
                 args = new object?[leadingArgs.Length + info.Properties.Length];
                 leadingArgs.CopyTo(args, 0);
@@ -106,7 +115,20 @@ static class StructuredState
         args = new object?[leadingArgs.Length + 2];
         leadingArgs.CopyTo(args, 0);
         args[leadingArgs.Length] = computedLabel;
-        args[leadingArgs.Length + 1] = usefulState.ForLogging() ?? (object)string.Empty;
+        args[leadingArgs.Length + 1] = ForLoggingState(usefulState) ?? string.Empty;
         return template;
+    }
+
+    /// Pass the object itself so that {@State} destructures it, not a ToString().
+    /// A declared ForLogging() method is still honoured.
+    static object? ForLoggingState(object? usefulState)
+    {
+        if (usefulState is null) return null;
+        if (LoggableState.TryInvokeInstanceForLogging(usefulState, out var loggable)) return loggable;
+#if EXTENSIONS_LOGGING
+        // MEL throws from Log() if ToString() throws, Serilog doesn't.
+        try { usefulState.ToString(); } catch { return string.Empty; }
+#endif
+        return usefulState;
     }
 }

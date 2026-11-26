@@ -14,6 +14,10 @@ namespace Serilog.Assert;
 /// <p>Examine the constant strings in <see cref="TemplateStrings.Defaults"/> to see in what order the
 /// arguments are expected.</p>
 ///
+/// <p>Log.Assert uses <see cref="Defaults"/>. Serilog.Assert uses <see cref="DefaultsHintedToDestructureState"/>,
+/// which have <c>{@State}</c> in place of <c>{State}</c>. Switch with <see cref="UseDefaults"/> and
+/// <see cref="UseDefaultsHintedToDestructureState"/>.</p>
+///
 /// <h3>Property names logged by the default templates</h3>
 ///
 /// <b>All <c>Log.Assert</c> methods</b>
@@ -72,16 +76,75 @@ public static class TemplateStrings
     internal static string conditionalWithLine = Defaults.ConditionalWithLine;
     internal static string exceptionConditional = Defaults.ExceptionConditional;
 
+#if SERILOG
+    static TemplateStrings() => UseDefaultsHintedToDestructureState();
+#endif
+
+    /// <summary>
+    /// Set all templates to <see cref="Defaults"/>, which log usefulState as <c>{State}</c>.
+    /// This is the default for Log.Assert. Overwrites any templates you have set.
+    /// </summary>
+    public static void UseDefaults()
+    {
+        me = Defaults.Me;
+        meWithLine = Defaults.MeWithLine;
+        exception = Defaults.MeException;
+        assertionFailed = Defaults.AssertionFailed;
+        assertionNotNullFailed = Defaults.AssertionNotNullFailed;
+        assertionNotNullOrEmptyFailed = Defaults.AssertionNotNullOrEmptyFailed;
+        assertionNotNullOrWhitespaceFailed = Defaults.AssertionNotNullOrWhitespaceFailed;
+        preconditionFailed = Defaults.PreconditionFailed;
+        preconditionNotNullFailed = Defaults.PreconditionNotNullFailed;
+        preconditionNotNullOrEmptyFailed = Defaults.PreconditionNotNullOrEmptyFailed;
+        preconditionNotNullOrWhitespaceFailed = Defaults.PreconditionNotNullOrWhitespaceFailed;
+        postconditionFailed = Defaults.PostconditionFailed;
+        postconditionNotNullFailed = Defaults.PostconditionNotNullFailed;
+        postconditionNotNullOrEmptyFailed = Defaults.PostconditionNotNullOrEmptyFailed;
+        postconditionNotNullOrWhitespaceFailed = Defaults.PostconditionNotNullOrWhitespaceFailed;
+        conditional = Defaults.Conditional;
+        conditionalWithLine = Defaults.ConditionalWithLine;
+        exceptionConditional = Defaults.ExceptionConditional;
+    }
+
+    /// <summary>
+    /// Set all templates to <see cref="DefaultsHintedToDestructureState"/>, which log usefulState as
+    /// <c>{@State}</c>, and anonymous object properties as <c>{@Property}</c>. The <c>@</c> hints to
+    /// providers such as Serilog and NLog that they should destructure the state into its properties.
+    /// Call this once at startup if you use Log.Assert with Serilog or NLog as the provider.
+    /// This is the default for Serilog.Assert. Overwrites any templates you have set.
+    /// </summary>
+    public static void UseDefaultsHintedToDestructureState()
+    {
+        me = DefaultsHintedToDestructureState.Me;
+        meWithLine = DefaultsHintedToDestructureState.MeWithLine;
+        exception = DefaultsHintedToDestructureState.MeException;
+        assertionFailed = DefaultsHintedToDestructureState.AssertionFailed;
+        assertionNotNullFailed = DefaultsHintedToDestructureState.AssertionNotNullFailed;
+        assertionNotNullOrEmptyFailed = DefaultsHintedToDestructureState.AssertionNotNullOrEmptyFailed;
+        assertionNotNullOrWhitespaceFailed = DefaultsHintedToDestructureState.AssertionNotNullOrWhitespaceFailed;
+        preconditionFailed = DefaultsHintedToDestructureState.PreconditionFailed;
+        preconditionNotNullFailed = DefaultsHintedToDestructureState.PreconditionNotNullFailed;
+        preconditionNotNullOrEmptyFailed = DefaultsHintedToDestructureState.PreconditionNotNullOrEmptyFailed;
+        preconditionNotNullOrWhitespaceFailed = DefaultsHintedToDestructureState.PreconditionNotNullOrWhitespaceFailed;
+        postconditionFailed = DefaultsHintedToDestructureState.PostconditionFailed;
+        postconditionNotNullFailed = DefaultsHintedToDestructureState.PostconditionNotNullFailed;
+        postconditionNotNullOrEmptyFailed = DefaultsHintedToDestructureState.PostconditionNotNullOrEmptyFailed;
+        postconditionNotNullOrWhitespaceFailed = DefaultsHintedToDestructureState.PostconditionNotNullOrWhitespaceFailed;
+        conditional = DefaultsHintedToDestructureState.Conditional;
+        conditionalWithLine = DefaultsHintedToDestructureState.ConditionalWithLine;
+        exceptionConditional = DefaultsHintedToDestructureState.ExceptionConditional;
+    }
+
     /// <summary>
     /// <p>Used by <see cref="LogMe.Me"/>.</p>
-    /// <p>Default: <c>{Action}({Label}{@State})</c> — expects 3 properties.</p>
+    /// <p>Default: <c>{Action}({Label}{State})</c> — expects 3 properties.</p>
     /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
     /// </summary>
     public static string Me { get => me; set { if (value is { Length: <= 400 }) me = value; } }
 
     /// <summary>
     /// <p>Used by <see cref="LogMe.MeDebug"/>, <c>MeTrace()</c>, <c>MeVerbose()</c>.</p>
-    /// <p>Default: <c>{Action}:{Line}({Label}{@State})</c> — expects 4 properties.</p>
+    /// <p>Default: <c>{Action}:{Line}({Label}{State})</c> — expects 4 properties.</p>
     /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
     /// </summary>
     public static string MeWithLine { get => meWithLine; set { if (value is { Length: <= 400 }) meWithLine = value; } }
@@ -235,4 +298,39 @@ public static class TemplateStrings
         public const string ExceptionConditional = "{Action}:Condition Failed:{Condition}:{Label}{State}";
         // ReSharper restore MemberHidesStaticFromOuterClass
     }
+
+    /// <summary>
+    /// The same templates as <see cref="Defaults"/> but with <c>{@State}</c> in place of <c>{State}</c>.
+    /// The <c>@</c> hints to providers such as Serilog and NLog that they should destructure the
+    /// state into its properties, instead of logging its ToString().
+    /// </summary>
+    /// <seealso cref="UseDefaultsHintedToDestructureState"/>
+    public static class DefaultsHintedToDestructureState
+    {
+        // ReSharper disable MemberHidesStaticFromOuterClass
+        public const string Me = "{Action}({Label}{@State})";
+        public const string MeWithLine = "{Action}:{Line}({Label}{@State})";
+        public const string MeException = "{Action}({Label}{@State})";
+
+        public const string AssertionFailed = "{Action}:Assertion Failed:{Assertion}:{Label}{@State}";
+        public const string AssertionNotNullFailed = "{Action}:Assertion Not Null Failed:{Subject}:{Label}{@State}";
+        public const string AssertionNotNullOrEmptyFailed = "{Action}:Assertion Not Null Or Empty Failed:{Subject}:{Label}{@State}";
+        public const string AssertionNotNullOrWhitespaceFailed = "{Action}:Assertion Not Null Or Whitespace Failed:{Subject}:{Label}{@State}";
+
+        public const string PreconditionFailed = "{Action}:Precondition Failed:{Assertion}:{Label}{@State}";
+        public const string PreconditionNotNullFailed = "{Action}:Precondition Not Null Failed:{Subject}:{Label}{@State}";
+        public const string PreconditionNotNullOrEmptyFailed = "{Action}:Precondition Not Null Or Empty Failed:{Subject}:{Label}{@State}";
+        public const string PreconditionNotNullOrWhitespaceFailed = "{Action}:Precondition Not Null Or Whitespace Failed:{Subject}:{Label}{@State}";
+
+        public const string PostconditionFailed = "{Action}:Postcondition Failed:{Assertion}:{Label}{@State}";
+        public const string PostconditionNotNullFailed = "{Action}:Postcondition Not Null Failed:{Subject}:{Label}{@State}";
+        public const string PostconditionNotNullOrEmptyFailed = "{Action}:Postcondition Not Null Or Empty Failed:{Subject}:{Label}{@State}";
+        public const string PostconditionNotNullOrWhitespaceFailed = "{Action}:Postcondition Not Null Or Whitespace Failed:{Subject}:{Label}{@State}";
+
+        public const string Conditional = "{Action}:{Condition}:{Label}{@State}";
+        public const string ConditionalWithLine = "{Action}:{Line}:{Condition}:{Label}{@State}";
+        public const string ExceptionConditional = "{Action}:Condition Failed:{Condition}:{Label}{@State}";
+        // ReSharper restore MemberHidesStaticFromOuterClass
+    }
+    #pragma warning restore CS1591
 }

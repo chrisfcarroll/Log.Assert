@@ -66,4 +66,17 @@ public class StructuredStateNegativeTests
         logged.Last.Properties!["UserId"].ShouldBe(99);
         logged.Last.Exception.ShouldBe(ex);
     }
+
+    [Test]
+    public void Me_StateWhoseToStringThrows_DoesNotThrow()
+    {
+        log.Me(new ThrowingToString(), label: "bad");
+
+        logged.Entries.ShouldHaveCount(1);
+    }
+
+    class ThrowingToString
+    {
+        public override string ToString() => throw new InvalidOperationException("bad ToString");
+    }
 }

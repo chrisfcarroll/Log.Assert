@@ -166,15 +166,57 @@ public class StructuredStateTests
         logged.Last.Properties.ContainsKey("Label").ShouldBeTrue();
         logged.Last.Properties.ContainsKey("Id").ShouldBeFalse();
         logged.Last.Properties.ContainsKey("Status").ShouldBeFalse();
+        #if SERILOG
+        var state = (logged.Last.Properties["State"] as StructureValue).ShouldNotBeNull();
+        state.Properties.Single(p => p.Name == "Id").Value.ToString().ShouldBe("99");
+        state.Properties.Single(p => p.Name == "Status").Value.ToString().ShouldBe("\"shipped\"");
+        #elif EXTENSIONS_LOGGING
         logged.Last.Properties["State"]
             .ShouldNotBeNull()
             .ToString()
-            /*
-             * Both serilog and extensions.logging turn
-             * the logged property into a string
-             */
             .ShouldEqualByValue( info.ToString() );
+        #endif
     }
+
+    #if SERILOG
+    [Test]
+    public void If_Class_SerilogDestructuresState()
+    {
+        log.If(true, new PlainOptions { Name = "opt", Size = 3 }, label: "options");
+
+        var state = (logged.Last.Properties!["State"] as StructureValue).ShouldNotBeNull();
+        state.Properties.Single(p => p.Name == "Name").Value.ToString().ShouldBe("\"opt\"");
+        state.Properties.Single(p => p.Name == "Size").Value.ToString().ShouldBe("3");
+    }
+
+    [Test]
+    public void If_ClassWithForLogging_SerilogLogsForLoggingResult()
+    {
+        log.If(true, new OptionsWithForLogging(), label: "options");
+
+        logged.Last.Properties!["State"].ShouldBe("masked");
+    }
+
+    [Test]
+    public void If_AnonymousTypeWithComplexProperty_SerilogDestructuresProperty()
+    {
+        log.If(true, new { Options = new PlainOptions { Name = "opt", Size = 3 } });
+
+        logged.Last.Properties!["Options"].ShouldBeOfType<StructureValue>();
+    }
+
+    class PlainOptions
+    {
+        public string Name { get; set; } = "";
+        public int Size { get; set; }
+    }
+
+    class OptionsWithForLogging
+    {
+        public string Secret { get; set; } = "hunter2";
+        public object ForLogging() => "masked";
+    }
+    #endif
 
     [Test]
     public void If_Enumerable_LogsAsSingleStateProperty()

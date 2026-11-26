@@ -60,7 +60,7 @@ public static class LoggableState
 
     static readonly ConcurrentDictionary<Type, MethodInfo?> ForLoggingMethodCache = new();
 
-    static bool TryInvokeInstanceForLogging(object obj, out object? loggable)
+    internal static bool TryInvokeInstanceForLogging(object obj, out object? loggable)
     {
         try
         {
