@@ -29,8 +29,9 @@
     <AssemblyFileVersion>0.7.0</AssemblyFileVersion>
     <PackageVersion>0.7.0-pre1</PackageVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Title>log.Assert(less is "more. More useful logging with less code.")</Title>
-    <PackageDescription><![CDATA[Serilog.Assert and Log.Assert add assertion-style application logging to ILogger.
+    <Title>log.Assert(less is "more.", "Sleeker logging and assertion-style logging for ILogger.")</Title>
+    <PackageDescription><![CDATA[Log.Assert and Serilog.Assert add both sleeker logging and assertion-style logging to ILogger.
+
 ```
 log.Me();
 log.PreconditionNotNull(target);
@@ -111,6 +112,7 @@ log.FatalExceptionThenExitProcessWithCode()
     <PackageReleaseNotes>
       ChangeLog
       ---------
+      0.7    TemplateStrings.UseDefaultsHintedToDestructureState() logs {@State}, for Serilog and NLog destructuring. Serilog.Assert uses it by default.
       0.6    ElseThrow methods now log and throw typed assertion, precondition, and postcondition failures.
       0.5    Logging multiple additional named properties when given usefulState:new {...} anonymous object.
       0.4    Support Net4x, Net5, netstandard1.6-2.1
