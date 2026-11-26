@@ -126,7 +126,7 @@ Then `log.Me(param1)` will result in structured logging properties:
 ```
 instead of the default `{Action}`,`{Label}`,`{State}`.
 
-The default template strings are stored as constants in `TemplateStrings.Defaults`.
+The default template strings are stored as constants in `TemplateStrings.Defaults` and `TemplateStrings.DefaultsHintedToDestructureState`
 
 ### Log Level
 - Assertions, Pre-, and Post-Conditions log at level **Error**.
