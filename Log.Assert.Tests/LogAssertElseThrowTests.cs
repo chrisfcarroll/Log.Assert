@@ -28,7 +28,7 @@ public class LogAssertElseThrowTests
     [Test]
     public void AssertElseThrow_WhenFalse_LogsError()
     {
-        log.AssertElseThrow(false, "state");
+        Should.Throw<AssertionFailedException>(() => log.AssertElseThrow(false, "state"));
 
         logged.Entries.ShouldHaveCount(1);
         logged.Last.Level.ShouldBe(LogLevel.Error);
@@ -38,7 +38,7 @@ public class LogAssertElseThrowTests
     [Test]
     public void AssertElseThrow_WhenFalse_IncludesLoggableState()
     {
-        log.AssertElseThrow(false, "context-value");
+        Should.Throw<AssertionFailedException>(() => log.AssertElseThrow(false, "context-value"));
 
         logged.Last.Message.ShouldContain("context-value");
     }
@@ -46,7 +46,7 @@ public class LogAssertElseThrowTests
     [Test]
     public void AssertElseThrow_WhenFalse_NullState_LogsEmpty()
     {
-        log.AssertElseThrow(false);
+        Should.Throw<AssertionFailedException>(() => log.AssertElseThrow(false));
 
         logged.Last.Level.ShouldBe(LogLevel.Error);
     }
@@ -61,12 +61,11 @@ public class LogAssertElseThrowTests
     }
 
     [Test]
-    public void AssertNotNullElseThrow_WhenNull_ReturnsNullAndLogs()
+    public void AssertNotNullElseThrow_WhenNull_ThrowsAndLogs()
     {
         string? value = null;
-        var result = log.AssertNotNullElseThrow(value);
+        Should.Throw<ArgumentNullException>(() => log.AssertNotNullElseThrow(value));
 
-        result.ShouldBe(value);
         logged.Entries.ShouldNotBeEmpty();
     }
 
@@ -74,7 +73,7 @@ public class LogAssertElseThrowTests
     public void AssertNotNullElseThrow_WithLoggableState_UsesItInMessage()
     {
         string? value = null;
-        log.AssertNotNullElseThrow(value, "custom message");
+        Should.Throw<ArgumentNullException>(() => log.AssertNotNullElseThrow(value, "custom message"));
 
         logged.Entries.ShouldNotBeEmpty();
     }
@@ -90,7 +89,7 @@ public class LogAssertElseThrowTests
     [Test]
     public void PreconditionElseThrow_WhenFalse_LogsError()
     {
-        log.PreconditionElseThrow(false, "state");
+        Should.Throw<PreconditionFailedException>(() => log.PreconditionElseThrow(false, "state"));
 
         logged.Entries.ShouldHaveCount(1);
         logged.Last.Level.ShouldBe(LogLevel.Error);
@@ -100,7 +99,7 @@ public class LogAssertElseThrowTests
     [Test]
     public void PreconditionElseThrow_WhenFalse_IncludesLoggableState()
     {
-        log.PreconditionElseThrow(false, "context-value");
+        Should.Throw<PreconditionFailedException>(() => log.PreconditionElseThrow(false, "context-value"));
 
         logged.Last.Message.ShouldContain("context-value");
     }
@@ -108,7 +107,7 @@ public class LogAssertElseThrowTests
     [Test]
     public void PreconditionElseThrow_WhenFalse_NullState_LogsEmpty()
     {
-        log.PreconditionElseThrow(false);
+        Should.Throw<PreconditionFailedException>(() => log.PreconditionElseThrow(false));
 
         logged.Last.Level.ShouldBe(LogLevel.Error);
     }
@@ -123,12 +122,11 @@ public class LogAssertElseThrowTests
     }
 
     [Test]
-    public void PreconditionNotNullElseThrow_WhenNull_ReturnsNullAndLogs()
+    public void PreconditionNotNullElseThrow_WhenNull_ThrowsAndLogs()
     {
         string? value = null;
-        var result = log.PreconditionNotNullElseThrow(value);
+        Should.Throw<ArgumentNullException>(() => log.PreconditionNotNullElseThrow(value));
 
-        result.ShouldBe(value);
         logged.Entries.ShouldNotBeEmpty();
     }
 
@@ -136,7 +134,7 @@ public class LogAssertElseThrowTests
     public void PreconditionNotNullElseThrow_WithLoggableState_UsesItInMessage()
     {
         string? value = null;
-        log.PreconditionNotNullElseThrow(value, "custom message");
+        Should.Throw<ArgumentNullException>(() => log.PreconditionNotNullElseThrow(value, "custom message"));
 
         logged.Entries.ShouldNotBeEmpty();
     }
@@ -152,7 +150,7 @@ public class LogAssertElseThrowTests
     [Test]
     public void PostconditionElseThrow_WhenFalse_LogsError()
     {
-        log.PostconditionElseThrow(false, "state");
+        Should.Throw<PostconditionFailedException>(() => log.PostconditionElseThrow(false, "state"));
 
         logged.Entries.ShouldHaveCount(1);
         logged.Last.Level.ShouldBe(LogLevel.Error);
@@ -162,7 +160,7 @@ public class LogAssertElseThrowTests
     [Test]
     public void PostconditionElseThrow_WhenFalse_IncludesLoggableState()
     {
-        log.PostconditionElseThrow(false, "context-value");
+        Should.Throw<PostconditionFailedException>(() => log.PostconditionElseThrow(false, "context-value"));
 
         logged.Last.Message.ShouldContain("context-value");
     }
@@ -170,7 +168,7 @@ public class LogAssertElseThrowTests
     [Test]
     public void PostconditionElseThrow_WhenFalse_NullState_LogsEmpty()
     {
-        log.PostconditionElseThrow(false);
+        Should.Throw<PostconditionFailedException>(() => log.PostconditionElseThrow(false));
 
         logged.Last.Level.ShouldBe(LogLevel.Error);
     }
@@ -185,12 +183,11 @@ public class LogAssertElseThrowTests
     }
 
     [Test]
-    public void PostconditionNotNullElseThrow_WhenNull_ReturnsNullAndLogs()
+    public void PostconditionNotNullElseThrow_WhenNull_ThrowsAndLogs()
     {
         string? value = null;
-        var result = log.PostconditionNotNullElseThrow(value);
+        Should.Throw<ArgumentNullException>(() => log.PostconditionNotNullElseThrow(value));
 
-        result.ShouldBe(value);
         logged.Entries.ShouldNotBeEmpty();
     }
 
@@ -198,7 +195,7 @@ public class LogAssertElseThrowTests
     public void PostconditionNotNullElseThrow_WithLoggableState_UsesItInMessage()
     {
         string? value = null;
-        log.PostconditionNotNullElseThrow(value, "custom message");
+        Should.Throw<ArgumentNullException>(() => log.PostconditionNotNullElseThrow(value, "custom message"));
 
         logged.Entries.ShouldNotBeEmpty();
     }
