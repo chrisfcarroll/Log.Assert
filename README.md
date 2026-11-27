@@ -23,7 +23,6 @@ public string GoBang(string target, int guess)
               usefulState: (target,guess,graphemes.LengthInTextElements),
               label: "Remaining after Removal");
 
-    log.PreconditionNotNull(target);
     log.Postcondition(remainder.Length < target.Length);
     log.Me(remainder);
     return remainder;
@@ -42,7 +41,13 @@ public string GoBang(string target, int guess)
 
 **No**, they log. Traditionally, assertions are stripped out for release, and take effect
 only when code is compiled in debug mode. Log.Assert strongly encourages you to instead 
-keep the assertions and log those failures. But we also provide `log.AssertElseThrow()` methods, which do throw on failure.
+keep the assertions and log those failures.
+
+We also provide `ElseThrow` variants that log at Error and then throw on failure:
+- `AssertElseThrow()` throws `AssertionFailedException`
+- `PreconditionElseThrow()` throws `PreconditionFailedException` (subclass of `AssertionFailedException`)
+- `PostconditionElseThrow()` throws `PostconditionFailedException` (subclass of `AssertionFailedException`)
+- `AssertNotNullElseThrow()`, `PreconditionNotNullElseThrow()`, and `PostconditionNotNullElseThrow()` throw `ArgumentNullException`
 
 ### Do I have to use pre- and post-conditions everywhere now?
 
@@ -52,12 +57,12 @@ No, you don't. On the other hand, get ahead of the trend.
 
 Depending on your logger configuration, the default templates output something like:
 ```
-INF] GoBang
-ERR] GoBang:Precondition Not Null Failed:target
+INF] GoBang()
+ERR] GoBang:Precondition Not Null Failed:target:
 ERR] GoBang:Assertion Failed:graphemes.LengthInTextElements > 0:
-ERR] GoBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
-INF] GoBang:graphemes.LengthInTextElements > 0:Remaining after Removal:(12🍾4💥, 1, 5)
-ERR] GoBang:Postcondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
+ERR] GoBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements:
+INF] GoBang:graphemes.LengthInTextElements > 0:Remaining after Removal=(12🍾4💥, 1, 5)
+ERR] GoBang:Postcondition Failed:remainder.Length < target.Length:
 INF] GoBang(remainder=1🍾4💥)
 ```
 ## Structured Logging Properties
@@ -65,6 +70,7 @@ INF] GoBang(remainder=1🍾4💥)
 The default properties sent to structured logging are:
 
 - All methods log the current method or member name as a string `{Action}`.
+- Debug, Trace, and Verbose methods (`MeDebug`, `MeTrace`/`MeVerbose`, `DebugIf`, `TraceIf`/`VerboseIf`, `DebugIfNot`, `TraceIfNot`/`VerboseIfNot`) also log the caller line number as an int `{Line}`.
 - Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string. NotNull assertions log their `{Subject}` as a literal code string.
 - log.If() and log.IfNot() methods log their `{Condition}` as a literal code string 
 - All methods log optional usefulState as an object `{State}` and a string `{Label}`
@@ -73,7 +79,7 @@ The default properties sent to structured logging are:
   call `TemplateStrings.UseDefaultsHintedToDestructureState()` at startup. It sets the default
   templates to use `{@State}` instead of `{State}`. Serilog.Assert does this by default.
 
-`{State}` is the only complex property, everything else is a string.
+`{State}` is the only complex property, everything else is a string (except `{Line}`, which is an `int`).
 
 Automatic `{Action}` and `{Label}` values can be overridden inline: 
 
@@ -106,7 +112,7 @@ INF] HandleRequest(RequestId=corr-abc, Elapsed=47)
 
 Otherwise, if `usefulState` is anything but an anonymous object, it will be logged as a single 
 property with the name **State**, and the label will be logged as a string property 
-with the name **Label**.
+with the name **Label**. (When an anonymous object is passed with a default template, any explicit `label` is ignored because each property is already named.)
 
 ### Changing the Template Strings and Structured Property Names
 
@@ -136,15 +142,18 @@ The default template strings are stored as constants in `TemplateStrings.Default
 
 # All Methods
 
-All methods accept an optional additonal `usefulState` parameter, and an optional label for it.
+All methods accept an optional additional `usefulState` parameter, and an optional label for it.
+String `NotNull` / `NotNullOrEmpty` / `NotNullOrWhitespace` assertions return a `BoolString`, which is implicitly convertible to both `bool` (whether the assertion passed) and `string` (the input value).
 
 ```
 log.Me()
 log.MeDebug()
-log.MeTrace()   //Log.Assert
-log.MeVerbose() //Serilog.Assert
+log.MeTrace()    //Log.Assert
+log.MeVerbose()  //Serilog.Assert
 log.MeWarning()
 log.MeError()
+log.MeCritical() //Log.Assert
+log.MeFatal()    //Serilog.Assert
 
 log.Assert()
 log.AssertNotNull()
@@ -207,16 +216,31 @@ log.FatalExceptionThenExitProcessWithCode()   //Serilog.Assert
 log.Me( (this,that,other) );
 
 // By default the log line will auto-label the state:
-"MethodName:(this,that,other)=(value1,value2,value3)"
+"MethodName((this,that,other)=(value1,value2,value3))"
 
 // You can explicitly label the state:
 log.Me( (this,that,other), "Checkpoints 1 to 3")
-"MethodName:Checkpoints 1 to 3=(value1,value2,value3)"
+"MethodName(Checkpoints 1 to 3=(value1,value2,value3))"
 
 // additional state can be just a comment:
 log.Me("Comment ...")
-"MethodName:Comment ..."
+"MethodName(Comment ...)"
 ```
+
+### Customizing State with `ILoggable` and `ForLogging()`
+
+To mask sensitive data or limit what gets logged for a type, implement `ILoggable` (or add a public parameterless `ForLogging()` method returning `object?`). Log.Assert calls `ForLogging()` automatically both when the object is passed directly as `usefulState` and when it appears as a property on an anonymous object:
+
+```csharp
+public class UserCredentials : ILoggable
+{
+    public string UserName { get; set; } = "";
+    public string Password { get; set; } = "";
+    public object ForLogging() => new { UserName, Password = "***" };
+}
+```
+
+For `IList<T>` / `List<T>`, `ForLoggingExtensions` also provides `list.ForLogging(maxItemsToShow)` and `list.ForLogging(projection, maxItemsToShow)` to log a count and a bounded preview of items.
 
 ### What about performance?
 

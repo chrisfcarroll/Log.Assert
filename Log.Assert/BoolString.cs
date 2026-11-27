@@ -37,6 +37,9 @@ public readonly struct BoolString : IEquatable<BoolString>
     /// <summary>Return the inner <see cref="System.Boolean" /> value of <paramref name="value" /></summary>
     public static implicit operator bool(BoolString value) => value.AsBool;
 
+    /// <summary>Return the inner <see cref="System.String" /> value of <paramref name="value" /></summary>
+    public static implicit operator string(BoolString value) => value.AsString;
+
     /// <summary>Create a new <see cref="BoolString" /> equal to <paramref name="value" />, with a blank message</summary>
     public static implicit operator BoolString(bool value) => new BoolString(value, "");
 

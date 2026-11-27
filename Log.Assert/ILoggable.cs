@@ -64,6 +64,12 @@ public static class LoggableState
     {
         try
         {
+            if (obj is ILoggable loggableObj)
+            {
+                loggable = loggableObj.ForLogging();
+                return true;
+            }
+
             var type = obj.GetType();
 
             var method = ForLoggingMethodCache.GetOrAdd(type,

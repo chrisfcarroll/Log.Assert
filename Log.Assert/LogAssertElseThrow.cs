@@ -34,7 +34,7 @@ public static class LogAssertElseThrow
     /// under the property name "Label".
     /// </param>
     public static void AssertElseThrow(this ILogger log,
-                                       bool assertion,
+                                       [DoesNotReturnIf(false)] bool assertion,
                                        object? usefulState = null,
                                        [CallerArgumentExpression("usefulState")]
                                        string? label = "",
@@ -43,9 +43,10 @@ public static class LogAssertElseThrow
                                        [CallerMemberName] string action = "")
     {
         if (assertion) return;
-        log.ErrorState(TemplateStrings.assertionFailed,
-                  usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                  action, assertionExpression);
+        if (log.IsEnabled(LogLevel.Error))
+            log.ErrorState(TemplateStrings.assertionFailed,
+                      usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                      action, assertionExpression);
         throw new AssertionFailedException($"Assertion failed: {assertionExpression}");
     }
 
@@ -72,9 +73,10 @@ public static class LogAssertElseThrow
     {
         if (it is null)
         {
-            log.ErrorState(TemplateStrings.assertionNotNullFailed,
-                      usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                      action, subject);
+            if (log.IsEnabled(LogLevel.Error))
+                log.ErrorState(TemplateStrings.assertionNotNullFailed,
+                          usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                          action, subject);
             throw new ArgumentNullException(subject, $"Assertion failed: {subject} is null.");
         }
 #pragma warning disable CS8777
@@ -106,7 +108,7 @@ public static class LogAssertElseThrow
     /// under the property name "Label".
     /// </param>
     public static void PreconditionElseThrow(this ILogger log,
-                                             bool preCondition,
+                                             [DoesNotReturnIf(false)] bool preCondition,
                                              object? usefulState = null,
                                              [CallerArgumentExpression("usefulState")]
                                              string? label = "",
@@ -115,9 +117,10 @@ public static class LogAssertElseThrow
                                              [CallerMemberName] string action = "")
     {
         if (preCondition) return;
-        log.ErrorState(TemplateStrings.preconditionFailed,
-                  usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                  action, assertionExpression);
+        if (log.IsEnabled(LogLevel.Error))
+            log.ErrorState(TemplateStrings.preconditionFailed,
+                      usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                      action, assertionExpression);
         throw new PreconditionFailedException($"Precondition failed: {assertionExpression}");
     }
 
@@ -143,9 +146,10 @@ public static class LogAssertElseThrow
     {
         if (it is null)
         {
-            log.ErrorState(TemplateStrings.preconditionNotNullFailed,
-                      usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                      action, subject);
+            if (log.IsEnabled(LogLevel.Error))
+                log.ErrorState(TemplateStrings.preconditionNotNullFailed,
+                          usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                          action, subject);
             throw new ArgumentNullException(subject, $"Precondition failed: {subject} is null.");
         }
 #pragma warning disable CS8777
@@ -176,7 +180,7 @@ public static class LogAssertElseThrow
     /// under the property name "Label".
     /// </param>
     public static void PostconditionElseThrow(this ILogger log,
-                                              bool postCondition,
+                                              [DoesNotReturnIf(false)] bool postCondition,
                                               object? usefulState = null,
                                               [CallerArgumentExpression("usefulState")]
                                               string? label = "",
@@ -185,9 +189,10 @@ public static class LogAssertElseThrow
                                               [CallerMemberName] string action = "")
     {
         if (postCondition) return;
-        log.ErrorState(TemplateStrings.postconditionFailed,
-                  usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                  action, assertionExpression);
+        if (log.IsEnabled(LogLevel.Error))
+            log.ErrorState(TemplateStrings.postconditionFailed,
+                      usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                      action, assertionExpression);
         throw new PostconditionFailedException($"Postcondition failed: {assertionExpression}");
     }
 
@@ -213,9 +218,10 @@ public static class LogAssertElseThrow
     {
         if (it is null)
         {
-            log.ErrorState(TemplateStrings.postconditionNotNullFailed,
-                      usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                      action, subject);
+            if (log.IsEnabled(LogLevel.Error))
+                log.ErrorState(TemplateStrings.postconditionNotNullFailed,
+                          usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                          action, subject);
             throw new ArgumentNullException(subject, $"Postcondition failed: {subject} is null.");
         }
         #pragma warning disable CS8777

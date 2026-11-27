@@ -82,6 +82,24 @@ public class LogMeTests
         logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
+#if EXTENSIONS_LOGGING
+    [Test]
+    public void CallAsCritical_LogsAtCritical()
+    {
+        log.MeCritical("state");
+
+        logged.Last.Level.ShouldBe(LogLevel.Critical);
+    }
+#elif SERILOG
+    [Test]
+    public void CallAsFatal_LogsAtFatal()
+    {
+        log.MeFatal("state");
+
+        logged.Last.Level.ShouldBe(LogLevel.Fatal);
+    }
+#endif
+
     [Test]
     public void CallWithException_LogsExceptionAtError()
     {

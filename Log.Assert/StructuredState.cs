@@ -98,17 +98,23 @@ static class StructuredState
             var info = GetAnonTypeInfo(usefulState.GetType());
             if (info != null)
             {
-                // A template hinted to destructure {@State} also hints each anonymous property
-                var expandedTemplate = template.Contains("{Label}{@State}")
-                    ? template.Replace("{Label}{@State}", info.DestructuringTemplateFragment)
-                    : template.Replace("{Label}{State}", info.TemplateFragment);
+                // A template hinted to destructure {@State} also hints each anonymous property.
+                // Custom templates without {Label}{State}/{Label}{@State} fall back to single-state logging.
+                string? expandedTemplate = null;
+                if (template.Contains("{Label}{@State}"))
+                    expandedTemplate = template.Replace("{Label}{@State}", info.DestructuringTemplateFragment);
+                else if (template.Contains("{Label}{State}"))
+                    expandedTemplate = template.Replace("{Label}{State}", info.TemplateFragment);
 
-                args = new object?[leadingArgs.Length + info.Properties.Length];
-                leadingArgs.CopyTo(args, 0);
-                for (var i = 0; i < info.Properties.Length; i++)
-                    args[leadingArgs.Length + i] = info.Properties[i].GetValue(usefulState);
+                if (expandedTemplate != null)
+                {
+                    args = new object?[leadingArgs.Length + info.Properties.Length];
+                    leadingArgs.CopyTo(args, 0);
+                    for (var i = 0; i < info.Properties.Length; i++)
+                        args[leadingArgs.Length + i] = ForLoggingState(info.Properties[i].GetValue(usefulState));
 
-                return expandedTemplate;
+                    return expandedTemplate;
+                }
             }
         }
 
@@ -127,7 +133,8 @@ static class StructuredState
         if (LoggableState.TryInvokeInstanceForLogging(usefulState, out var loggable)) return loggable;
 #if EXTENSIONS_LOGGING
         // MEL throws from Log() if ToString() throws, Serilog doesn't.
-        try { usefulState.ToString(); } catch { return string.Empty; }
+        if (usefulState is not string)
+            try { usefulState.ToString(); } catch { return string.Empty; }
 #endif
         return usefulState;
     }
