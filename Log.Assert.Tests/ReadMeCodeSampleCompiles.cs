@@ -28,6 +28,11 @@ public class ReadMeCodeSampleCompiles
         #endif
         log.MeWarning();
         log.MeError();
+        #if EXTENSIONS_LOGGING
+        log.MeCritical(); //Log.Assert
+        #elif SERILOG
+        log.MeFatal();    //Serilog.Assert
+        #endif
 
         log.Assert(1==2);
         log.AssertNotNull(null as string);

@@ -38,9 +38,10 @@ public static class LogException
                                                 [CallerMemberName] string action = "")
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
-        log.ErrorState(ex, TemplateStrings.exception,
-                     usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                     action);
+        if (log.IsEnabled(LogLevel.Error))
+            log.ErrorState(ex, TemplateStrings.exception,
+                         usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                         action);
         throw ex;
     }
 
@@ -56,9 +57,10 @@ public static class LogException
                                          [CallerMemberName] string action = "")
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
-        log.FatalState(ex, TemplateStrings.exception,
-                     usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                     action);
+        if (log.IsEnabled(LogLevel.Critical))
+            log.FatalState(ex, TemplateStrings.exception,
+                         usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                         action);
         throw ex;
     }
     
@@ -75,14 +77,16 @@ public static class LogException
     {
         ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
                                                  $"because Exception in {action}");
-        log.FatalState(ex, TemplateStrings.exception,
-                     usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                     action);
+        if (log.IsEnabled(LogLevel.Critical))
+            log.FatalState(ex, TemplateStrings.exception,
+                         usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                         action);
         Environment.Exit(exitCode);
     }
     #elif SERILOG
 
     /// <summary>Log <paramref name="ex"/> at Fatal, then throw it.</summary>
+    [DoesNotReturn]
     public static void FatalThenThrow(this ILogger log,
                                       Exception? ex,
                                       object? usefulState = null,
@@ -91,9 +95,10 @@ public static class LogException
                                       [CallerMemberName] string action = "")
     {
         ex ??= new ApplicationException(message: $"Exception in {action}");
-        log.FatalState(ex, TemplateStrings.exception,
-                  usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
-                  action);
+        if (log.IsEnabled(LogLevel.Fatal))
+            log.FatalState(ex, TemplateStrings.exception,
+                      usefulState, LogAssert.StateLabelIfHelpful(action,label,usefulState),
+                      action);
         throw ex;
     }
 
@@ -110,9 +115,10 @@ public static class LogException
     {
         ex ??= new ApplicationException(message: $"Terminating process with exit code {exitCode} " +
                                                  $"because Exception in {action}");
-        log.FatalState(ex, TemplateStrings.exception,
-                     usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
-                     action);
+        if (log.IsEnabled(LogLevel.Fatal))
+            log.FatalState(ex, TemplateStrings.exception,
+                         usefulState, LogAssert.StateLabelIfHelpful(action, label, usefulState),
+                         action);
         Environment.Exit(exitCode);
     }
     #endif
@@ -191,7 +197,7 @@ public static class LogException
     /// Compiler generated: the expression being tested.
     /// </param>
     public static bool ExceptionAndThrowIf(this ILogger log,
-                                           bool condition,
+                                           [DoesNotReturnIf(true)] bool condition,
                                            Exception? ex,
                                            object? usefulState = null,
                                            [CallerArgumentExpression("usefulState")]

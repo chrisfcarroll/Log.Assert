@@ -1,7 +1,8 @@
 <Solution>
   <Folder Name="/README/">
     <File Path=".editorconfig" />
-    <File Path="CODERS.md" />
+    <File Path="Agents.md" />
+    <File Path="HumansAndAgents.md" />
     <File Path="README.md" />
   </Folder>
   <Project Path="Log.Assert.Tests/Log.Assert.Tests.csproj" />

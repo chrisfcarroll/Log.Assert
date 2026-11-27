@@ -199,4 +199,24 @@ public class LogAssertElseThrowTests
 
         logged.Entries.ShouldNotBeEmpty();
     }
+
+    [Test]
+    public void ElseThrow_DoesNotReturnIf_NarrowsNullability()
+    {
+        string? a = "ok";
+        log.AssertElseThrow(a != null);
+        a.Length.ShouldBe(2);
+
+        string? b = "ok";
+        log.PreconditionElseThrow(b != null);
+        b.Length.ShouldBe(2);
+
+        string? c = "ok";
+        log.PostconditionElseThrow(c != null);
+        c.Length.ShouldBe(2);
+
+        string? d = "ok";
+        log.ExceptionAndThrowIf(d is null, new InvalidOperationException());
+        d.Length.ShouldBe(2);
+    }
 }

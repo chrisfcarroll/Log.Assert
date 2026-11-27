@@ -9,6 +9,15 @@ namespace System.Diagnostics.CodeAnalysis
     [AttributeUsage(AttributeTargets.Method, Inherited = false)]
     sealed class DoesNotReturnAttribute : Attribute { }
 
+    [AttributeUsage(AttributeTargets.Parameter, Inherited = false)]
+    sealed class DoesNotReturnIfAttribute : Attribute
+    {
+        public DoesNotReturnIfAttribute(bool parameterValue)
+            => ParameterValue = parameterValue;
+
+        public bool ParameterValue { get; }
+    }
+
     [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.Property | AttributeTargets.ReturnValue,
         AllowMultiple = true, Inherited = false)]
     sealed class NotNullIfNotNullAttribute : Attribute

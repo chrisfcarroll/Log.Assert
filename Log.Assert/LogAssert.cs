@@ -44,9 +44,10 @@ public static partial class LogAssert
                               [CallerMemberName] string action = "")
     {
         if (assertion) return true;
-        log.ErrorState(TemplateStrings.assertionFailed,
-                     usefulState, StateLabelIfHelpful(action, label, usefulState),
-                     action, assertionExpression);
+        if (log.IsEnabled(LogLevel.Error))
+            log.ErrorState(TemplateStrings.assertionFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, assertionExpression);
         return false;
     }
 
@@ -72,7 +73,7 @@ public static partial class LogAssert
                                      string? subject = null,
                                      [CallerMemberName] string action = "")
     {
-        if (it is null)
+        if (it is null && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.assertionNotNullFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),
@@ -117,9 +118,10 @@ public static partial class LogAssert
                                     [CallerMemberName] string action = "")
     {
         if (preCondition) return true;
-        log.ErrorState(TemplateStrings.preconditionFailed,
-                     usefulState, StateLabelIfHelpful(action, label, usefulState),
-                     action, assertionExpression);
+        if (log.IsEnabled(LogLevel.Error))
+            log.ErrorState(TemplateStrings.preconditionFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, assertionExpression);
         return false;
     }
 
@@ -144,7 +146,7 @@ public static partial class LogAssert
                                             string? subject = null,
                                             [CallerMemberName] string action = "")
     {
-        if (it is null)
+        if (it is null && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.preconditionNotNullFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),
@@ -188,9 +190,10 @@ public static partial class LogAssert
                                      [CallerMemberName] string action = "")
     {
         if (postCondition) return true;
-        log.ErrorState(TemplateStrings.postconditionFailed,
-                     usefulState, StateLabelIfHelpful(action, label, usefulState),
-                     action, assertionExpression);
+        if (log.IsEnabled(LogLevel.Error))
+            log.ErrorState(TemplateStrings.postconditionFailed,
+                         usefulState, StateLabelIfHelpful(action, label, usefulState),
+                         action, assertionExpression);
         return false;
     }
 
@@ -215,7 +218,7 @@ public static partial class LogAssert
                                         string? subject = null,
                                         [CallerMemberName] string action = "")
     {
-        if (it is null)
+        if (it is null && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.postconditionNotNullFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),

@@ -50,6 +50,12 @@ namespace Serilog.Assert;
 /// <term>Condition</term><description>The literal code of the boolean condition being tested</description>
 /// </item>
 /// </list>
+/// <b>Debug, Trace, and Verbose methods</b>
+/// <list type="table">
+/// <item>
+/// <term>Line</term><description>The caller source line number.</description>
+/// </item>
+/// </list>
 /// </summary>
 public static class TemplateStrings
 {
@@ -136,7 +142,8 @@ public static class TemplateStrings
     }
 
     /// <summary>
-    /// <p>Used by <see cref="LogMe.Me"/>.</p>
+    /// <p>Used by <see cref="LogMe.Me"/>, <see cref="LogMe.MeWarning"/>, <see cref="LogMe.MeError"/>,
+    /// <c>MeCritical()</c>/<c>MeFatal()</c>.</p>
     /// <p>Default: <c>{Action}({Label}{State})</c> — expects 3 properties.</p>
     /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
     /// </summary>
@@ -151,7 +158,8 @@ public static class TemplateStrings
 
     /// <summary>
     /// <p>Used by <see cref="LogException.Exception"/>, <see cref="LogException.ExceptionAndThrow"/>,
-    /// <c>MeCriticalExceptionThenExitProcessWithCode()</c>, <c>MeFatalExceptionThenExitProcessWithCode()</c>.</p>
+    /// <c>CriticalThenThrow()</c>/<c>FatalThenThrow()</c>,
+    /// <c>CriticalExceptionThenExitProcessWithCode()</c>/<c>FatalExceptionThenExitProcessWithCode()</c>.</p>
     /// <p>Default: <c>{Action}({Label}{State})</c> — expects 3 properties.</p>
     /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
     /// </summary>

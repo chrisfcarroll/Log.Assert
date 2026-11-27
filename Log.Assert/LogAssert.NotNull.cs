@@ -23,7 +23,7 @@ public static partial class LogAssert
                                            [CallerMemberName] string action = "")
     {
         var fail = it is null;
-        if (fail)
+        if (fail && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.assertionNotNullFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),
@@ -49,7 +49,7 @@ public static partial class LogAssert
                                               [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrEmpty(it);
-        if (fail)
+        if (fail && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.assertionNotNullOrEmptyFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),
@@ -75,7 +75,7 @@ public static partial class LogAssert
                                                        [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrWhiteSpace(it);
-        if (fail)
+        if (fail && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.assertionNotNullOrWhitespaceFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),
@@ -101,7 +101,7 @@ public static partial class LogAssert
                                                   [CallerMemberName] string action = "")
     {
         var fail = it is null;
-        if (fail)
+        if (fail && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.preconditionNotNullFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),
@@ -127,7 +127,7 @@ public static partial class LogAssert
                                                         [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrEmpty(it);
-        if (fail)
+        if (fail && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.preconditionNotNullOrEmptyFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),
@@ -153,7 +153,7 @@ public static partial class LogAssert
                                                              [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrWhiteSpace(it);
-        if (fail)
+        if (fail && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.preconditionNotNullOrWhitespaceFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),
@@ -179,7 +179,7 @@ public static partial class LogAssert
                                                    [CallerMemberName] string action = "")
     {
         var fail = it is null;
-        if (fail)
+        if (fail && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.postconditionNotNullFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),
@@ -205,7 +205,7 @@ public static partial class LogAssert
                                                          [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrEmpty(it);
-        if (fail)
+        if (fail && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.postconditionNotNullOrEmptyFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),
@@ -231,7 +231,7 @@ public static partial class LogAssert
                                                               [CallerMemberName] string action = "")
     {
         var fail = string.IsNullOrWhiteSpace(it);
-        if (fail)
+        if (fail && log.IsEnabled(LogLevel.Error))
         {
             log.ErrorState(TemplateStrings.postconditionNotNullOrWhitespaceFailed,
                          usefulState, StateLabelIfHelpful(action, label, usefulState),

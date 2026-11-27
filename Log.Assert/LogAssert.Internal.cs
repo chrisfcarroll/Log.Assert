@@ -23,29 +23,21 @@ public static partial class LogAssert
     internal static string StateLabelIfHelpful(string action,
                                                string? label,
                                                object? subject = null)
-        => (label is null or ""
-            || label.Trim('"') == action
-            || label.EndsWith(".ForLogging()")
-            || (subject is string s && label.Trim('"') == s)
-            )
-                ? ""
-                : label.Trim('"') + "=";
-
-    /// <summary>
-    ///
-    /// </summary>
-    /// <param name="message"></param>
-    /// <param name="args"></param>
-    /// <returns>
-    /// Messsage and args concatenated with comma, not actually formatted.
-    /// </returns>
-    internal static string PoorFormat(string message, object?[] args)
     {
-        return args == null || args.Length==0
-            ? message ?? ""
-            : $"{message} args={string.Join(separator: ",", values: args.Select(a => a?.ToString()))}";
+        if (label is null or "" || label.EndsWith(".ForLogging()"))
+            return "";
+
+        var trimmed = UnwrapLiteralQuotes(label);
+        if (trimmed == action || (subject is string s && trimmed == s))
+            return "";
+
+        return trimmed + "=";
     }
 
-    internal const string MessageThrew = "EnsureElseLogAndThrow threw during evaluation. {args}";
-    internal const string MessageWasFalse = "EnsureElseLogAndThrow was false. {args}";
+    static string UnwrapLiteralQuotes(string label)
+    {
+        if (label.Length >= 3 && label.StartsWith("@\"") && label.EndsWith("\""))
+            return label.Substring(2, label.Length - 3).Replace("\"\"", "\"");
+        return label.Trim('"');
+    }
 }

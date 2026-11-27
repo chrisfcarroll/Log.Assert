@@ -43,6 +43,15 @@ public class BoolStringTests
         bws.AsBool.ShouldBeFalse();
     }
 
+    [Test]
+    public void ImplicitToString_ReturnsAsString()
+    {
+        var bws = new BoolString(true, "hello");
+        string s = bws;
+
+        s.ShouldBe("hello");
+    }
+
     // ── ToString ─────────────────────────────────────────────────────────
 
     [Test]

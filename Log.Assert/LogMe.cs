@@ -92,4 +92,30 @@ public static class LogMe
                label,
                LogLevel.Error,
                action);
+
+#if EXTENSIONS_LOGGING
+    /// <summary>Log the current member name at Critical.</summary>
+    public static void MeCritical(this ILogger log,
+                                      object? usefulState = null,
+                                      [CallerArgumentExpression("usefulState")]
+                                      string? label = null,
+                                      [CallerMemberName] string action = "")
+        => Me(log,
+               usefulState,
+               label,
+               LogLevel.Critical,
+               action);
+#elif SERILOG
+    /// <summary>Log the current member name at Fatal.</summary>
+    public static void MeFatal(this ILogger log,
+                                   object? usefulState = null,
+                                   [CallerArgumentExpression("usefulState")]
+                                   string? label = null,
+                                   [CallerMemberName] string action = "")
+        => Me(log,
+               usefulState,
+               label,
+               LogLevel.Fatal,
+               action);
+#endif
 }
