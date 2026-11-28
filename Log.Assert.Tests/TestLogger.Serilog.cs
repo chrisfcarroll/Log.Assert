@@ -1,3 +1,4 @@
+using Serilog.Assert.Formatting;
 using Serilog.Core;
 using Serilog.Events;
 

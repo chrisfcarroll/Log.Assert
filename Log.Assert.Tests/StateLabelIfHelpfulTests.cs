@@ -66,4 +66,16 @@ public class StateLabelIfHelpfulTests
     {
         LogAssert.StateLabelIfHelpful("action", "@\"myLabel\"", "different").ShouldBe("myLabel=");
     }
+
+    [Test]
+    public void ReturnsEmpty_WhenRawStringLiteralMatchesValue()
+    {
+        LogAssert.StateLabelIfHelpful("action", "\"\"\"Comment\"\"\"", "Comment").ShouldBe("");
+    }
+
+    [Test]
+    public void ReturnsLabel_WhenUnquotedVariableNameMatchesStringValue()
+    {
+        LogAssert.StateLabelIfHelpful("action", "status", "status").ShouldBe("status=");
+    }
 }

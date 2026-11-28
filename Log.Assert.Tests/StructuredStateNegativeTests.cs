@@ -88,7 +88,7 @@ public class StructuredStateNegativeTests
         disabled.AssertNotNull((object?)null, probe);
         disabled.AssertNotNull((string?)null, probe);
         Should.Throw<AssertionFailedException>(() => disabled.AssertElseThrow(false, probe));
-        Should.Throw<InvalidOperationException>(() => disabled.ExceptionAndThrow(new InvalidOperationException("x"), probe));
+        Should.Throw<InvalidOperationException>(() => disabled.ExceptionThenThrow(new InvalidOperationException("x"), probe));
 
         probe.CallCount.ShouldBe(0);
     }

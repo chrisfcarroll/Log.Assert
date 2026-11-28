@@ -17,371 +17,276 @@ public class LogAssertNotNullTests
         log = logged.Log;
     }
 
-    // ── AssertNotNull (string → BoolString) ──────────────────────────────
+    // ── AssertNotNull (reference / string / struct + out) ────────────────
 
     [Test]
-    public void AssertNotNull_String_WhenValid_ReturnsTrueAndDoesNotLog()
+    public void AssertNotNull_Reference_WhenValid_NarrowsNullabilityAndDoesNotLog()
     {
-        var result = log.AssertNotNull("hello");
+        string? s = "hello";
+        if (log.AssertNotNull(s))
+            s.Length.ShouldBe(5);
+        else
+            NUnit.Framework.Assert.Fail("Expected non-null");
 
-        result.AsBool.ShouldBeTrue();
-        result.AsString.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
-    public void AssertNotNull_String_WhenNull_ReturnsFalseAndLogs()
+    public void AssertNotNull_Reference_WhenNull_ReturnsFalseAndLogs()
     {
         string? value = null;
-        var result = log.AssertNotNull(value);
+        log.AssertNotNull(value).ShouldBeFalse();
 
-        result.AsBool.ShouldBeFalse();
         logged.Entries.ShouldHaveCount(1);
         logged.Last.Level.ShouldBe(LogLevel.Error);
         logged.Last.Message.ShouldContain("Assertion Not Null Failed");
     }
 
-    // ── PreconditionNotNull (string → BoolString) ─────────────────────
-
     [Test]
-    public void PreconditionNotNull_String_WhenValid_ReturnsTrueAndDoesNotLog()
+    public void AssertNotNull_Out_Reference_BindsNonNullValue()
     {
-        var result = log.PreconditionNotNull("hello");
+        static string? GetValue() => "hello";
 
-        result.AsBool.ShouldBeTrue();
-        result.AsString.ShouldBe("hello");
+        if (log.AssertNotNull(GetValue(), out var bound))
+            bound.Length.ShouldBe(5);
+        else
+            NUnit.Framework.Assert.Fail("Expected non-null");
+
         logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
-    public void PreconditionNotNull_String_WhenNull_ReturnsFalseAndLogs()
+    public void AssertNotNull_Out_Reference_WhenNull_LogsAndReturnsFalse()
     {
-        string? value = null;
-        var result = log.PreconditionNotNull(value);
+        static string? GetValue() => null;
 
-        result.AsBool.ShouldBeFalse();
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
+        log.AssertNotNull(GetValue(), out var bound).ShouldBeFalse();
+        bound.ShouldBeNull();
+        logged.Last.Message.ShouldContain("Assertion Not Null Failed");
+    }
+
+    [Test]
+    public void AssertNotNull_NullableStruct_UnwrapsValueWithOut()
+    {
+        int? maybe = 42;
+        log.AssertNotNull(maybe).ShouldBeTrue();
+
+        if (log.AssertNotNull(maybe, out var unwrapped))
+        {
+            // Compile-time type of `unwrapped` is `int`, not `int?`
+            int typed = unwrapped;
+            typed.ShouldBe(42);
+        }
+        else
+            NUnit.Framework.Assert.Fail("Expected value");
+
+        logged.Entries.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void AssertNotNull_NullableStruct_WhenNull_LogsAndReturnsFalse()
+    {
+        int? maybe = null;
+        log.AssertNotNull(maybe).ShouldBeFalse();
+        log.AssertNotNull(maybe, out var unwrapped).ShouldBeFalse();
+
+        unwrapped.ShouldBe(0);
+        logged.Entries.ShouldHaveCount(2);
+        logged.Last.Message.ShouldContain("Assertion Not Null Failed");
+    }
+
+    // ── PreconditionNotNull ──────────────────────────────────────────────
+
+    [Test]
+    public void PreconditionNotNull_Reference_AndOut_AndStruct()
+    {
+        string? s = "hello";
+        log.PreconditionNotNull(s).ShouldBeTrue();
+        log.PreconditionNotNull(s, out var bound).ShouldBeTrue();
+        bound!.ShouldBe("hello");
+
+        Guid? id = Guid.NewGuid();
+        log.PreconditionNotNull(id, out var unwrapped).ShouldBeTrue();
+        unwrapped.ShouldBe(id.Value);
+        logged.Entries.ShouldBeEmpty();
+
+        string? missing = null;
+        log.PreconditionNotNull(missing).ShouldBeFalse();
         logged.Last.Message.ShouldContain("Precondition Not Null Failed");
+
+        int? missingInt = null;
+        log.PreconditionNotNull(missingInt, out var n).ShouldBeFalse();
+        n.ShouldBe(0);
+        logged.Entries.ShouldHaveCount(2);
     }
 
-    // ── PostconditionNotNull (string → BoolString) ────────────────────
+    // ── PostconditionNotNull ─────────────────────────────────────────────
 
     [Test]
-    public void PostconditionNotNull_String_WhenValid_ReturnsTrueAndDoesNotLog()
+    public void PostconditionNotNull_Reference_AndOut_AndStruct()
     {
-        var result = log.PostconditionNotNull("hello");
+        string? s = "hello";
+        log.PostconditionNotNull(s).ShouldBeTrue();
+        log.PostconditionNotNull(s, out var bound).ShouldBeTrue();
+        bound!.ShouldBe("hello");
 
-        result.AsBool.ShouldBeTrue();
-        result.AsString.ShouldBe("hello");
+        int? count = 7;
+        log.PostconditionNotNull(count, out var unwrapped).ShouldBeTrue();
+        unwrapped.ShouldBe(7);
         logged.Entries.ShouldBeEmpty();
-    }
 
-    [Test]
-    public void PostconditionNotNull_String_WhenNull_ReturnsFalseAndLogs()
-    {
-        string? value = null;
-        var result = log.PostconditionNotNull(value);
-
-        result.AsBool.ShouldBeFalse();
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
+        string? missing = null;
+        log.PostconditionNotNull(missing).ShouldBeFalse();
         logged.Last.Message.ShouldContain("Postcondition Not Null Failed");
+
+        int? missingInt = null;
+        log.PostconditionNotNull(missingInt, out var n).ShouldBeFalse();
+        n.ShouldBe(0);
+        logged.Entries.ShouldHaveCount(2);
     }
 
-    // ── AssertNotNullOrEmpty ────────────────────────────────────────────
+    // ── AssertNotNullOrEmpty ─────────────────────────────────────────────
 
     [Test]
-    public void AssertNotNullOrEmpty_WhenValid_ReturnsTrueAndDoesNotLog()
+    public void AssertNotNullOrEmpty_WhenValid_ReturnsTrueAndBindsOut()
     {
-        var result = log.AssertNotNullOrEmpty("hello");
+        log.AssertNotNullOrEmpty("hello").ShouldBeTrue();
+        if (log.AssertNotNullOrEmpty("hello", out var s))
+            s.Length.ShouldBe(5);
+        else
+            NUnit.Framework.Assert.Fail("Expected valid");
 
-        result.AsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
-    public void AssertNotNullOrEmpty_WhenNull_ReturnsFalse()
+    public void AssertNotNullOrEmpty_WhenNullOrEmpty_ReturnsFalseAndLogs()
     {
         string? value = null;
-        var result = log.AssertNotNullOrEmpty(value);
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void AssertNotNullOrEmpty_WhenEmpty_ReturnsFalse()
-    {
-        var result = log.AssertNotNullOrEmpty("");
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void AssertNotNullOrEmpty_WhenNull_LogsError()
-    {
-        string? value = null;
-        log.AssertNotNullOrEmpty(value);
-
-        logged.Entries.ShouldHaveCount(1);
+        log.AssertNotNullOrEmpty(value).ShouldBeFalse();
         logged.Last.Level.ShouldBe(LogLevel.Error);
         logged.Last.Message.ShouldContain("Assertion Not Null Or Empty Failed");
+
+        log.AssertNotNullOrEmpty("", out var bound).ShouldBeFalse();
+        bound.ShouldBe("");
+        logged.Entries.ShouldHaveCount(2);
     }
 
-    [Test]
-    public void AssertNotNullOrEmpty_WhenEmpty_LogsError()
-    {
-        log.AssertNotNullOrEmpty("");
-
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
-    }
-
-    // ── AssertNotNullOrWhitespace ───────────────────────────────────────
+    // ── AssertNotNullOrWhitespace ────────────────────────────────────────
 
     [Test]
-    public void AssertNotNullOrWhitespace_WhenValid_ReturnsTrueAndDoesNotLog()
+    public void AssertNotNullOrWhitespace_WhenValid_ReturnsTrueAndBindsOut()
     {
-        var result = log.AssertNotNullOrWhitespace("hello");
+        log.AssertNotNullOrWhitespace("hello").ShouldBeTrue();
+        if (log.AssertNotNullOrWhitespace("hello", out var s))
+            s.Length.ShouldBe(5);
+        else
+            NUnit.Framework.Assert.Fail("Expected valid");
 
-        result.AsBool.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
-    public void AssertNotNullOrWhitespace_WhenNull_ReturnsFalse()
+    public void AssertNotNullOrWhitespace_WhenNullEmptyOrWhitespace_ReturnsFalseAndLogs()
     {
         string? value = null;
-        var result = log.AssertNotNullOrWhitespace(value);
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void AssertNotNullOrWhitespace_WhenWhitespace_ReturnsFalse()
-    {
-        var result = log.AssertNotNullOrWhitespace("   ");
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void AssertNotNullOrWhitespace_WhenNull_LogsError()
-    {
-        string? value = null;
-        log.AssertNotNullOrWhitespace(value);
-
-        logged.Entries.ShouldHaveCount(1);
+        log.AssertNotNullOrWhitespace(value).ShouldBeFalse();
         logged.Last.Level.ShouldBe(LogLevel.Error);
         logged.Last.Message.ShouldContain("Assertion Not Null Or Whitespace Failed");
+
+        log.AssertNotNullOrWhitespace("").ShouldBeFalse();
+        log.AssertNotNullOrWhitespace("   ", out var bound).ShouldBeFalse();
+        bound.ShouldBe("   ");
+        logged.Entries.ShouldHaveCount(3);
     }
 
-    [Test]
-    public void AssertNotNullOrWhitespace_WhenWhitespace_LogsError()
-    {
-        log.AssertNotNullOrWhitespace("   ");
-
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
-    }
+    // ── PreconditionNotNullOrEmpty / PreconditionNotNullOrWhitespace ─────
 
     [Test]
-    public void AssertNotNullOrWhitespace_WhenEmpty_LogsError()
+    public void PreconditionNotNullOrEmpty_ValidNullAndEmpty()
     {
-        log.AssertNotNullOrWhitespace("");
-
-        logged.Entries.ShouldHaveCount(1);
-    }
-
-    // ── PreconditionNotNullOrEmpty ──────────────────────────────────────
-
-    [Test]
-    public void PreconditionNotNullOrEmpty_WhenValid_ReturnsTrueAndDoesNotLog()
-    {
-        var result = log.PreconditionNotNullOrEmpty("hello");
-
-        result.AsBool.ShouldBeTrue();
+        log.PreconditionNotNullOrEmpty("hello").ShouldBeTrue();
+        log.PreconditionNotNullOrEmpty("hello", out var bound).ShouldBeTrue();
+        bound!.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
-    }
 
-    [Test]
-    public void PreconditionNotNullOrEmpty_WhenNull_ReturnsFalse()
-    {
         string? value = null;
-        var result = log.PreconditionNotNullOrEmpty(value);
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void PreconditionNotNullOrEmpty_WhenEmpty_ReturnsFalse()
-    {
-        var result = log.PreconditionNotNullOrEmpty("");
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void PreconditionNotNullOrEmpty_WhenNull_LogsError()
-    {
-        string? value = null;
-        log.PreconditionNotNullOrEmpty(value);
-
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
+        log.PreconditionNotNullOrEmpty(value).ShouldBeFalse();
         logged.Last.Message.ShouldContain("Precondition Not Null Or Empty Failed");
+
+        log.PreconditionNotNullOrEmpty("", out var empty).ShouldBeFalse();
+        empty.ShouldBe("");
+        logged.Entries.ShouldHaveCount(2);
     }
 
     [Test]
-    public void PreconditionNotNullOrEmpty_WhenEmpty_LogsError()
+    public void PreconditionNotNullOrWhitespace_ValidNullAndWhitespace()
     {
-        log.PreconditionNotNullOrEmpty("");
-
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
-    }
-
-    // ── PreconditionNotNullOrWhitespace ─────────────────────────────────
-
-    [Test]
-    public void PreconditionNotNullOrWhitespace_WhenValid_ReturnsTrueAndDoesNotLog()
-    {
-        var result = log.PreconditionNotNullOrWhitespace("hello");
-
-        result.AsBool.ShouldBeTrue();
+        log.PreconditionNotNullOrWhitespace("hello").ShouldBeTrue();
+        log.PreconditionNotNullOrWhitespace("hello", out var bound).ShouldBeTrue();
+        bound!.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
-    }
 
-    [Test]
-    public void PreconditionNotNullOrWhitespace_WhenNull_ReturnsFalse()
-    {
         string? value = null;
-        var result = log.PreconditionNotNullOrWhitespace(value);
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void PreconditionNotNullOrWhitespace_WhenWhitespace_ReturnsFalse()
-    {
-        var result = log.PreconditionNotNullOrWhitespace("   ");
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void PreconditionNotNullOrWhitespace_WhenNull_LogsError()
-    {
-        string? value = null;
-        log.PreconditionNotNullOrWhitespace(value);
-
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
+        log.PreconditionNotNullOrWhitespace(value).ShouldBeFalse();
         logged.Last.Message.ShouldContain("Precondition Not Null Or Whitespace Failed");
+
+        log.PreconditionNotNullOrWhitespace("   ", out var ws).ShouldBeFalse();
+        ws.ShouldBe("   ");
+        logged.Entries.ShouldHaveCount(2);
     }
 
-    [Test]
-    public void PreconditionNotNullOrWhitespace_WhenWhitespace_LogsError()
-    {
-        log.PreconditionNotNullOrWhitespace("   ");
-
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
-    }
-
-    // ── PostconditionNotNullOrEmpty ─────────────────────────────────────
+    // ── PostconditionNotNullOrEmpty / PostconditionNotNullOrWhitespace ───
 
     [Test]
-    public void PostconditionNotNullOrEmpty_WhenValid_ReturnsTrueAndDoesNotLog()
+    public void PostconditionNotNullOrEmpty_ValidNullAndEmpty()
     {
-        var result = log.PostconditionNotNullOrEmpty("hello");
-
-        result.AsBool.ShouldBeTrue();
+        log.PostconditionNotNullOrEmpty("hello").ShouldBeTrue();
+        log.PostconditionNotNullOrEmpty("hello", out var bound).ShouldBeTrue();
+        bound!.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
-    }
 
-    [Test]
-    public void PostconditionNotNullOrEmpty_WhenNull_ReturnsFalse()
-    {
         string? value = null;
-        var result = log.PostconditionNotNullOrEmpty(value);
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void PostconditionNotNullOrEmpty_WhenEmpty_ReturnsFalse()
-    {
-        var result = log.PostconditionNotNullOrEmpty("");
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void PostconditionNotNullOrEmpty_WhenNull_LogsError()
-    {
-        string? value = null;
-        log.PostconditionNotNullOrEmpty(value);
-
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
+        log.PostconditionNotNullOrEmpty(value).ShouldBeFalse();
         logged.Last.Message.ShouldContain("Postcondition Not Null Or Empty Failed");
+
+        log.PostconditionNotNullOrEmpty("", out var empty).ShouldBeFalse();
+        empty.ShouldBe("");
+        logged.Entries.ShouldHaveCount(2);
     }
 
     [Test]
-    public void PostconditionNotNullOrEmpty_WhenEmpty_LogsError()
+    public void PostconditionNotNullOrWhitespace_ValidNullAndWhitespace()
     {
-        log.PostconditionNotNullOrEmpty("");
-
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
-    }
-
-    // ── PostconditionNotNullOrWhitespace ────────────────────────────────
-
-    [Test]
-    public void PostconditionNotNullOrWhitespace_WhenValid_ReturnsTrueAndDoesNotLog()
-    {
-        var result = log.PostconditionNotNullOrWhitespace("hello");
-
-        result.AsBool.ShouldBeTrue();
+        log.PostconditionNotNullOrWhitespace("hello").ShouldBeTrue();
+        log.PostconditionNotNullOrWhitespace("hello", out var bound).ShouldBeTrue();
+        bound!.ShouldBe("hello");
         logged.Entries.ShouldBeEmpty();
-    }
 
-    [Test]
-    public void PostconditionNotNullOrWhitespace_WhenNull_ReturnsFalse()
-    {
         string? value = null;
-        var result = log.PostconditionNotNullOrWhitespace(value);
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void PostconditionNotNullOrWhitespace_WhenWhitespace_ReturnsFalse()
-    {
-        var result = log.PostconditionNotNullOrWhitespace("   ");
-
-        result.AsBool.ShouldBeFalse();
-    }
-
-    [Test]
-    public void PostconditionNotNullOrWhitespace_WhenNull_LogsError()
-    {
-        string? value = null;
-        log.PostconditionNotNullOrWhitespace(value);
-
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
+        log.PostconditionNotNullOrWhitespace(value).ShouldBeFalse();
         logged.Last.Message.ShouldContain("Postcondition Not Null Or Whitespace Failed");
+
+        log.PostconditionNotNullOrWhitespace("   ", out var ws).ShouldBeFalse();
+        ws.ShouldBe("   ");
+        logged.Entries.ShouldHaveCount(2);
     }
 
+#if NET6_0_OR_GREATER
     [Test]
-    public void PostconditionNotNullOrWhitespace_WhenWhitespace_LogsError()
+    public void AssertNotNull_NullableStructWithOutAndValueTupleState_DoesNotAllocateOnPass()
     {
-        log.PostconditionNotNullOrWhitespace("   ");
+        int? val = 99;
+        log.AssertNotNull(val, out _, (1, "a"));
 
-        logged.Entries.ShouldHaveCount(1);
-        logged.Last.Level.ShouldBe(LogLevel.Error);
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        log.AssertNotNull(val, out var unwrapped, (1, "a"));
+        log.PreconditionNotNull(val, out _, (1, "a"));
+        log.PostconditionNotNull(val, out _, (1, "a"));
+        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+        unwrapped.ShouldBe(99);
+        allocated.ShouldBe(0L);
     }
+#endif
 }

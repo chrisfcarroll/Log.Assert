@@ -17,15 +17,68 @@ public class LogIfNotTests
         log = logged.Log;
     }
 
-    [Test]
-    public void IfNot_WhenFalse_LogsAndReturnsFalse()
+    [TearDown]
+    public void RestorePackageDefaults()
     {
-        var result = log.IfNot(false, "some state");
+#if EXTENSIONS_LOGGING
+        TemplateStrings.UseDefaults();
+#elif SERILOG
+        TemplateStrings.UseDefaultsHintedToDestructureState();
+#endif
+    }
+
+    [Test]
+    public void IfNot_WhenFalse_LogsNegatedConditionDistinctFromIf()
+    {
+        var orderReady = false;
+        var result = log.IfNot(orderReady, "some state");
 
         result.ShouldBeFalse();
         logged.Entries.ShouldHaveCount(1);
         logged.Last.Level.ShouldBe(LogLevel.Information);
+        logged.Last.Message.ShouldContain("!(");
+        logged.Last.Message.ShouldContain("orderReady");
         logged.Last.Message.ShouldContain("some state");
+        logged.Last.Properties!["Condition"].ShouldBe("orderReady");
+    }
+
+    [Test]
+    public void IfNot_CustomConditionalNotTemplate_DoesNotAffectIf()
+    {
+        TemplateStrings.ConditionalNot = "{Action}:NOT {Condition}:{Label}{State}";
+        var ready = false;
+
+        log.IfNot(ready);
+        log.If(!ready);
+
+        logged.Entries[0].Message.ShouldContain(":NOT ");
+        logged.Entries[0].Properties!["Condition"].ShouldBe("ready");
+        logged.Entries[1].Message.ShouldNotContain(":NOT ");
+    }
+
+    [Test]
+    public void DebugIfNot_WhenFalse_LogsNegatedConditionWithLine()
+    {
+        var ok = false;
+        log.DebugIfNot(ok, "dbg").ShouldBeFalse();
+
+        logged.Last.Level.ShouldBe(LogLevel.Debug);
+        logged.Last.Message.ShouldContain("!(");
+        logged.Last.Message.ShouldContain("ok");
+        logged.Last.Properties!.ContainsKey("Line").ShouldBeTrue();
+        logged.Last.Properties!["Condition"].ShouldBe("ok");
+    }
+
+    [Test]
+    public void DebugIfNot_CustomConditionalNotWithLineTemplate_IsUsed()
+    {
+        TemplateStrings.ConditionalNotWithLine = "{Action}@{Line}:NOT {Condition}:{Label}{State}";
+        var ok = false;
+
+        log.DebugIfNot(ok);
+
+        logged.Last.Message.ShouldContain(":NOT ");
+        logged.Last.Properties!["Condition"].ShouldBe("ok");
     }
 
     [Test]
@@ -56,14 +109,6 @@ public class LogIfNotTests
     {
         log.ErrorIfNot(false, "err").ShouldBeFalse();
         logged.Last.Level.ShouldBe(LogLevel.Error);
-    }
-
-    [Test]
-    public void DebugIfNot_WhenFalse_LogsAtDebugWithLine()
-    {
-        log.DebugIfNot(false, "dbg").ShouldBeFalse();
-        logged.Last.Level.ShouldBe(LogLevel.Debug);
-        logged.Last.Properties!.ContainsKey("Line").ShouldBeTrue();
     }
 
 #if EXTENSIONS_LOGGING

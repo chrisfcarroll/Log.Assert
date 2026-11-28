@@ -12,7 +12,7 @@ public string GoBang(string target, int guess)
     log.Assert(graphemes.LengthInTextElements > 0);
     log.Precondition(0 <= guess && guess <= graphemes.LengthInTextElements);
 
-    log.ExceptionAndThrowIf(
+    log.ExceptionThenThrowIf(
         graphemes.SubstringByTextElements(guess,1) is "💥",
         new ApplicationException("bang!"));
 
@@ -35,6 +35,7 @@ public string GoBang(string target, int guess)
 - Assertions, Pre-, and Post-Conditions log the literal failed expression if they fail.
 - log.If() methods log _nothing at all_ if the condition is false
 - log.If() methods log the literal condition expression if it is true
+- log.IfNot() methods log _nothing at all_ if the condition is true, and log `!(<condition>)` if it is false
 - All methods log optional additional information or structured properties.
  
 ## Do log.Assertions throw?
@@ -44,10 +45,14 @@ only when code is compiled in debug mode. Log.Assert strongly encourages you to 
 keep the assertions and log those failures.
 
 We also provide `ElseThrow` variants that log at Error and then throw on failure:
-- `AssertElseThrow()` throws `AssertionFailedException`
+- `AssertElseThrow()`, `AssertNotNullOrEmptyElseThrow()`, `AssertNotNullOrWhitespaceElseThrow()` throw `AssertionFailedException` (or subclass `AssertionNotNullFailedException` when a value is null)
+- `AssertNotNullElseThrow()` throws `AssertionNotNullFailedException` (subclass of `AssertionFailedException`)
 - `PreconditionElseThrow()` throws `PreconditionFailedException` (subclass of `AssertionFailedException`)
-- `PostconditionElseThrow()` throws `PostconditionFailedException` (subclass of `AssertionFailedException`)
-- `AssertNotNullElseThrow()`, `PreconditionNotNullElseThrow()`, and `PostconditionNotNullElseThrow()` throw `ArgumentNullException`
+- `PreconditionNotNullElseThrow()`, `PreconditionNotNullOrEmptyElseThrow()`, `PreconditionNotNullOrWhitespaceElseThrow()` throw `ArgumentNullException` when null, or `ArgumentException` when empty/whitespace
+- `PostconditionElseThrow()`, `PostconditionNotNullOrEmptyElseThrow()`, `PostconditionNotNullOrWhitespaceElseThrow()` throw `PostconditionFailedException` (or subclass `PostconditionNotNullFailedException` when a value is null)
+- `PostconditionNotNullElseThrow()` throws `PostconditionNotNullFailedException` (subclass of `PostconditionFailedException`)
+
+`AssertionFailedException` and its subclasses capture `Expression` (via `[CallerArgumentExpression]`) and `Value` (sanitized via `ILoggable.ForLogging()` if defined), exposing both as properties and in `Message`.
 
 ### Do I have to use pre- and post-conditions everywhere now?
 
@@ -143,14 +148,14 @@ The default template strings are stored as constants in `TemplateStrings.Default
 # All Methods
 
 All methods accept an optional additional `usefulState` parameter, and an optional label for it.
-String `NotNull` / `NotNullOrEmpty` / `NotNullOrWhitespace` assertions return a `BoolString`, which is implicitly convertible to both `bool` (whether the assertion passed) and `string` (the input value).
+Non-throwing `NotNull` / `NotNullOrEmpty` / `NotNullOrWhitespace` assertions return `bool` with `[NotNullWhen(true)]` flow analysis, and also provide `out` overloads (`if (log.AssertNotNull(GetValue(), out var value))`) including `Nullable<T>` struct unwrapping (`int?` → `int`).
 
 ```
 log.Me()
 log.MeDebug()
 log.MeTrace()    //Log.Assert
 log.MeVerbose()  //Serilog.Assert
-log.MeWarning()
+log.MeWarn()
 log.MeError()
 log.MeCritical() //Log.Assert
 log.MeFatal()    //Serilog.Assert
@@ -172,12 +177,18 @@ log.PostconditionNotNullOrWhitespace()
 
 log.AssertElseThrow()
 log.AssertNotNullElseThrow()
+log.AssertNotNullOrEmptyElseThrow()
+log.AssertNotNullOrWhitespaceElseThrow()
 
 log.PreconditionElseThrow()
 log.PreconditionNotNullElseThrow()
+log.PreconditionNotNullOrEmptyElseThrow()
+log.PreconditionNotNullOrWhitespaceElseThrow()
 
 log.PostconditionElseThrow()
 log.PostconditionNotNullElseThrow()
+log.PostconditionNotNullOrEmptyElseThrow()
+log.PostconditionNotNullOrWhitespaceElseThrow()
 
 log.If()
 log.InformationIf()
@@ -201,11 +212,11 @@ log.FatalIfNot()    //Serilog.Assert
 
 log.Exception()
 log.ExceptionIf()
-log.ExceptionAndThrow()
-log.ExceptionAndThrowIf()
-log.CriticalThenThrow()                       //Log.Assert
+log.ExceptionThenThrow()
+log.ExceptionThenThrowIf()
+log.CriticalExceptionThenThrow()              //Log.Assert
 log.CriticalExceptionThenExitProcessWithCode() //Log.Assert
-log.FatalThenThrow()                          //Serilog.Assert
+log.FatalExceptionThenThrow()                 //Serilog.Assert
 log.FatalExceptionThenExitProcessWithCode()   //Serilog.Assert
 ```
 
@@ -240,7 +251,7 @@ public class UserCredentials : ILoggable
 }
 ```
 
-For `IList<T>` / `List<T>`, `ForLoggingExtensions` also provides `list.ForLogging(maxItemsToShow)` and `list.ForLogging(projection, maxItemsToShow)` to log a count and a bounded preview of items.
+For `IList<T>` / `List<T>`, `ForLoggingExtensions` also provides `list.ForLogging(maxItemsToShow)` and `list.ForLogging(projection, maxItemsToShow)` to log a count and a bounded preview of items. If you want the fallback `ForLogging()` extension method on arbitrary types, opt in by importing `Log.Assert.Formatting` (or `Serilog.Assert.Formatting`).
 
 ### What about performance?
 
@@ -248,6 +259,8 @@ For applications where the billionths of a second it takes to compute an
 assertion success are more critical than visibility of assertion failures, then 
 you will not want to use logging assertions, you can use traditional assertions 
 instead. Almost no software falls into this category.
+
+Generic `<TState>` overloads avoid boxing value types (such as `int` or `ValueTuple`) on passing assertions and disabled log levels. On .NET 9+, lazy `Func<TState>` overloads also let you defer expensive diagnostic state construction (such as `() => new { a, b }`) until an assertion actually fails or a log level is enabled.
 
 #### Billionth of a second?
 
