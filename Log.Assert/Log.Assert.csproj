@@ -40,15 +40,16 @@
   </ItemGroup>
   
   <PropertyGroup>
-    <AssemblyVersion>0.7.0</AssemblyVersion>
-    <AssemblyFileVersion>0.7.0</AssemblyFileVersion>
-    <PackageVersion>0.7.0-pre1</PackageVersion>
+    <AssemblyVersion>0.8.0</AssemblyVersion>
+    <AssemblyFileVersion>0.8.0</AssemblyFileVersion>
+    <PackageVersion>0.8.0-pre1</PackageVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Title>log.Assert(less is "more.", "Sleeker logging and assertion-style logging for ILogger.")</Title>
     <PackageDescription>Sleeker structured logging and assertion-style logging (Me, Assert, Precondition, Postcondition, If, IfNot, Exception, and ElseThrow) for Microsoft.Extensions.Logging.ILogger, with automatic caller method and expression capture.</PackageDescription>
     <PackageReleaseNotes>
       ChangeLog
       ---------
+      0.8    Generic TState &amp; .NET 9+ lazy Func overloads; bool/out/struct NotNull with NotNullWhen; ConditionalNot templates; AssertionNotNullFailedException &amp; PostconditionNotNullFailedException with Expression/Value; opt-in Formatting namespace; MeWarn &amp; ExceptionThen* naming.
       0.7    TemplateStrings.UseDefaultsHintedToDestructureState() logs {@State}, for Serilog and NLog destructuring. Serilog.Assert uses it by default.
       0.6    ElseThrow methods now log and throw typed assertion, precondition, and postcondition failures.
       0.5    Log multiple additional named properties when given usefulState:new {...} anonymous object.
