@@ -1,3 +1,4 @@
+using Log.Assert.Formatting;
 using Microsoft.Extensions.Logging;
 
 namespace Log.Assert.Tests;

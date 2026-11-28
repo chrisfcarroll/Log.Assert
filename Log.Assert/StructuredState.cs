@@ -89,6 +89,14 @@ static class StructuredState
         log.Fatal(ex, tmpl, args);
     }
 
+#if NET9_0_OR_GREATER
+    internal static object? EvaluateState<TState>(Func<TState>? stateFactory)
+    {
+        if (stateFactory is null) return null;
+        try { return stateFactory(); } catch { return null; }
+    }
+#endif
+
     static string ExpandTemplate(
         string template, object? usefulState, string computedLabel, object?[] leadingArgs,
         out object?[] args)
@@ -130,7 +138,7 @@ static class StructuredState
     static object? ForLoggingState(object? usefulState)
     {
         if (usefulState is null) return null;
-        if (LoggableState.TryInvokeInstanceForLogging(usefulState, out var loggable)) return loggable;
+        if (Formatting.LoggableState.TryInvokeInstanceForLogging(usefulState, out var loggable)) return loggable;
 #if EXTENSIONS_LOGGING
         // MEL throws from Log() if ToString() throws, Serilog doesn't.
         if (usefulState is not string)

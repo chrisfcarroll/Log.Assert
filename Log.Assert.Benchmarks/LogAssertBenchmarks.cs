@@ -22,6 +22,14 @@ public class LogAssertBenchmarks
     public bool Assert_Pass()
         => log.Assert(true, "context");
 
+    [Benchmark(Description = "Assert(true, tuple) — pass (TState)")]
+    public bool Assert_Pass_ValueTuple()
+        => log.Assert(true, (42, "context"));
+
+    [Benchmark(Description = "Assert(true, Func) — pass (lazy)")]
+    public bool Assert_Pass_LazyFunc()
+        => log.Assert(true, static () => new { UserId = 42, OrderId = "ABC" });
+
     [Benchmark(Description = "Bare if(!true) — pass")]
     public bool Bare_Assert_Pass()
     {

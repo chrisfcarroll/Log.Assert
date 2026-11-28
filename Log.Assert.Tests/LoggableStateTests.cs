@@ -1,6 +1,8 @@
 #if EXTENSIONS_LOGGING
+using Log.Assert.Formatting;
 namespace Log.Assert.Tests;
 #elif SERILOG
+using Serilog.Assert.Formatting;
 namespace Serilog.Assert.Tests;
 #endif
 
