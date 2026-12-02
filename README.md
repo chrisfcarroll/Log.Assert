@@ -21,7 +21,7 @@ public string LogALotBang(string target, int guess)
    
     log.DebugIf(remainder.Length == 0,"TBC:is this permitted?");
     log.If(graphemes.LengthInTextElements > 0,
-              usefulState: (target,guess,graphemes.LengthInTextElements),
+              (target,guess,graphemes.LengthInTextElements),
               label: "Remaining after Removal");
 
     log.PreconditionNotNull(target);
