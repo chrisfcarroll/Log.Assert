@@ -4,7 +4,7 @@
 
 ```csharp
 // A rather verbose example
-public string GoBang(string target, int guess)
+public string LogALotBang(string target, int guess)
 {
     log.Me();
     log.PreconditionNotNull(target);
