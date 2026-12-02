@@ -1,6 +1,6 @@
 ## `log.Assert( less is "More." )`
 
-Log.Assert and Serilog.Assert add both sleeker logging and assertion-style logging to ILogger.
+[Log.Assert](https://www.nuget.org/packages/Log.Assert) and [Serilog.Assert](https://www.nuget.org/packages/Serilog.Assert) add both sleeker logging and assertion-style logging to ILogger.
 
 ```csharp
 public string GoBang(string target, int guess)
