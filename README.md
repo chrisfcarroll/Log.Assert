@@ -1,6 +1,6 @@
 ## `log.Assert( less is "More." )`
 
-[Log.Assert](https://www.nuget.org/packages/Log.Assert) and [Serilog.Assert](https://www.nuget.org/packages/Serilog.Assert) add both sleeker logging and assertion-style logging to ILogger.
+[Log.Assert](https://www.nuget.org/packages/Log.Assert) and [Serilog.Assert](https://www.nuget.org/packages/Serilog.Assert) add both _sleeker_ logging and _assertion-style_ logging to ILogger.
 
 ```csharp
 public string GoBang(string target, int guess)
@@ -141,8 +141,8 @@ All methods accept an optional additonal `usefulState` parameter, and an optiona
 ```
 log.Me()
 log.MeDebug()
-log.MeTrace()   //Log.Assert
-log.MeVerbose() //Serilog.Assert
+log.MeTrace()   //in Log.Assert
+log.MeVerbose() //in Serilog.Assert
 log.MeWarning()
 log.MeError()
 
@@ -161,43 +161,42 @@ log.PostconditionNotNull()
 log.PostconditionNotNullOrEmpty()
 log.PostconditionNotNullOrWhitespace()
 
-log.AssertElseThrow()
-log.AssertNotNullElseThrow()
-
-log.PreconditionElseThrow()
-log.PreconditionNotNullElseThrow()
-
-log.PostconditionElseThrow()
-log.PostconditionNotNullElseThrow()
-
 log.If()
 log.InformationIf()
 log.DebugIf()
-log.TraceIf()   //Log.Assert
-log.VerboseIf() //Serilog.Assert
+log.TraceIf()   //in Log.Assert
+log.VerboseIf() //in Serilog.Assert
 log.WarnIf()
 log.ErrorIf()
-log.CriticalIf() //Log.Assert
-log.FatalIf()    //Serilog.Assert
+log.CriticalIf() //in Log.Assert
+log.FatalIf()    //in Serilog.Assert
 
 log.IfNot()
 log.InformationIfNot()
 log.DebugIfNot()
-log.TraceIfNot()    //Log.Assert
-log.VerboseIfNot()  //Serilog.Assert
+log.TraceIfNot()    //in Log.Assert
+log.VerboseIfNot()  //in Serilog.Assert
 log.WarnIfNot()
 log.ErrorIfNot()
-log.CriticalIfNot() //Log.Assert
-log.FatalIfNot()    //Serilog.Assert
+log.CriticalIfNot() //in Log.Assert
+log.FatalIfNot()    //in Serilog.Assert
 
 log.Exception()
 log.ExceptionIf()
+
+log.AssertElseThrow()
+log.AssertNotNullElseThrow()
+log.PreconditionElseThrow()
+log.PreconditionNotNullElseThrow()
+log.PostconditionElseThrow()
+log.PostconditionNotNullElseThrow()
+log.CriticalThenThrow()                        //in Log.Assert
+log.CriticalExceptionThenExitProcessWithCode() //in Log.Assert
+log.FatalThenThrow()                           //in Serilog.Assert
+log.FatalExceptionThenExitProcessWithCode()    //in Serilog.Assert
 log.ExceptionAndThrow()
 log.ExceptionAndThrowIf()
-log.CriticalThenThrow()                       //Log.Assert
-log.CriticalExceptionThenExitProcessWithCode() //Log.Assert
-log.FatalThenThrow()                          //Serilog.Assert
-log.FatalExceptionThenExitProcessWithCode()   //Serilog.Assert
+
 ```
 
 ## Logging additional usefulState
