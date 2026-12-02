@@ -53,13 +53,13 @@ No, you don't. On the other hand, get ahead of the trend.
 
 Depending on your logger configuration, the default templates output something like:
 ```
-INF] GoBang
-ERR] GoBang:Precondition Not Null Failed:target
-ERR] GoBang:Assertion Failed:graphemes.LengthInTextElements > 0:
-ERR] GoBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
-INF] GoBang:graphemes.LengthInTextElements > 0:Remaining after Removal:(12🍾4💥, 1, 5)
-ERR] GoBang:Postcondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
-INF] GoBang(remainder=1🍾4💥)
+[INF] LogALotBang
+[ERR] LogALotBang:Precondition Not Null Failed:target
+[ERR] LogALotBang:Assertion Failed:graphemes.LengthInTextElements > 0:
+[ERR] LogALotBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
+[INF] LogALotBang:graphemes.LengthInTextElements > 0:Remaining after Removal:(12🍾4💥, 1, 5)
+[ERR] LogALotBang:Postcondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
+[INF] LogALotBang(remainder=1🍾4💥)
 ```
 ## Structured Logging Properties
 
@@ -70,8 +70,8 @@ The default properties sent to structured logging are:
 - log.If() and log.IfNot() methods log their `{Condition}` as a literal code string 
 - All methods log optional usefulState as an object `{State}` and a string `{Label}`
 - Exceptions log `{Exception}` just as the frameworks normally do.
-- To have Serilog or NLog destructure `{State}` when used with Microsoft.Extensions.Logging and Log.Assert,
-  call `TemplateStrings.UseDefaultsHintedToDestructureState()` at startup. It sets the default
+- To have Serilog or NLog destructure `{State}` when used with Microsoft.Extensions.Logging and Log.Assert:
+  - call `TemplateStrings.UseDefaultsHintedToDestructureState()` at startup. It sets the default
   templates to use `{@State}` instead of `{State}`. Serilog.Assert does this by default.
 
 `{State}` is the only complex property, everything else is a string.
@@ -107,7 +107,13 @@ INF] HandleRequest(RequestId=corr-abc, Elapsed=47)
 
 Otherwise, if `usefulState` is anything but an anonymous object, it will be logged as a single 
 property with the name **State**, and the label will be logged as a string property 
-with the name **Label**.
+with the name **Label**. 
+
+To avoid structure properties, use a ValueTuple instead:
+
+```csharp
+log.Me( (something, otherthing, morethings) );
+```
 
 ### Changing the Template Strings and Structured Property Names
 
