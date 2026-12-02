@@ -3,6 +3,7 @@
 [Log.Assert](https://www.nuget.org/packages/Log.Assert) and [Serilog.Assert](https://www.nuget.org/packages/Serilog.Assert) add both _sleeker_ logging and _assertion-style_ logging to ILogger.
 
 ```csharp
+// A rather verbose example
 public string GoBang(string target, int guess)
 {
     log.Me();
