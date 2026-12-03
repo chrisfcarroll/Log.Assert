@@ -257,7 +257,7 @@ public class UserCredentials : ILoggable
 }
 ```
 
-For `IList<T>` / `List<T>`, `ForLoggingExtensions` also provides `list.ForLogging(maxItemsToShow)` and `list.ForLogging(projection, maxItemsToShow)` to log a count and a bounded preview of items. If you want the fallback `ForLogging()` extension method on arbitrary types, opt in by importing `Log.Assert.Formatting` (or `Serilog.Assert.Formatting`).
+For `IList<T>` and `IDictionary<K, V>`, `ForLoggingExtensions` also provides `ForLogging(maxItemsToShow)` and `ForLogging(projection, maxItemsToShow)` (including `(k, v) => ...` for dictionaries) to log a count and a bounded preview of items. If you want the fallback `ForLogging()` extension method on arbitrary types, opt in by importing `Log.Assert.Formatting` (or `Serilog.Assert.Formatting`).
 
 ### What about performance?
 
