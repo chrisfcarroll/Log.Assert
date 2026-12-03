@@ -49,7 +49,7 @@
     <PackageReleaseNotes>
       ChangeLog
       ---------
-      0.9    IDictionary&lt;K,V&gt; ForLogging() overloads; non-generic LoggableState.ForLogging(object?) in Formatting; ForLogging(ILoggable?) for clearer CS1929 diagnostics; removed redundant List&lt;T&gt; overloads.
+      0.9    IDictionary&lt;K,V&gt; ForLogging() overloads; non-generic LoggableState.ForLogging(object?) in Formatting; ForLogging(ILoggable?) for clearer CS1929 diagnostics; removed redundant List&lt;T&gt; overloads; renamed TemplateStrings.UseDefaultsHintedToDestructureState() to UseDestructureHintedDefaultMessageTemplates().
       0.8    Generic TState &amp; .NET 9+ lazy Func overloads; bool/out/struct NotNull with NotNullWhen; ConditionalNot templates; AssertionNotNullFailedException &amp; PostconditionNotNullFailedException with Expression/Value; opt-in Formatting namespace; MeWarn &amp; ExceptionThen* naming.
       0.7    TemplateStrings.UseDefaultsHintedToDestructureState() logs {@State}, for Serilog and NLog destructuring. Serilog.Assert uses it by default.
       0.6    ElseThrow methods now log and throw typed assertion, precondition, and postcondition failures.

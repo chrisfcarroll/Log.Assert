@@ -23,7 +23,7 @@ public class StructuredStateNegativeTests
 #if EXTENSIONS_LOGGING
         TemplateStrings.UseDefaults();
 #elif SERILOG
-        TemplateStrings.UseDefaultsHintedToDestructureState();
+        TemplateStrings.UseDestructureHintedDefaultMessageTemplates();
 #endif
     }
 

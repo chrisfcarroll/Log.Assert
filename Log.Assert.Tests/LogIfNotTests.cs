@@ -23,7 +23,7 @@ public class LogIfNotTests
 #if EXTENSIONS_LOGGING
         TemplateStrings.UseDefaults();
 #elif SERILOG
-        TemplateStrings.UseDefaultsHintedToDestructureState();
+        TemplateStrings.UseDestructureHintedDefaultMessageTemplates();
 #endif
     }
 

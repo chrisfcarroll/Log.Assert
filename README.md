@@ -86,7 +86,7 @@ log.Me(state, label:"Not the auto-generated label", action:"Not the method name"
 
 To ensure that Serilog or NLog destructure `{State}` when using Microsoft.Extensions.Logging and Log.Assert with Serilog/Nlog as the underlying provider, call
 ```
-TemplateStrings.UseDefaultsHintedToDestructureState()
+TemplateStrings.UseDestructureHintedDefaultMessageTemplates()
 ```
 at startup. This sets the default templates to use `{@State}` instead of `{State}`.
 

@@ -16,7 +16,7 @@ namespace Serilog.Assert;
 ///
 /// <p>Log.Assert uses <see cref="Defaults"/>. Serilog.Assert uses <see cref="DefaultsHintedToDestructureState"/>,
 /// which have <c>{@State}</c> in place of <c>{State}</c>. Switch with <see cref="UseDefaults"/> and
-/// <see cref="UseDefaultsHintedToDestructureState"/>.</p>
+/// <see cref="UseDestructureHintedDefaultMessageTemplates"/>.</p>
 ///
 /// <h3>Property names logged by the default templates</h3>
 ///
@@ -85,7 +85,7 @@ public static class TemplateStrings
     internal static string exceptionConditional = Defaults.ExceptionConditional;
 
 #if SERILOG
-    static TemplateStrings() => UseDefaultsHintedToDestructureState();
+    static TemplateStrings() => UseDestructureHintedDefaultMessageTemplates();
 #endif
 
     /// <summary>
@@ -123,7 +123,7 @@ public static class TemplateStrings
     /// Call this once at startup if you use Log.Assert with Serilog or NLog as the provider.
     /// This is the default for Serilog.Assert. Overwrites any templates you have set.
     /// </summary>
-    public static void UseDefaultsHintedToDestructureState()
+    public static void UseDestructureHintedDefaultMessageTemplates()
     {
         me = DefaultsHintedToDestructureState.Me;
         meWithLine = DefaultsHintedToDestructureState.MeWithLine;
@@ -346,7 +346,7 @@ public static class TemplateStrings
     /// The <c>@</c> hints to providers such as Serilog and NLog that they should destructure the
     /// state into its properties, instead of logging its ToString().
     /// </summary>
-    /// <seealso cref="UseDefaultsHintedToDestructureState"/>
+    /// <seealso cref="UseDestructureHintedDefaultMessageTemplates"/>
     public static class DefaultsHintedToDestructureState
     {
         // ReSharper disable MemberHidesStaticFromOuterClass

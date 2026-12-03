@@ -23,7 +23,7 @@ public class TemplateStringsTests
 #if EXTENSIONS_LOGGING
         TemplateStrings.UseDefaults();
 #elif SERILOG
-        TemplateStrings.UseDefaultsHintedToDestructureState();
+        TemplateStrings.UseDestructureHintedDefaultMessageTemplates();
 #endif
     }
 
@@ -44,9 +44,9 @@ public class TemplateStringsTests
     }
 
     [Test]
-    public void UseDefaultsHintedToDestructureState_SetsAtState()
+    public void UseDestructureHintedDefaultMessageTemplates_SetsAtState()
     {
-        TemplateStrings.UseDefaultsHintedToDestructureState();
+        TemplateStrings.UseDestructureHintedDefaultMessageTemplates();
 
         TemplateStrings.Me.ShouldContain("{@State}");
         TemplateStrings.ConditionalNot.ShouldContain("{@State}");
@@ -57,7 +57,7 @@ public class TemplateStringsTests
     [Test]
     public void UseDefaults_SetsPlainState()
     {
-        TemplateStrings.UseDefaultsHintedToDestructureState();
+        TemplateStrings.UseDestructureHintedDefaultMessageTemplates();
         TemplateStrings.UseDefaults();
 
         TemplateStrings.Me.ShouldBe(TemplateStrings.Defaults.Me);
@@ -78,7 +78,7 @@ public class TemplateStringsTests
     [Test]
     public void UseDefaultsHinted_AnonymousType_HintsEachProperty()
     {
-        TemplateStrings.UseDefaultsHintedToDestructureState();
+        TemplateStrings.UseDestructureHintedDefaultMessageTemplates();
 
         log.If(true, new { UserId = 42 });
 
@@ -104,7 +104,7 @@ public class TemplateStringsTests
     [Test]
     public void UseDefaultsHinted_Mel_PassesObjectAsAtState()
     {
-        TemplateStrings.UseDefaultsHintedToDestructureState();
+        TemplateStrings.UseDestructureHintedDefaultMessageTemplates();
         var options = new PlainOptions();
 
         log.If(true, options, label: "options");
