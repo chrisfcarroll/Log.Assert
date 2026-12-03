@@ -67,22 +67,30 @@ Depending on your logger configuration, the default templates output something l
 The default properties sent to structured logging are:
 
 - All methods log the current method or member name as a string `{Action}`.
-- Debug, Trace, and Verbose methods (`MeDebug`, `MeTrace`/`MeVerbose`, `DebugIf`, `TraceIf`/`VerboseIf`, `DebugIfNot`, `TraceIfNot`/`VerboseIfNot`) also log the caller line number as an int `{Line}`.
-- Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string. NotNull assertions log their `{Subject}` as a literal code string.
-- log.If() and log.IfNot() methods log their `{Condition}` as a literal code string 
-- All methods log optional usefulState as an object `{State}` and a string `{Label}`
+- Debug, Trace, and Verbose methods also log the caller line number as an int `{Line}`.
+- Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string.
+- NotNull assertions and conditions log their `{Subject}` as a literal code string.
+- log.If() and log.IfNot() methods log their `{Condition}` as a literal code string.
 - Exceptions log `{Exception}` just as the frameworks normally do.
-- To have Serilog or NLog destructure `{State}` when used with Microsoft.Extensions.Logging and Log.Assert:
-  - call `TemplateStrings.UseDefaultsHintedToDestructureState()` at startup. It sets the default
-  templates to use `{@State}` instead of `{State}`. Serilog.Assert does this by default.
+- All methods log optional usefulState as an object `{State}` and a string `{Label}`
 
-`{State}` is the only complex property, everything else is a string (except `{Line}`, which is an `int`).
+`{State}` is the only complex property, everything else is a string, except `{Line}`, which is an int.
 
-Automatic `{Action}` and `{Label}` values can be overridden inline: 
+All `TemplateStrings` can be overriden. The automatic `{Action}` and `{Label}` values can also be overridden inline:
 
 ```csharp
 log.Me(state, label:"Not the auto-generated label", action:"Not the method name")
 ```
+
+#### Serilog and NLog Destructuring
+
+To ensure that Serilog or NLog destructure `{State}` when using Microsoft.Extensions.Logging and Log.Assert with Serilog/Nlog as the underlying provider, call
+```
+TemplateStrings.UseDefaultsHintedToDestructureState()
+```
+at startup. This sets the default templates to use `{@State}` instead of `{State}`.
+
+👉 Serilog.Assert does this by default.
 
 ### Log Multiple Additional Structured Properties by Passing an Anonymous Object
 
@@ -111,10 +119,10 @@ Otherwise, if `usefulState` is anything but an anonymous object, it will be logg
 property with the name **State**, and the label will be logged as a string property 
 with the name **Label**. (When an anonymous object is passed with a default template, any explicit `label` is ignored because each property is already named.)
 
-To avoid structured properties, use a ValueTuple instead:
+To log multiple named objects but still avoid structured properties, use a ValueTuple instead:
 
 ```csharp
-log.Me( (something, otherthing, morethings) );
+log.Me( (something, otherthing, morethings) ); // logs a single {State} property
 ```
 
 ### Changing the Template Strings and Structured Property Names
