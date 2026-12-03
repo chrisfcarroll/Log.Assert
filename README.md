@@ -43,17 +43,8 @@ public string LogALotBang(string target, int guess)
 
 **No**, they log. Traditionally, assertions are stripped out for release, and take effect
 only when code is compiled in debug mode. Log.Assert strongly encourages you to instead 
-keep the assertions and log those failures.
-
-We also provide `ElseThrow` variants that log at Error and then throw on failure:
-- `AssertElseThrow()`, `AssertNotNullOrEmptyElseThrow()`, `AssertNotNullOrWhitespaceElseThrow()` throw `AssertionFailedException` (or subclass `AssertionNotNullFailedException` when a value is null)
-- `AssertNotNullElseThrow()` throws `AssertionNotNullFailedException` (subclass of `AssertionFailedException`)
-- `PreconditionElseThrow()` throws `PreconditionFailedException` (subclass of `AssertionFailedException`)
-- `PreconditionNotNullElseThrow()`, `PreconditionNotNullOrEmptyElseThrow()`, `PreconditionNotNullOrWhitespaceElseThrow()` throw `ArgumentNullException` when null, or `ArgumentException` when empty/whitespace
-- `PostconditionElseThrow()`, `PostconditionNotNullOrEmptyElseThrow()`, `PostconditionNotNullOrWhitespaceElseThrow()` throw `PostconditionFailedException` (or subclass `PostconditionNotNullFailedException` when a value is null)
-- `PostconditionNotNullElseThrow()` throws `PostconditionNotNullFailedException` (subclass of `PostconditionFailedException`)
-
-`AssertionFailedException` and its subclasses capture `Expression` (via `[CallerArgumentExpression]`) and `Value` (sanitized via `ILoggable.ForLogging()` if defined), exposing both as properties and in `Message`.
+keep the assertions and log those failures. We also provide `ElseThrow()` variants which, in
+the failure case, log at level Error and then throw.
 
 ### Do I have to use pre- and post-conditions everywhere now?
 
