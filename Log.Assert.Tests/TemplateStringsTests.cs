@@ -32,8 +32,14 @@ public class TemplateStringsTests
     {
 #if EXTENSIONS_LOGGING
         TemplateStrings.Me.ShouldBe(TemplateStrings.Defaults.Me);
+        TemplateStrings.Exception.ShouldBe(TemplateStrings.Defaults.Exception);
+        TemplateStrings.ConditionalNot.ShouldBe(TemplateStrings.Defaults.ConditionalNot);
+        TemplateStrings.ConditionalNotWithLine.ShouldBe(TemplateStrings.Defaults.ConditionalNotWithLine);
 #elif SERILOG
         TemplateStrings.Me.ShouldBe(TemplateStrings.DefaultsHintedToDestructureState.Me);
+        TemplateStrings.Exception.ShouldBe(TemplateStrings.DefaultsHintedToDestructureState.Exception);
+        TemplateStrings.ConditionalNot.ShouldBe(TemplateStrings.DefaultsHintedToDestructureState.ConditionalNot);
+        TemplateStrings.ConditionalNotWithLine.ShouldBe(TemplateStrings.DefaultsHintedToDestructureState.ConditionalNotWithLine);
 #endif
     }
 
@@ -43,6 +49,8 @@ public class TemplateStringsTests
         TemplateStrings.UseDefaultsHintedToDestructureState();
 
         TemplateStrings.Me.ShouldContain("{@State}");
+        TemplateStrings.ConditionalNot.ShouldContain("{@State}");
+        TemplateStrings.ConditionalNotWithLine.ShouldContain("{@State}");
         TemplateStrings.ExceptionConditional.ShouldContain("{@State}");
     }
 
@@ -53,6 +61,8 @@ public class TemplateStringsTests
         TemplateStrings.UseDefaults();
 
         TemplateStrings.Me.ShouldBe(TemplateStrings.Defaults.Me);
+        TemplateStrings.ConditionalNot.ShouldBe(TemplateStrings.Defaults.ConditionalNot);
+        TemplateStrings.ConditionalNotWithLine.ShouldBe(TemplateStrings.Defaults.ConditionalNotWithLine);
         TemplateStrings.ExceptionConditional.ShouldBe(TemplateStrings.Defaults.ExceptionConditional);
     }
 
@@ -110,6 +120,44 @@ public class TemplateStringsTests
         log.If(true, new PlainOptions(), label: "options");
 
         logged.Last.Properties!["State"].ShouldBe(new PlainOptions().ToString());
+    }
+#endif
+
+    [Test]
+    public void InvalidAssignment_NullOrTooLong_IsIgnored()
+    {
+        var original = TemplateStrings.Me;
+
+        TemplateStrings.Me = null!;
+        TemplateStrings.Me.ShouldBe(original);
+
+        TemplateStrings.Me = new string('x', 401);
+        TemplateStrings.Me.ShouldBe(original);
+    }
+
+#if SERILOG
+    [Test]
+    public void InvalidAssignment_OnSerilog_LogsErrorToGlobalLogger()
+    {
+        var previous = Serilog.Log.Logger;
+        var capture = new TestLogger();
+        try
+        {
+            Serilog.Log.Logger = capture.Log;
+
+            TemplateStrings.Me = null!;
+            TemplateStrings.Conditional = new string('x', 401);
+
+            capture.Entries.ShouldHaveCount(2);
+            capture.Entries[0].Level.ShouldBe(LogLevel.Error);
+            capture.Entries[0].Message.ShouldContain("Me");
+            capture.Entries[1].Level.ShouldBe(LogLevel.Error);
+            capture.Entries[1].Message.ShouldContain("Conditional");
+        }
+        finally
+        {
+            Serilog.Log.Logger = previous;
+        }
     }
 #endif
 

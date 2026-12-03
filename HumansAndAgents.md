@@ -30,8 +30,8 @@ Extensions.Logging) and `Serilog.Assert` (Serilog). The pieces that make this wo
 5. `MsExtensionsCompat.cs` allow extensions.logging to use Serilog's shorter
    `log.Level()` naming.
 
-6. **`<Compile Remove>`** — Each `.csproj` excludes the other's framework-specific
-   files.
+6. **`<Compile Remove>`** — Each test `.csproj` excludes the other's framework-specific
+   test files (the library `.csproj` files use `#if` inside `MsExtensionsCompat.cs`).
 
 ## Comment and Commit Style
 

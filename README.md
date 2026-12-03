@@ -13,7 +13,7 @@ public string LogALotBang(string target, int guess)
     log.Assert(graphemes.LengthInTextElements > 0);
     log.Precondition(0 <= guess && guess <= graphemes.LengthInTextElements);
 
-    log.ExceptionAndThrowIf(
+    log.ExceptionThenThrowIf(
         graphemes.SubstringByTextElements(guess,1) is "💥",
         new ApplicationException("bang!"));
 
@@ -24,7 +24,6 @@ public string LogALotBang(string target, int guess)
               (target,guess,graphemes.LengthInTextElements),
               label: "Remaining after Removal");
 
-    log.PreconditionNotNull(target);
     log.Postcondition(remainder.Length < target.Length);
     log.Me(remainder);
     return remainder;
@@ -37,13 +36,24 @@ public string LogALotBang(string target, int guess)
 - Assertions, Pre-, and Post-Conditions log the literal failed expression if they fail.
 - log.If() methods log _nothing at all_ if the condition is false
 - log.If() methods log the literal condition expression if it is true
+- log.IfNot() methods log _nothing at all_ if the condition is true, and log `!(<condition>)` if it is false
 - All methods log optional additional information or structured properties.
  
 ## Do log.Assertions throw?
 
 **No**, they log. Traditionally, assertions are stripped out for release, and take effect
 only when code is compiled in debug mode. Log.Assert strongly encourages you to instead 
-keep the assertions and log those failures. But we also provide `log.AssertElseThrow()` methods, which do throw on failure.
+keep the assertions and log those failures.
+
+We also provide `ElseThrow` variants that log at Error and then throw on failure:
+- `AssertElseThrow()`, `AssertNotNullOrEmptyElseThrow()`, `AssertNotNullOrWhitespaceElseThrow()` throw `AssertionFailedException` (or subclass `AssertionNotNullFailedException` when a value is null)
+- `AssertNotNullElseThrow()` throws `AssertionNotNullFailedException` (subclass of `AssertionFailedException`)
+- `PreconditionElseThrow()` throws `PreconditionFailedException` (subclass of `AssertionFailedException`)
+- `PreconditionNotNullElseThrow()`, `PreconditionNotNullOrEmptyElseThrow()`, `PreconditionNotNullOrWhitespaceElseThrow()` throw `ArgumentNullException` when null, or `ArgumentException` when empty/whitespace
+- `PostconditionElseThrow()`, `PostconditionNotNullOrEmptyElseThrow()`, `PostconditionNotNullOrWhitespaceElseThrow()` throw `PostconditionFailedException` (or subclass `PostconditionNotNullFailedException` when a value is null)
+- `PostconditionNotNullElseThrow()` throws `PostconditionNotNullFailedException` (subclass of `PostconditionFailedException`)
+
+`AssertionFailedException` and its subclasses capture `Expression` (via `[CallerArgumentExpression]`) and `Value` (sanitized via `ILoggable.ForLogging()` if defined), exposing both as properties and in `Message`.
 
 ### Do I have to use pre- and post-conditions everywhere now?
 
@@ -57,8 +67,8 @@ Depending on your logger configuration, the default templates output something l
 [ERR] LogALotBang:Precondition Not Null Failed:target
 [ERR] LogALotBang:Assertion Failed:graphemes.LengthInTextElements > 0:
 [ERR] LogALotBang:Precondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
-[INF] LogALotBang:graphemes.LengthInTextElements > 0:Remaining after Removal:(12🍾4💥, 1, 5)
-[ERR] LogALotBang:Postcondition Failed:0 <= guess && guess <= graphemes.LengthInTextElements
+[INF] LogALotBang:graphemes.LengthInTextElements > 0:Remaining after Removal=(12🍾4💥, 1, 5)
+[ERR] LogALotBang:Postcondition Failed:remainder.Length < target.Length
 [INF] LogALotBang(remainder=1🍾4💥)
 ```
 ## Structured Logging Properties
@@ -66,6 +76,7 @@ Depending on your logger configuration, the default templates output something l
 The default properties sent to structured logging are:
 
 - All methods log the current method or member name as a string `{Action}`.
+- Debug, Trace, and Verbose methods (`MeDebug`, `MeTrace`/`MeVerbose`, `DebugIf`, `TraceIf`/`VerboseIf`, `DebugIfNot`, `TraceIfNot`/`VerboseIfNot`) also log the caller line number as an int `{Line}`.
 - Assertions, Pre-, and Post-Conditions log their `{Assertion}` as a literal code string. NotNull assertions log their `{Subject}` as a literal code string.
 - log.If() and log.IfNot() methods log their `{Condition}` as a literal code string 
 - All methods log optional usefulState as an object `{State}` and a string `{Label}`
@@ -74,7 +85,7 @@ The default properties sent to structured logging are:
   - call `TemplateStrings.UseDefaultsHintedToDestructureState()` at startup. It sets the default
   templates to use `{@State}` instead of `{State}`. Serilog.Assert does this by default.
 
-`{State}` is the only complex property, everything else is a string.
+`{State}` is the only complex property, everything else is a string (except `{Line}`, which is an `int`).
 
 Automatic `{Action}` and `{Label}` values can be overridden inline: 
 
@@ -107,9 +118,9 @@ INF] HandleRequest(RequestId=corr-abc, Elapsed=47)
 
 Otherwise, if `usefulState` is anything but an anonymous object, it will be logged as a single 
 property with the name **State**, and the label will be logged as a string property 
-with the name **Label**. 
+with the name **Label**. (When an anonymous object is passed with a default template, any explicit `label` is ignored because each property is already named.)
 
-To avoid structure properties, use a ValueTuple instead:
+To avoid structured properties, use a ValueTuple instead:
 
 ```csharp
 log.Me( (something, otherthing, morethings) );
@@ -143,15 +154,18 @@ The default template strings are stored as constants in `TemplateStrings.Default
 
 # All Methods
 
-All methods accept an optional additonal `usefulState` parameter, and an optional label for it.
+All methods accept an optional additional `usefulState` parameter, and an optional label for it.
+Non-throwing `NotNull` / `NotNullOrEmpty` / `NotNullOrWhitespace` assertions return `bool` with `[NotNullWhen(true)]` flow analysis, and also provide `out` overloads (`if (log.AssertNotNull(GetValue(), out var value))`) including `Nullable<T>` struct unwrapping (`int?` → `int`).
 
 ```
 log.Me()
 log.MeDebug()
-log.MeTrace()   //in Log.Assert
-log.MeVerbose() //in Serilog.Assert
-log.MeWarning()
+log.MeTrace()    //Log.Assert
+log.MeVerbose()  //Serilog.Assert
+log.MeWarn()
 log.MeError()
+log.MeCritical() //Log.Assert
+log.MeFatal()    //Serilog.Assert
 
 log.Assert()
 log.AssertNotNull()
@@ -168,6 +182,20 @@ log.PostconditionNotNull()
 log.PostconditionNotNullOrEmpty()
 log.PostconditionNotNullOrWhitespace()
 
+log.AssertElseThrow()
+log.AssertNotNullElseThrow()
+log.AssertNotNullOrEmptyElseThrow()
+log.AssertNotNullOrWhitespaceElseThrow()
+
+log.PreconditionElseThrow()
+log.PreconditionNotNullElseThrow()
+log.PreconditionNotNullOrEmptyElseThrow()
+log.PreconditionNotNullOrWhitespaceElseThrow()
+
+log.PostconditionElseThrow()
+log.PostconditionNotNullElseThrow()
+log.PostconditionNotNullOrEmptyElseThrow()
+log.PostconditionNotNullOrWhitespaceElseThrow()
 log.If()
 log.InformationIf()
 log.DebugIf()
@@ -190,20 +218,12 @@ log.FatalIfNot()    //in Serilog.Assert
 
 log.Exception()
 log.ExceptionIf()
-
-log.AssertElseThrow()
-log.AssertNotNullElseThrow()
-log.PreconditionElseThrow()
-log.PreconditionNotNullElseThrow()
-log.PostconditionElseThrow()
-log.PostconditionNotNullElseThrow()
-log.CriticalThenThrow()                        //in Log.Assert
-log.CriticalExceptionThenExitProcessWithCode() //in Log.Assert
-log.FatalThenThrow()                           //in Serilog.Assert
-log.FatalExceptionThenExitProcessWithCode()    //in Serilog.Assert
-log.ExceptionAndThrow()
-log.ExceptionAndThrowIf()
-
+log.ExceptionThenThrow()
+log.ExceptionThenThrowIf()
+log.CriticalExceptionThenThrow()              //Log.Assert
+log.CriticalExceptionThenExitProcessWithCode() //Log.Assert
+log.FatalExceptionThenThrow()                 //Serilog.Assert
+log.FatalExceptionThenExitProcessWithCode()   //Serilog.Assert
 ```
 
 ## Logging additional usefulState
@@ -213,16 +233,31 @@ log.ExceptionAndThrowIf()
 log.Me( (this,that,other) );
 
 // By default the log line will auto-label the state:
-"MethodName:(this,that,other)=(value1,value2,value3)"
+"MethodName((this,that,other)=(value1,value2,value3))"
 
 // You can explicitly label the state:
 log.Me( (this,that,other), "Checkpoints 1 to 3")
-"MethodName:Checkpoints 1 to 3=(value1,value2,value3)"
+"MethodName(Checkpoints 1 to 3=(value1,value2,value3))"
 
 // additional state can be just a comment:
 log.Me("Comment ...")
-"MethodName:Comment ..."
+"MethodName(Comment ...)"
 ```
+
+### Customizing State with `ILoggable` and `ForLogging()`
+
+To mask sensitive data or limit what gets logged for a type, implement `ILoggable` (or add a public parameterless `ForLogging()` method returning `object?`). Log.Assert calls `ForLogging()` automatically both when the object is passed directly as `usefulState` and when it appears as a property on an anonymous object:
+
+```csharp
+public class UserCredentials : ILoggable
+{
+    public string UserName { get; set; } = "";
+    public string Password { get; set; } = "";
+    public object ForLogging() => new { UserName, Password = "***" };
+}
+```
+
+For `IList<T>` / `List<T>`, `ForLoggingExtensions` also provides `list.ForLogging(maxItemsToShow)` and `list.ForLogging(projection, maxItemsToShow)` to log a count and a bounded preview of items. If you want the fallback `ForLogging()` extension method on arbitrary types, opt in by importing `Log.Assert.Formatting` (or `Serilog.Assert.Formatting`).
 
 ### What about performance?
 
@@ -230,6 +265,8 @@ For applications where the billionths of a second it takes to compute an
 assertion success are more critical than visibility of assertion failures, then 
 you will not want to use logging assertions, you can use traditional assertions 
 instead. Almost no software falls into this category.
+
+Generic `<TState>` overloads avoid boxing value types (such as `int` or `ValueTuple`) on passing assertions and disabled log levels. On .NET 9+, lazy `Func<TState>` overloads also let you defer expensive diagnostic state construction (such as `() => new { a, b }`) until an assertion actually fails or a log level is enabled.
 
 #### Billionth of a second?
 

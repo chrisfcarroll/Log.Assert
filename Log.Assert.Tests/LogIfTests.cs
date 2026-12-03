@@ -175,21 +175,21 @@ public class LogIfTests
         logged.Entries.ShouldBeEmpty();
     }
 
-    // ── ExceptionAndThrowIf ─────────────────────────────────────────────
+    // ── ExceptionThenThrowIf ─────────────────────────────────────────────
 
     [Test]
-    public void ExceptionAndThrowIf_WhenTrue_ThrowsAndLogs()
+    public void ExceptionThenThrowIf_WhenTrue_ThrowsAndLogs()
     {
         var ex = new InvalidOperationException("boom");
         NUnit.Framework.Assert.Throws<InvalidOperationException>(() =>
-                                                                     log.ExceptionAndThrowIf(true, ex, "ctx"));
+                                                                     log.ExceptionThenThrowIf(true, ex, "ctx"));
         logged.Entries.ShouldNotBeEmpty();
     }
 
     [Test]
-    public void ExceptionAndThrowIf_WhenFalse_DoesNothing()
+    public void ExceptionThenThrowIf_WhenFalse_DoesNothing()
     {
-        log.ExceptionAndThrowIf(false, new Exception("x"));
+        log.ExceptionThenThrowIf(false, new Exception("x"));
 
         logged.Entries.ShouldBeEmpty();
     }

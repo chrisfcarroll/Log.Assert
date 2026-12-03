@@ -68,21 +68,21 @@ public class LogPreconditionTests
     }
 
     [Test]
-    public void PreconditionNotNull_WhenNotNull_ReturnsValue()
+    public void PreconditionNotNull_WhenNotNull_ReturnsTrueAndDoesNotLog()
     {
         var result = log.PreconditionNotNull("hello");
 
-        result.AsString.ShouldBe("hello");
+        result.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
-    public void PreconditionNotNull_WhenNull_ReturnsNullAndLogs()
+    public void PreconditionNotNull_WhenNull_ReturnsFalseAndLogs()
     {
         string? value = null;
         var result = log.PreconditionNotNull(value);
 
-        result.AsBool.ShouldBeFalse();
+        result.ShouldBeFalse();
         logged.Entries.ShouldNotBeEmpty();
     }
 

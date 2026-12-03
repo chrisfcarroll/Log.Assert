@@ -79,7 +79,7 @@ public class ReadMeExample(ILogger<ReadMeExample> log)
         log.Assert(graphemes.LengthInTextElements > 0);
         log.Precondition(0 <= guess && guess <= graphemes.LengthInTextElements);
 
-        log.ExceptionAndThrowIf(
+        log.ExceptionThenThrowIf(
             graphemes.SubstringByTextElements(guess,1) is "💥",
             new ApplicationException("bang!"));
 
@@ -89,8 +89,8 @@ public class ReadMeExample(ILogger<ReadMeExample> log)
                   usefulState: (target,guess,graphemes.LengthInTextElements),
                   label: "Remaining after Removal");
 
-        log.PreconditionNotNull(target);
-        log.Postcondition(remainder.Length < target.Length);
+        if (log.PreconditionNotNull(target))
+            log.Postcondition(remainder.Length < target.Length);
         log.Me(remainder);
         return remainder;
     }

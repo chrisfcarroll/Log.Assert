@@ -1,6 +1,8 @@
 #if EXTENSIONS_LOGGING
+using Log.Assert.Formatting;
 namespace Log.Assert.Tests;
 #elif SERILOG
+using Serilog.Assert.Formatting;
 namespace Serilog.Assert.Tests;
 #endif
 
@@ -47,6 +49,13 @@ public class LoggableStateTests
         obj.ForLogging().ShouldBe("from-interface");
     }
 
+    [Test]
+    public void ForLogging_ExplicitILoggable_CallsForLogging()
+    {
+        var obj = new ExplicitLoggable();
+        obj.ForLogging().ShouldBe("from-explicit-interface");
+    }
+
     class WithForLogging
     {
         public object ForLogging() => "custom-output";
@@ -57,13 +66,13 @@ public class LoggableStateTests
         public override string ToString() => "WithoutForLogging.ToString";
     }
 
-    class LoggableWithMethod
-    {
-        public object ForLogging() => "from-method";
-    }
-
     class LoggableWithInterface : ILoggable
     {
         public object ForLogging() => "from-interface";
+    }
+
+    class ExplicitLoggable : ILoggable
+    {
+        object ILoggable.ForLogging() => "from-explicit-interface";
     }
 }

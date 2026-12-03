@@ -68,21 +68,21 @@ public class LogAssertTests
     }
 
     [Test]
-    public void AssertNotNull_WhenNotNull_ReturnsValue()
+    public void AssertNotNull_WhenNotNull_ReturnsTrueAndDoesNotLog()
     {
         var result = log.AssertNotNull("hello");
 
-        result.AsString.ShouldBe("hello");
+        result.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
-    public void AssertNotNull_WhenNull_ReturnsNullAndLogs()
+    public void AssertNotNull_WhenNull_ReturnsFalseAndLogs()
     {
         string? value = null;
         var result = log.AssertNotNull(value);
 
-        result.AsBool.ShouldBeFalse();
+        result.ShouldBeFalse();
         logged.Entries.ShouldNotBeEmpty();
     }
 

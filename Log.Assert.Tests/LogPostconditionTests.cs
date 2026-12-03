@@ -68,21 +68,21 @@ public class LogPostconditionTests
     }
 
     [Test]
-    public void PostconditionNotNull_WhenNotNull_ReturnsValue()
+    public void PostconditionNotNull_WhenNotNull_ReturnsTrueAndDoesNotLog()
     {
         var result = log.PostconditionNotNull("hello");
 
-        result.AsString.ShouldBe("hello");
+        result.ShouldBeTrue();
         logged.Entries.ShouldBeEmpty();
     }
 
     [Test]
-    public void PostconditionNotNull_WhenNull_ReturnsNullAndLogs()
+    public void PostconditionNotNull_WhenNull_ReturnsFalseAndLogs()
     {
         string? value = null;
         var result = log.PostconditionNotNull(value);
 
-        result.AsBool.ShouldBeFalse();
+        result.ShouldBeFalse();
         logged.Entries.ShouldNotBeEmpty();
     }
 

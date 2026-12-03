@@ -7,45 +7,44 @@ namespace Serilog.Assert;
 public static partial class LogAssert
 {
     /// <summary>
-    /// If <paramref name="label"/> is populated, and not the same as <paramref name="action"/>
-    /// and not the same as <paramref name="subject"/>, then
-    /// return it with quotes removed and appended with "=".
-    /// If null, empty, or the same as <paramref name="action"/>, returns empty string.
-    /// If <paramref name="subject"/> is a string and matches <paramref name="label"/>, returns empty string. Otherwise, returns <paramref name="label"/> with quotes removed and appended with "=".
+    /// If <paramref name="label"/> is populated, not the same as <paramref name="action"/>,
+    /// not ending with <c>.ForLogging()</c>, and not a quoted string literal matching
+    /// <paramref name="subject"/>, return it with surrounding quotes removed and appended with "=".
+    /// Otherwise returns empty string.
     /// </summary>
     /// <param name="action">The method or member call being logged.</param>
-    /// <param name="label">.</param>
-    /// <param name="subject">The state to be described</param>
+    /// <param name="label">The caller argument expression or explicit label.</param>
+    /// <param name="subject">The state to be described.</param>
     /// <returns>
-    /// <paramref name="label"/> if it is not null, empty, or the same as
-    /// <paramref name="action"/>, otherwise empty string.
+    /// Formatted label ending with "=" when helpful, otherwise empty string.
     /// </returns>
     internal static string StateLabelIfHelpful(string action,
                                                string? label,
                                                object? subject = null)
-        => (label is null or ""
-            || label.Trim('"') == action
-            || label.EndsWith(".ForLogging()")
-            || (subject is string s && label.Trim('"') == s)
-            )
-                ? ""
-                : label.Trim('"') + "=";
-
-    /// <summary>
-    ///
-    /// </summary>
-    /// <param name="message"></param>
-    /// <param name="args"></param>
-    /// <returns>
-    /// Messsage and args concatenated with comma, not actually formatted.
-    /// </returns>
-    internal static string PoorFormat(string message, object?[] args)
     {
-        return args == null || args.Length==0
-            ? message ?? ""
-            : $"{message} args={string.Join(separator: ",", values: args.Select(a => a?.ToString()))}";
+        if (label is null or "" || label.EndsWith(".ForLogging()"))
+            return "";
+
+        var isQuotedLiteral = TryUnwrapQuotedLiteral(label, out var unwrapped);
+        if (unwrapped == action || (isQuotedLiteral && subject is string s && unwrapped == s))
+            return "";
+
+        return unwrapped + "=";
     }
 
-    internal const string MessageThrew = "EnsureElseLogAndThrow threw during evaluation. {args}";
-    internal const string MessageWasFalse = "EnsureElseLogAndThrow was false. {args}";
+    static bool TryUnwrapQuotedLiteral(string label, out string unwrapped)
+    {
+        if (label.Length >= 3 && label.StartsWith("@\"") && label.EndsWith("\""))
+        {
+            unwrapped = label.Substring(2, label.Length - 3).Replace("\"\"", "\"");
+            return true;
+        }
+        if (label.Length >= 2 && label[0] == '"' && label[label.Length - 1] == '"')
+        {
+            unwrapped = label.Trim('"');
+            return true;
+        }
+        unwrapped = label;
+        return false;
+    }
 }

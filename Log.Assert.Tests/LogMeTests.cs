@@ -67,9 +67,9 @@ public class LogMeTests
 #endif
 
     [Test]
-    public void CallAsWarning_LogsAtWarning()
+    public void CallAsWarn_LogsAtWarning()
     {
-        log.MeWarning("state");
+        log.MeWarn("state");
 
         logged.Last.Level.ShouldBe(LogLevel.Warning);
     }
@@ -82,6 +82,24 @@ public class LogMeTests
         logged.Last.Level.ShouldBe(LogLevel.Error);
     }
 
+#if EXTENSIONS_LOGGING
+    [Test]
+    public void CallAsCritical_LogsAtCritical()
+    {
+        log.MeCritical("state");
+
+        logged.Last.Level.ShouldBe(LogLevel.Critical);
+    }
+#elif SERILOG
+    [Test]
+    public void CallAsFatal_LogsAtFatal()
+    {
+        log.MeFatal("state");
+
+        logged.Last.Level.ShouldBe(LogLevel.Fatal);
+    }
+#endif
+
     [Test]
     public void CallWithException_LogsExceptionAtError()
     {
@@ -93,11 +111,11 @@ public class LogMeTests
     }
 
     [Test]
-    public void CallWithExceptionAndThrow_LogsThenThrows()
+    public void CallWithExceptionThenThrow_LogsThenThrows()
     {
         var ex = new InvalidOperationException("boom");
         NUnit.Framework.Assert.Throws<InvalidOperationException>(() =>
-                                                                     log.ExceptionAndThrow(ex, usefulState: "ctx"));
+                                                                     log.ExceptionThenThrow(ex, usefulState: "ctx"));
         logged.Entries.ShouldNotBeEmpty();
     }
 

@@ -50,12 +50,18 @@ namespace Serilog.Assert;
 /// <term>Condition</term><description>The literal code of the boolean condition being tested</description>
 /// </item>
 /// </list>
+/// <b>Debug, Trace, and Verbose methods</b>
+/// <list type="table">
+/// <item>
+/// <term>Line</term><description>The caller source line number.</description>
+/// </item>
+/// </list>
 /// </summary>
 public static class TemplateStrings
 {
     internal static string me = Defaults.Me;
     internal static string meWithLine = Defaults.MeWithLine;
-    internal static string exception = Defaults.MeException;
+    internal static string exception = Defaults.Exception;
 
     internal static string assertionFailed = Defaults.AssertionFailed;
     internal static string assertionNotNullFailed = Defaults.AssertionNotNullFailed;
@@ -74,6 +80,8 @@ public static class TemplateStrings
 
     internal static string conditional = Defaults.Conditional;
     internal static string conditionalWithLine = Defaults.ConditionalWithLine;
+    internal static string conditionalNot = Defaults.ConditionalNot;
+    internal static string conditionalNotWithLine = Defaults.ConditionalNotWithLine;
     internal static string exceptionConditional = Defaults.ExceptionConditional;
 
 #if SERILOG
@@ -88,7 +96,7 @@ public static class TemplateStrings
     {
         me = Defaults.Me;
         meWithLine = Defaults.MeWithLine;
-        exception = Defaults.MeException;
+        exception = Defaults.Exception;
         assertionFailed = Defaults.AssertionFailed;
         assertionNotNullFailed = Defaults.AssertionNotNullFailed;
         assertionNotNullOrEmptyFailed = Defaults.AssertionNotNullOrEmptyFailed;
@@ -103,6 +111,8 @@ public static class TemplateStrings
         postconditionNotNullOrWhitespaceFailed = Defaults.PostconditionNotNullOrWhitespaceFailed;
         conditional = Defaults.Conditional;
         conditionalWithLine = Defaults.ConditionalWithLine;
+        conditionalNot = Defaults.ConditionalNot;
+        conditionalNotWithLine = Defaults.ConditionalNotWithLine;
         exceptionConditional = Defaults.ExceptionConditional;
     }
 
@@ -117,7 +127,7 @@ public static class TemplateStrings
     {
         me = DefaultsHintedToDestructureState.Me;
         meWithLine = DefaultsHintedToDestructureState.MeWithLine;
-        exception = DefaultsHintedToDestructureState.MeException;
+        exception = DefaultsHintedToDestructureState.Exception;
         assertionFailed = DefaultsHintedToDestructureState.AssertionFailed;
         assertionNotNullFailed = DefaultsHintedToDestructureState.AssertionNotNullFailed;
         assertionNotNullOrEmptyFailed = DefaultsHintedToDestructureState.AssertionNotNullOrEmptyFailed;
@@ -132,139 +142,169 @@ public static class TemplateStrings
         postconditionNotNullOrWhitespaceFailed = DefaultsHintedToDestructureState.PostconditionNotNullOrWhitespaceFailed;
         conditional = DefaultsHintedToDestructureState.Conditional;
         conditionalWithLine = DefaultsHintedToDestructureState.ConditionalWithLine;
+        conditionalNot = DefaultsHintedToDestructureState.ConditionalNot;
+        conditionalNotWithLine = DefaultsHintedToDestructureState.ConditionalNotWithLine;
         exceptionConditional = DefaultsHintedToDestructureState.ExceptionConditional;
     }
 
+    static void SetTemplate(ref string field, string? value, [CallerMemberName] string propertyName = "")
+    {
+        if (value is { Length: <= 400 })
+        {
+            field = value;
+            return;
+        }
+#if SERILOG
+        Serilog.Log.Logger.Error(
+            "TemplateStrings.{PropertyName} rejected invalid template (must be non-null and <= 400 characters).",
+            propertyName);
+#endif
+    }
+
     /// <summary>
-    /// <p>Used by <see cref="LogMe.Me"/>.</p>
+    /// <p>Used by <see cref="LogMe.Me"/>, <see cref="LogMe.MeWarn"/>, <see cref="LogMe.MeError"/>,
+    /// <c>MeCritical()</c>/<c>MeFatal()</c>.</p>
     /// <p>Default: <c>{Action}({Label}{State})</c> — expects 3 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string Me { get => me; set { if (value is { Length: <= 400 }) me = value; } }
+    public static string Me { get => me; set => SetTemplate(ref me, value); }
 
     /// <summary>
     /// <p>Used by <see cref="LogMe.MeDebug"/>, <c>MeTrace()</c>, <c>MeVerbose()</c>.</p>
     /// <p>Default: <c>{Action}:{Line}({Label}{State})</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string MeWithLine { get => meWithLine; set { if (value is { Length: <= 400 }) meWithLine = value; } }
+    public static string MeWithLine { get => meWithLine; set => SetTemplate(ref meWithLine, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogException.Exception"/>, <see cref="LogException.ExceptionAndThrow"/>,
-    /// <c>MeCriticalExceptionThenExitProcessWithCode()</c>, <c>MeFatalExceptionThenExitProcessWithCode()</c>.</p>
+    /// <p>Used by <see cref="LogException.Exception"/>, <see cref="LogException.ExceptionThenThrow"/>,
+    /// <c>CriticalExceptionThenThrow()</c>/<c>FatalExceptionThenThrow()</c>,
+    /// <c>CriticalExceptionThenExitProcessWithCode()</c>/<c>FatalExceptionThenExitProcessWithCode()</c>.</p>
     /// <p>Default: <c>{Action}({Label}{State})</c> — expects 3 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string Exception { get => exception; set { if (value is { Length: <= 400 }) exception = value; } }
+    public static string Exception { get => exception; set => SetTemplate(ref exception, value); }
 
     /// <summary>
     /// <p>Used by <see cref="LogAssert.Assert"/>.</p>
     /// <p>Default: <c>{Action}:Assertion Failed:{Assertion}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string AssertionFailed { get => assertionFailed; set { if (value is { Length: <= 400 }) assertionFailed = value; } }
+    public static string AssertionFailed { get => assertionFailed; set => SetTemplate(ref assertionFailed, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogAssert.AssertNotNull{T}"/>.</p>
+    /// <p>Used by <see cref="LogAssert.AssertNotNull{T}(ILogger, T, object, string, string, string)"/>.</p>
     /// <p>Default: <c>{Action}:Assertion Not Null Failed:{Subject}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string AssertionNotNullFailed { get => assertionNotNullFailed; set { if (value is { Length: <= 400 }) assertionNotNullFailed = value; } }
+    public static string AssertionNotNullFailed { get => assertionNotNullFailed; set => SetTemplate(ref assertionNotNullFailed, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogAssert.AssertNotNullOrEmpty"/>.</p>
+    /// <p>Used by <see cref="LogAssert.AssertNotNullOrEmpty(ILogger, string, object, string, string, string)"/>.</p>
     /// <p>Default: <c>{Action}:Assertion Not Null Or Empty Failed:{Subject}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string AssertionNotNullOrEmptyFailed { get => assertionNotNullOrEmptyFailed; set { if (value is { Length: <= 400 }) assertionNotNullOrEmptyFailed = value; } }
+    public static string AssertionNotNullOrEmptyFailed { get => assertionNotNullOrEmptyFailed; set => SetTemplate(ref assertionNotNullOrEmptyFailed, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogAssert.AssertNotNullOrWhitespace"/>.</p>
+    /// <p>Used by <see cref="LogAssert.AssertNotNullOrWhitespace(ILogger, string, object, string, string, string)"/>.</p>
     /// <p>Default: <c>{Action}:Assertion Not Null Or Whitespace Failed:{Subject}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string AssertionNotNullOrWhitespaceFailed { get => assertionNotNullOrWhitespaceFailed; set { if (value is { Length: <= 400 }) assertionNotNullOrWhitespaceFailed = value; } }
+    public static string AssertionNotNullOrWhitespaceFailed { get => assertionNotNullOrWhitespaceFailed; set => SetTemplate(ref assertionNotNullOrWhitespaceFailed, value); }
 
     /// <summary>
     /// <p>Used by <see cref="LogAssert.Precondition"/>.</p>
     /// <p>Default: <c>{Action}:Precondition Failed:{Assertion}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string PreconditionFailed { get => preconditionFailed; set { if (value is { Length: <= 400 }) preconditionFailed = value; } }
+    public static string PreconditionFailed { get => preconditionFailed; set => SetTemplate(ref preconditionFailed, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogAssert.PreconditionNotNull{T}"/>.</p>
+    /// <p>Used by <see cref="LogAssert.PreconditionNotNull{T}(ILogger, T, object, string, string, string)"/>.</p>
     /// <p>Default: <c>{Action}:Precondition Not Null Failed:{Subject}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string PreconditionNotNullFailed { get => preconditionNotNullFailed; set { if (value is { Length: <= 400 }) preconditionNotNullFailed = value; } }
+    public static string PreconditionNotNullFailed { get => preconditionNotNullFailed; set => SetTemplate(ref preconditionNotNullFailed, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogAssert.PreconditionNotNullOrEmpty"/>.</p>
+    /// <p>Used by <see cref="LogAssert.PreconditionNotNullOrEmpty(ILogger, string, object, string, string, string)"/>.</p>
     /// <p>Default: <c>{Action}:Precondition Not Null Or Empty Failed:{Subject}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string PreconditionNotNullOrEmptyFailed { get => preconditionNotNullOrEmptyFailed; set { if (value is { Length: <= 400 }) preconditionNotNullOrEmptyFailed = value; } }
+    public static string PreconditionNotNullOrEmptyFailed { get => preconditionNotNullOrEmptyFailed; set => SetTemplate(ref preconditionNotNullOrEmptyFailed, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogAssert.PreconditionNotNullOrWhitespace"/>.</p>
+    /// <p>Used by <see cref="LogAssert.PreconditionNotNullOrWhitespace(ILogger, string, object, string, string, string)"/>.</p>
     /// <p>Default: <c>{Action}:Precondition Not Null Or Whitespace Failed:{Subject}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string PreconditionNotNullOrWhitespaceFailed { get => preconditionNotNullOrWhitespaceFailed; set { if (value is { Length: <= 400 }) preconditionNotNullOrWhitespaceFailed = value; } }
+    public static string PreconditionNotNullOrWhitespaceFailed { get => preconditionNotNullOrWhitespaceFailed; set => SetTemplate(ref preconditionNotNullOrWhitespaceFailed, value); }
 
     /// <summary>
     /// <p>Used by <see cref="LogAssert.Postcondition"/>.</p>
     /// <p>Default: <c>{Action}:Postcondition Failed:{Assertion}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string PostconditionFailed { get => postconditionFailed; set { if (value is { Length: <= 400 }) postconditionFailed = value; } }
+    public static string PostconditionFailed { get => postconditionFailed; set => SetTemplate(ref postconditionFailed, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogAssert.PostconditionNotNull{T}"/>.</p>
+    /// <p>Used by <see cref="LogAssert.PostconditionNotNull{T}(ILogger, T, object, string, string, string)"/>.</p>
     /// <p>Default: <c>{Action}:Postcondition Not Null Failed:{Subject}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string PostconditionNotNullFailed { get => postconditionNotNullFailed; set { if (value is { Length: <= 400 }) postconditionNotNullFailed = value; } }
+    public static string PostconditionNotNullFailed { get => postconditionNotNullFailed; set => SetTemplate(ref postconditionNotNullFailed, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogAssert.PostconditionNotNullOrEmpty"/>.</p>
+    /// <p>Used by <see cref="LogAssert.PostconditionNotNullOrEmpty(ILogger, string, object, string, string, string)"/>.</p>
     /// <p>Default: <c>{Action}:Postcondition Not Null Or Empty Failed:{Subject}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string PostconditionNotNullOrEmptyFailed { get => postconditionNotNullOrEmptyFailed; set { if (value is { Length: <= 400 }) postconditionNotNullOrEmptyFailed = value; } }
+    public static string PostconditionNotNullOrEmptyFailed { get => postconditionNotNullOrEmptyFailed; set => SetTemplate(ref postconditionNotNullOrEmptyFailed, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogAssert.PostconditionNotNullOrWhitespace"/>.</p>
+    /// <p>Used by <see cref="LogAssert.PostconditionNotNullOrWhitespace(ILogger, string, object, string, string, string)"/>.</p>
     /// <p>Default: <c>{Action}:Postcondition Not Null Or Whitespace Failed:{Subject}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string PostconditionNotNullOrWhitespaceFailed { get => postconditionNotNullOrWhitespaceFailed; set { if (value is { Length: <= 400 }) postconditionNotNullOrWhitespaceFailed = value; } }
+    public static string PostconditionNotNullOrWhitespaceFailed { get => postconditionNotNullOrWhitespaceFailed; set => SetTemplate(ref postconditionNotNullOrWhitespaceFailed, value); }
 
     /// <summary>
     /// <p>Used by <see cref="LogIf.If"/>, <c>InformationIf()</c>, <c>WarnIf()</c>,
-    /// <c>ErrorIf()</c>, <c>CriticalIf()</c>/<c>FatalIf()</c>,
-    /// <see cref="LogIfNot.IfNot"/>, <c>InformationIfNot()</c>, <c>WarnIfNot()</c>,
-    /// <c>ErrorIfNot()</c>, <c>CriticalIfNot()</c>/<c>FatalIfNot()</c>.</p>
+    /// <c>ErrorIf()</c>, <c>CriticalIf()</c>/<c>FatalIf()</c>.</p>
     /// <p>Default: <c>{Action}:{Condition}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string Conditional { get => conditional; set { if (value is { Length: <= 400 }) conditional = value; } }
+    public static string Conditional { get => conditional; set => SetTemplate(ref conditional, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogIf.DebugIf"/>, <c>TraceIf()</c>/<c>VerboseIf()</c>,
-    /// <see cref="LogIfNot.DebugIfNot"/>, <c>TraceIfNot()</c>/<c>VerboseIfNot()</c>.</p>
+    /// <p>Used by <see cref="LogIf.DebugIf"/>, <c>TraceIf()</c>/<c>VerboseIf()</c>.</p>
     /// <p>Default: <c>{Action}:{Line}:{Condition}:{Label}{State}</c> — expects 5 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string ConditionalWithLine { get => conditionalWithLine; set { if (value is { Length: <= 400 }) conditionalWithLine = value; } }
+    public static string ConditionalWithLine { get => conditionalWithLine; set => SetTemplate(ref conditionalWithLine, value); }
 
     /// <summary>
-    /// <p>Used by <see cref="LogException.ExceptionIf"/>, <see cref="LogException.ExceptionAndThrowIf"/>.</p>
-    /// <p>Default: <c>{Action}:Condition Failed:{Condition}:{Label}{State}</c> — expects 4 properties.</p>
-    /// <p>Setting to null or longer than 400 characters will be silently ignored.</p>
+    /// <p>Used by <see cref="LogIfNot.IfNot"/>, <c>InformationIfNot()</c>, <c>WarnIfNot()</c>,
+    /// <c>ErrorIfNot()</c>, <c>CriticalIfNot()</c>/<c>FatalIfNot()</c>.</p>
+    /// <p>Default: <c>{Action}:!({Condition}):{Label}{State}</c> — expects 4 properties.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
     /// </summary>
-    public static string ExceptionConditional { get => exceptionConditional; set { if (value is { Length: <= 400 }) exceptionConditional = value; } }
+    public static string ConditionalNot { get => conditionalNot; set => SetTemplate(ref conditionalNot, value); }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogIfNot.DebugIfNot"/>, <c>TraceIfNot()</c>/<c>VerboseIfNot()</c>.</p>
+    /// <p>Default: <c>{Action}:{Line}:!({Condition}):{Label}{State}</c> — expects 5 properties.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
+    /// </summary>
+    public static string ConditionalNotWithLine { get => conditionalNotWithLine; set => SetTemplate(ref conditionalNotWithLine, value); }
+
+    /// <summary>
+    /// <p>Used by <see cref="LogException.ExceptionIf"/>, <see cref="LogException.ExceptionThenThrowIf"/>.</p>
+    /// <p>Default: <c>{Action}:Condition Failed:{Condition}:{Label}{State}</c> — expects 4 properties.</p>
+    /// <p>Setting to null or longer than 400 characters is ignored (and logged as an Error in Serilog.Assert).</p>
+    /// </summary>
+    public static string ExceptionConditional { get => exceptionConditional; set => SetTemplate(ref exceptionConditional, value); }
 
     /// <summary>
     /// The default structured log message templates used by Log.Assert methods.
@@ -276,7 +316,7 @@ public static class TemplateStrings
         // ReSharper disable MemberHidesStaticFromOuterClass
         public const string Me = "{Action}({Label}{State})";
         public const string MeWithLine = "{Action}:{Line}({Label}{State})";
-        public const string MeException = "{Action}({Label}{State})";
+        public const string Exception = "{Action}({Label}{State})";
 
         public const string AssertionFailed = "{Action}:Assertion Failed:{Assertion}:{Label}{State}";
         public const string AssertionNotNullFailed = "{Action}:Assertion Not Null Failed:{Subject}:{Label}{State}";
@@ -295,6 +335,8 @@ public static class TemplateStrings
 
         public const string Conditional = "{Action}:{Condition}:{Label}{State}";
         public const string ConditionalWithLine = "{Action}:{Line}:{Condition}:{Label}{State}";
+        public const string ConditionalNot = "{Action}:!({Condition}):{Label}{State}";
+        public const string ConditionalNotWithLine = "{Action}:{Line}:!({Condition}):{Label}{State}";
         public const string ExceptionConditional = "{Action}:Condition Failed:{Condition}:{Label}{State}";
         // ReSharper restore MemberHidesStaticFromOuterClass
     }
@@ -310,7 +352,7 @@ public static class TemplateStrings
         // ReSharper disable MemberHidesStaticFromOuterClass
         public const string Me = "{Action}({Label}{@State})";
         public const string MeWithLine = "{Action}:{Line}({Label}{@State})";
-        public const string MeException = "{Action}({Label}{@State})";
+        public const string Exception = "{Action}({Label}{@State})";
 
         public const string AssertionFailed = "{Action}:Assertion Failed:{Assertion}:{Label}{@State}";
         public const string AssertionNotNullFailed = "{Action}:Assertion Not Null Failed:{Subject}:{Label}{@State}";
@@ -329,6 +371,8 @@ public static class TemplateStrings
 
         public const string Conditional = "{Action}:{Condition}:{Label}{@State}";
         public const string ConditionalWithLine = "{Action}:{Line}:{Condition}:{Label}{@State}";
+        public const string ConditionalNot = "{Action}:!({Condition}):{Label}{@State}";
+        public const string ConditionalNotWithLine = "{Action}:{Line}:!({Condition}):{Label}{@State}";
         public const string ExceptionConditional = "{Action}:Condition Failed:{Condition}:{Label}{@State}";
         // ReSharper restore MemberHidesStaticFromOuterClass
     }

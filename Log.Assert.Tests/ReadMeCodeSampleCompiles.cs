@@ -26,13 +26,22 @@ public class ReadMeCodeSampleCompiles
         #elif SERILOG
         log.MeVerbose(); //Serilog.Assert
         #endif
-        log.MeWarning();
+        log.MeWarn();
         log.MeError();
+        #if EXTENSIONS_LOGGING
+        log.MeCritical(); //Log.Assert
+        #elif SERILOG
+        log.MeFatal();    //Serilog.Assert
+        #endif
 
         log.Assert(1==2);
         log.AssertNotNull(null as string);
+        log.AssertNotNull("a", out _);
+        log.AssertNotNull((int?)1, out int _);
         log.AssertNotNullOrEmpty("");
+        log.AssertNotNullOrEmpty("a", out _);
         log.AssertNotNullOrWhitespace(" ");
+        log.AssertNotNullOrWhitespace("a", out _);
 
         log.Precondition(false);
         log.PreconditionNotNull(null as string);
@@ -46,12 +55,18 @@ public class ReadMeCodeSampleCompiles
 
         log.AssertElseThrow(true);
         log.AssertNotNullElseThrow("");
+        log.AssertNotNullOrEmptyElseThrow("a");
+        log.AssertNotNullOrWhitespaceElseThrow("a");
 
         log.PreconditionElseThrow(true);
         log.PreconditionNotNullElseThrow("");
+        log.PreconditionNotNullOrEmptyElseThrow("a");
+        log.PreconditionNotNullOrWhitespaceElseThrow("a");
 
         log.PostconditionElseThrow(true);
         log.PostconditionNotNullElseThrow("");
+        log.PostconditionNotNullOrEmptyElseThrow("a");
+        log.PostconditionNotNullOrWhitespaceElseThrow("a");
 
         log.If(false,"helpful");
         log.InformationIf(false, "helpful");
@@ -89,22 +104,22 @@ public class ReadMeCodeSampleCompiles
         log.ExceptionIf(false, ex, "doom");
         Should.Throw<Exception>(() =>
         {
-            log.ExceptionAndThrow(ex);
+            log.ExceptionThenThrow(ex);
         });
         Should.Throw<Exception>(() =>
         {
-            log.ExceptionAndThrowIf(true,ex);
+            log.ExceptionThenThrowIf(true,ex);
         });
         #if EXTENSIONS_LOGGING
         Should.Throw<Exception>(() =>
         {
-            log.CriticalThenThrow(ex);                       //Log.Assert
+            log.CriticalExceptionThenThrow(ex);                 //Log.Assert
             log.CriticalExceptionThenExitProcessWithCode(ex,1); //Log.Assert
         });
         #elif SERILOG
         Should.Throw<Exception>(() =>
         {
-            log.FatalThenThrow(ex); //Serilog.Assert
+            log.FatalExceptionThenThrow(ex);                 //Serilog.Assert
             log.FatalExceptionThenExitProcessWithCode(ex,1); //Serilog.Assert
         });
         #endif
